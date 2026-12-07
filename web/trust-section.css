@@ -1,0 +1,294 @@
+/*
+ * GOKEYA — animated Shop with Confidence presentation.
+ * All selectors are prefixed `ts-`. Motion is opt-in via `.is-visible`,
+ * observed with IntersectionObserver, and fully disabled for reduced motion.
+ */
+
+.ts-section {
+  --ts-primary: #32105F;
+  --ts-deep: #1D0A36;
+  --ts-accent: #D6AD55;
+  --ts-soft: #F4EFFB;
+  --ts-dark: #17131D;
+  --ts-ease: cubic-bezier(.22, 1, .36, 1);
+  padding: 68px max(6vw, 24px);
+  background: radial-gradient(120% 140% at 12% 0%, #F4EFFB 0%, #fff 55%, #fff 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.ts-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+
+/* ---------- Visual stage ---------- */
+.ts-visual {
+  position: relative;
+  min-height: 320px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #F4EFFB 0%, #FFFFFF 48%, #F4EFFB 100%);
+  box-shadow: 0 26px 60px rgba(29, 10, 54, .13);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ts-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(50, 16, 95, .16) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: .5;
+  mask-image: linear-gradient(135deg, #000, transparent 68%);
+  -webkit-mask-image: linear-gradient(135deg, #000, transparent 68%);
+}
+
+.ts-section[data-anim] .ts-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 173, 85, .34), rgba(214, 173, 85, 0) 68%);
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-visible .ts-glow { animation: ts-glow 5.5s ease-in-out infinite alternate; }
+
+@keyframes ts-glow {
+  from { opacity: .55; transform: translate(-50%, -50%) scale(.92); }
+  to { opacity: .9; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.ts-section[data-anim] .ts-ring {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border: 1px solid rgba(50, 16, 95, .18);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.86);
+  transition: opacity 900ms ease, transform 1200ms var(--ts-ease);
+}
+
+.ts-ring-b { width: 320px; height: 320px; margin: -160px 0 0 -160px; border-style: dashed; border-color: rgba(50, 16, 95, .12); }
+.is-visible .ts-ring { opacity: 1; transform: scale(1); }
+.is-visible .ts-ring-b { transition-delay: 160ms; }
+
+/* Shield */
+.ts-section[data-anim] .ts-shield {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 132px;
+  height: 154px;
+  margin: -77px 0 0 -66px;
+  filter: drop-shadow(0 18px 22px rgba(29, 10, 54, .32));
+  opacity: 0;
+  transform: translateY(18px) scale(.94);
+  transition: opacity 700ms ease 120ms, transform 900ms var(--ts-ease) 120ms;
+}
+
+.is-visible .ts-shield { opacity: 1; transform: translateY(0) scale(1); }
+
+.ts-shield svg { width: 100%; height: 100%; display: block; }
+
+.ts-shield-edge {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+}
+
+.ts-shield-check {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+}
+
+.is-visible .ts-shield-edge { animation: ts-draw 1500ms var(--ts-ease) 320ms forwards; }
+.is-visible .ts-shield-check { animation: ts-draw 900ms var(--ts-ease) 900ms forwards; }
+
+@keyframes ts-draw { to { stroke-dashoffset: 0; } }
+
+/* Floating verification cards */
+.ts-section[data-anim] .ts-card {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  width: min(64%, 250px);
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .93);
+  box-shadow: 0 16px 34px rgba(29, 10, 54, .16);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 700ms ease, transform 900ms var(--ts-ease);
+}
+
+.ts-card--merchant { left: 7%; top: 17%; }
+.ts-card--listing { right: 6%; bottom: 15%; grid-template-columns: 34px 1fr; }
+
+.is-visible .ts-card--merchant { opacity: 1; transform: translateY(0); transition-delay: 1100ms; }
+.is-visible .ts-card--listing { opacity: 1; transform: translateY(0); transition-delay: 1450ms; }
+
+.is-visible .ts-card--merchant { animation: ts-float-a 6s ease-in-out 2000ms infinite alternate; }
+.is-visible .ts-card--listing { animation: ts-float-b 6.8s ease-in-out 2400ms infinite alternate; }
+
+@keyframes ts-float-a { to { transform: translateY(-7px); } }
+@keyframes ts-float-b { to { transform: translateY(6px); } }
+
+.ts-card-icon {
+  grid-row: 1 / 3;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ts-soft);
+  color: var(--ts-primary);
+}
+
+.ts-card-icon svg { width: 18px; height: 18px; }
+
+.ts-card-copy { display: block; min-width: 0; }
+.ts-card-copy strong {
+  display: block;
+  font: 700 12px/1.3 var(--display, 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif);
+  color: var(--ts-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ts-card-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: rgba(23, 19, 29, .58);
+}
+
+.ts-stages {
+  grid-column: 2;
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ts-stages i {
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: #F4EFFB;
+  transform-origin: left center;
+  transform: scaleX(.35);
+  transition: transform 600ms var(--ts-ease), background 300ms ease;
+}
+
+.is-visible .ts-stages i { transform: scaleX(1); background: var(--ts-primary); }
+.is-visible .ts-card--merchant .ts-stages i:nth-child(1) { transition-delay: 1500ms; }
+.is-visible .ts-card--merchant .ts-stages i:nth-child(2) { transition-delay: 1700ms; }
+.is-visible .ts-card--merchant .ts-stages i:nth-child(3) { transition-delay: 1900ms; }
+.is-visible .ts-card--listing .ts-stages i:nth-child(1) { transition-delay: 1850ms; }
+.is-visible .ts-card--listing .ts-stages i:nth-child(2) { transition-delay: 2050ms; }
+.is-visible .ts-card--listing .ts-stages i:nth-child(3) { transition-delay: 2250ms; }
+
+.ts-section[data-anim] .ts-stage-tag {
+  position: absolute;
+  z-index: 1;
+  font: 700 9px/1 var(--display, 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(29, 10, 54, .5);
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.ts-stage-tag--one { left: 9%; top: 9%; }
+.ts-stage-tag--two { right: 9%; bottom: 8%; }
+.is-visible .ts-stage-tag--one { opacity: 1; transition-delay: 1250ms; }
+.is-visible .ts-stage-tag--two { opacity: 1; transition-delay: 1600ms; }
+
+/* ---------- Copy ---------- */
+.ts-section[data-anim] .ts-copy > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms ease, transform 800ms var(--ts-ease);
+}
+.is-visible .ts-copy > * { opacity: 1; transform: translateY(0); }
+.is-visible .ts-copy > :nth-child(1) { transition-delay: 80ms; }
+.is-visible .ts-copy > :nth-child(2) { transition-delay: 200ms; }
+.is-visible .ts-copy > :nth-child(3) { transition-delay: 320ms; }
+.is-visible .ts-copy > :nth-child(4) { transition-delay: 440ms; }
+
+.ts-copy h2 {
+  font: 800 clamp(27px, 3.1vw, 39px)/1.12 var(--display, 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif);
+  letter-spacing: -1.4px;
+  margin: 10px 0 14px;
+  color: var(--ts-dark);
+}
+.ts-copy p { margin: 0; color: var(--muted, rgba(23, 19, 29, .58)); font-size: 15px; line-height: 1.75; max-width: 56ch; }
+
+.ts-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.ts-list li { display: flex; gap: 11px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--ink-soft, rgba(23, 19, 29, .72)); }
+.ts-list svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; color: var(--ts-primary); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ts-inner { grid-template-columns: 1fr; gap: 26px; }
+  .ts-visual { min-height: 260px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .ts-section { padding: 52px max(6vw, 22px); }
+}
+
+@media (max-width: 560px) {
+  .ts-section { padding: 44px 18px; }
+  .ts-visual { min-height: 214px; border-radius: 20px; }
+  .ts-shield { width: 96px; height: 112px; margin: -56px 0 0 -48px; }
+  .ts-ring { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
+  .ts-ring-b { width: 240px; height: 240px; margin: -120px 0 0 -120px; }
+  .ts-card { width: min(70%, 210px); padding: 9px 10px; grid-template-columns: 28px 1fr; column-gap: 8px; border-radius: 12px; }
+  .ts-card--merchant { left: 4%; top: 12%; }
+  .ts-card--listing { right: 4%; bottom: 10%; }
+  .ts-card-icon { width: 28px; height: 28px; }
+  .ts-card-icon svg { width: 15px; height: 15px; }
+  .ts-card-copy strong { font-size: 10.5px; }
+  .ts-card-copy small { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ts-stages i { width: 14px; }
+  .ts-stage-tag { display: none; }
+  .ts-copy h2 { font-size: 26px; letter-spacing: -1px; }
+  .ts-copy p { font-size: 13.5px; }
+  .ts-list { gap: 9px; margin-top: 16px; }
+  .ts-list li { font-size: 12px; }
+  .ts-list svg { flex-basis: 17px; width: 17px; height: 17px; }
+}
+
+/* ---------- Reduced motion: show final state immediately ---------- */
+.ts-section[data-reduced='true'] *,
+.ts-section[data-reduced='true'] *::before,
+.ts-section[data-reduced='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.ts-section[data-reduced='true'] .ts-shield-edge,
+.ts-section[data-reduced='true'] .ts-shield-check { stroke-dashoffset: 0; }
+.ts-section[data-reduced='true'] .ts-card,
+.ts-section[data-reduced='true'] .ts-copy > *,
+.ts-section[data-reduced='true'] .ts-ring,
+.ts-section[data-reduced='true'] .ts-stage-tag { opacity: 1; transform: none; }
+.ts-section[data-reduced='true'] .ts-stages i { transform: scaleX(1); background: var(--ts-primary); }
+.ts-section[data-reduced='true'] .ts-glow { opacity: .7; }

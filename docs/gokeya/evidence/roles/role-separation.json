@@ -1,0 +1,124 @@
+{
+  "generated": "2026-11-29T21:23:17.171Z",
+  "results": [
+    {
+      "label": "a customer can sign in and lands on the shopping page",
+      "ok": true,
+      "detail": "/account"
+    },
+    {
+      "label": "a customer cannot open the merchant workspace",
+      "ok": true,
+      "detail": "h1=\"\" text=\"Verification in progress.Your merchant account status is draft. Merchant operations unlock after GOKEYA approves your business verification. Questions? paxisupport@gmail.comBack to my account\""
+    },
+    {
+      "label": "a customer cannot open the admin control centre",
+      "ok": true,
+      "detail": "h1=\"Admin sign in\" path=/admin/login"
+    },
+    {
+      "label": "opening an administration address does not sign a customer out",
+      "ok": true,
+      "detail": "session=true"
+    },
+    {
+      "label": "the merchant workspace has its own sign-in page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the merchant workspace shows merchant navigation only",
+      "ok": true,
+      "detail": "/dashboard:customerNav=false | /store:customerNav=false | /products:customerNav=false | /orders:customerNav=false | /coupons:customerNav=false | /referrals:customerNav=false | /analytics:customerNav=false | /settings:customerNav=false"
+    },
+    {
+      "label": "every merchant section loads for the approved store",
+      "ok": true,
+      "detail": "/dashboard:PAXI Test Store | /store:Store Settings | /products:Products | /orders:Orders | /coupons:Coupons | /referrals:Referral Program | /analytics:Analytics | /settings:Settings"
+    },
+    {
+      "label": "the admin portal asks for the authenticator code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the authenticator code opens the admin control centre",
+      "ok": true,
+      "detail": "/admin/dashboard"
+    },
+    {
+      "label": "the admin section \"overview\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=650"
+    },
+    {
+      "label": "the admin section \"sales\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=323"
+    },
+    {
+      "label": "the admin section \"customers\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=152"
+    },
+    {
+      "label": "the admin section \"merchants\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=186"
+    },
+    {
+      "label": "the admin section \"product-review\" loads",
+      "ok": true,
+      "detail": "path=/admin/products/review h1=\"Product review\" chars=800"
+    },
+    {
+      "label": "the admin section \"refunds\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=232"
+    },
+    {
+      "label": "the admin section \"support\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=1483"
+    },
+    {
+      "label": "the admin section \"audit\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=4413"
+    },
+    {
+      "label": "the admin section \"location\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"Location oversight\" chars=1596"
+    },
+    {
+      "label": "the admin section \"risk\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"Risk & investigations\" chars=997"
+    },
+    {
+      "label": "the admin section \"delivery\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"Live delivery tracking\" chars=2060"
+    },
+    {
+      "label": "the admin section \"promotions\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"Overview\" chars=148"
+    },
+    {
+      "label": "the admin section \"referrals\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"My referrals\" chars=160"
+    },
+    {
+      "label": "the admin section \"roles\" loads",
+      "ok": true,
+      "detail": "path=/admin/dashboard h1=\"\" chars=965"
+    }
+  ],
+  "consoleErrors": [
+    "warning: Motion system failed to initialize: Event"
+  ],
+  "exceptions": []
+}

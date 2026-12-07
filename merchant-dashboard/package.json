@@ -1,0 +1,12 @@
+{
+  "name": "paxi-merchant-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "build:functions": "wrangler pages functions build functions --project-directory . --outdir .wrangler/out --build-output-directory . --output-routes-path .wrangler/routes.json --output-config-path .wrangler/functions-routing-config.json --compatibility-date 2026-11-26 --minify"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

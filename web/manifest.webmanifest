@@ -1,0 +1,30 @@
+{
+  "name": "GOKEYA — Marketplace by GOKE",
+  "short_name": "GOKEYA",
+  "description": "Discover independent stores and shop with confidence on GOKEYA, a marketplace by GOKE.",
+  "lang": "en",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#32105F",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "assets/brand/png/gokeya-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/png/gokeya-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/png/android-adaptive-gokeya-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" fill="none" role="img" aria-label="Paxi Commerce — Shop with Peace">
+  <defs><linearGradient id="pg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6"/><stop offset="0.55" stop-color="#6D28D9"/><stop offset="1" stop-color="#4C1D95"/></linearGradient></defs>
+  <g transform="translate(2 4) scale(0.875)">
+    <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#pg)"/>
+    <path d="M21 51 L21 13 L35 13 C46 13 51 19 51 27.5 C51 36 46 42 35 42 L21 42" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M49 8.5 L50.6 12.4 L54.5 14 L50.6 15.6 L49 19.5 L47.4 15.6 L43.5 14 L47.4 12.4 Z" fill="#DDD6FE"/>
+  </g>
+  <text x="68" y="28" font-family="Sora,Inter,system-ui,sans-serif" font-weight="800" font-size="26" letter-spacing="-1" fill="#171124">paxi</text>
+  <text x="68" y="41" font-family="Sora,Inter,system-ui,sans-serif" font-weight="700" font-size="10" letter-spacing="3.2" fill="#6D28D9">COMMERCE</text>
+  <text x="68" y="57" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="13.5" letter-spacing="0.1" fill="#4C1D95">Shop with Peace</text>
+</svg>

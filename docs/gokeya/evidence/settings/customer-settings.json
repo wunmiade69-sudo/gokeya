@@ -1,0 +1,109 @@
+{
+  "generated": "2026-11-29T21:24:13.017Z",
+  "results": [
+    {
+      "label": "the account dashboard opens for a signed-in customer",
+      "ok": true,
+      "detail": "Overview"
+    },
+    {
+      "label": "the addresses section lists the saved delivery addresses",
+      "ok": true,
+      "detail": "3 address(es) on file"
+    },
+    {
+      "label": "the address form opens from the Add address button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "a new delivery address is saved and listed",
+      "ok": true,
+      "detail": "Address saved."
+    },
+    {
+      "label": "an address can be edited and the change is saved",
+      "ok": true,
+      "detail": "Address updated."
+    },
+    {
+      "label": "an address can be made the default delivery address",
+      "ok": true,
+      "detail": "Default address updated."
+    },
+    {
+      "label": "an address can be deleted again",
+      "ok": true,
+      "detail": "Address removed."
+    },
+    {
+      "label": "the notifications section opens and shows real notifications",
+      "ok": true,
+      "detail": "0 notification(s) · No notifications yet\n      Order updates and important account messages will app"
+    },
+    {
+      "label": "the profile settings offer name, username, email and password controls",
+      "ok": true,
+      "detail": "profile, email, password"
+    },
+    {
+      "label": "the display name and username are saved",
+      "ok": true,
+      "detail": "Profile saved."
+    },
+    {
+      "label": "the saved name and username persist after a reload",
+      "ok": true,
+      "detail": "PAXI Audit 30151 / audit_87430157"
+    },
+    {
+      "label": "the email address control submits a change request to the account",
+      "ok": true,
+      "detail": "We could not send the confirmation email right now. Try again later or contact support."
+    },
+    {
+      "label": "the password can be changed from the account settings",
+      "ok": true,
+      "detail": "Your password has been updated."
+    },
+    {
+      "label": "the original test password can be restored",
+      "ok": true,
+      "detail": "Your password has been updated."
+    },
+    {
+      "label": "the legal and privacy section links to every policy document",
+      "ok": true,
+      "detail": "/support, /privacy, /terms, /shipping-returns, /support"
+    },
+    {
+      "label": "the privacy choice can be reviewed and changed",
+      "ok": true,
+      "detail": "Your privacy choicesOptional analytics and advertising cookies. Essential cart storage always works. Analytics and advertising cookies: Not "
+    },
+    {
+      "label": "the privacy document opens",
+      "ok": true,
+      "detail": "346 characters · \"Privacy policyApproved policy content is pending owner review. Do not \""
+    },
+    {
+      "label": "the terms document opens",
+      "ok": true,
+      "detail": "184 characters · \"Terms of serviceApproved policy content is pending owner review. Do no\""
+    },
+    {
+      "label": "the shipping-returns document opens",
+      "ok": true,
+      "detail": "188 characters · \"Shipping and returnsApproved policy content is pending owner review. D\""
+    },
+    {
+      "label": "the original profile values are restored after the audit",
+      "ok": true,
+      "detail": "PAXI Test Customer / paxi_test_2026"
+    }
+  ],
+  "consoleErrors": [
+    "warning: Motion system failed to initialize: Event"
+  ],
+  "exceptions": []
+}

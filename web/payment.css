@@ -1,0 +1,136 @@
+/* ============================================================
+   GOKEYA — payment surfaces
+   Checkout breakdown, payment status and the payment receipt.
+   Built on the shared GOKEYA tokens in styles.css.
+   ============================================================ */
+
+/* ---------- shared bits ---------- */
+.pay-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+  border:1px solid var(--line);background:var(--lavender);color:var(--purple-deep);
+}
+.pay-chip--success{background:#EAF7F0;border-color:#BFE5D2;color:#075E45}
+.pay-chip--pending{background:#FFF6E2;border-color:#F3DDB4;color:#8A5A00}
+.pay-chip--danger{background:#FEECEF;border-color:#F6C6D0;color:#A31637}
+.pay-chip--muted{background:var(--paper);border-color:var(--line);color:var(--muted)}
+
+.pay-section-title{font:800 18px var(--heading);margin:0 0 16px}
+.pay-subtitle{font:700 14px var(--heading);margin:22px 0 10px;color:var(--ink-soft)}
+.pay-footnote{font-size:12px;color:var(--muted);line-height:1.7;margin:18px 0 0}
+.pay-empty{font-size:13px;color:var(--muted);margin:0}
+
+/* ---------- the payment methods a customer can pick ---------- */
+.pay-methods{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pay-method{
+  display:flex;align-items:flex-start;gap:12px;padding:15px 18px;border:1px solid var(--line);
+  border-radius:12px;background:#fff;cursor:pointer;transition:border-color var(--t-fast),background var(--t-fast);
+}
+.pay-method:hover{border-color:var(--gold-soft)}
+.pay-method:has(input:checked){border-color:var(--royal);background:var(--lavender)}
+.pay-method input{margin-top:3px;accent-color:var(--royal)}
+.pay-method>span{display:flex;flex-direction:column;gap:2px}
+.pay-method strong{font-size:14px;font-weight:700}
+.pay-method small{font-size:12px;color:var(--muted)}
+.pay-method-empty{
+  padding:16px 18px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);
+  font-size:13px;color:var(--muted);line-height:1.7;margin:0;
+}
+
+/* ---------- payment status ---------- */
+.pay-status{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--royal);
+  border-radius:var(--radius-lg);padding:30px 32px;box-shadow:var(--shadow-sm);margin-bottom:28px;
+}
+.pay-status[data-state="successful"]{border-left-color:#0E8A63}
+.pay-status[data-state="failed"],
+.pay-status[data-state="expired"]{border-left-color:var(--coral)}
+.pay-status[data-state="refund_pending"],
+.pay-status[data-state="refund_partial"]{border-left-color:var(--amber)}
+.pay-status__head h2{font:800 22px var(--heading);margin:14px 0 8px}
+.pay-status__head p{color:var(--muted);font-size:14px;line-height:1.7;margin:0;max-width:62ch}
+.pay-status__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pay-status__polling{margin:18px 0 0;font-size:12px;color:var(--muted)}
+
+.pay-facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 22px;
+  margin-top:24px;padding-top:22px;border-top:1px solid var(--line);
+}
+.pay-facts__item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pay-facts__item span{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.pay-facts__item strong{font-size:14px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+
+/* ---------- money breakdown ---------- */
+.pay-breakdown__row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;
+}
+.pay-breakdown__row:last-child{border-bottom:0}
+.pay-breakdown__row span{display:flex;flex-direction:column;gap:2px;color:var(--ink-soft)}
+.pay-breakdown__row small{font-size:11.5px;color:var(--muted)}
+.pay-breakdown__value{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pay-breakdown__value--credit{color:#075E45}
+.pay-breakdown__row--strong .pay-breakdown__value{font-weight:800}
+.pay-breakdown__row--total{
+  margin-top:6px;padding-top:14px;border-top:2px solid var(--ink);border-bottom:0;
+  font-size:16px;font-weight:800;
+}
+.pay-breakdown__row--total .pay-breakdown__value{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.pay-breakdown__note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+
+/* ---------- per store split ---------- */
+.pay-stores{display:grid;gap:16px;margin-top:14px}
+.pay-store{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--paper)}
+.pay-store__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.pay-store__head strong{font:700 15px var(--heading)}
+.pay-store__net{margin:12px 0 0;font-size:13px;color:var(--ink-soft)}
+.pay-store__net strong{font-weight:800;color:var(--ink)}
+.pay-store__net--pending{color:var(--muted);font-style:italic}
+
+/* ---------- items and refunds ---------- */
+.pay-items{display:flex;flex-direction:column}
+.pay-item{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pay-item:last-child{border-bottom:0}
+.pay-item strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.pay-refunds{display:flex;flex-direction:column;gap:10px}
+.pay-refund{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13.5px}
+.pay-refund>div{display:flex;align-items:center;gap:10px;min-width:0}
+.pay-refund strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- receipt ---------- */
+.receipt-page{max-width:920px}
+.pay-receipt{
+  background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);
+  border-radius:var(--radius-lg);padding:38px 40px;box-shadow:var(--shadow);
+}
+.pay-receipt__head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.pay-receipt__head h1{font:800 28px var(--heading);letter-spacing:-.6px;margin:10px 0 6px}
+.pay-receipt__ref{font-size:13px;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+.pay-receipt__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pay-receipt__meta>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pay-receipt__meta span{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.pay-receipt__meta strong{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.pay-receipt__section{padding:24px 0;border-bottom:1px solid var(--line)}
+.pay-receipt__section:last-of-type{border-bottom:0}
+.pay-receipt__section h2{font:800 15px var(--heading);margin:0 0 14px}
+.pay-receipt__foot{padding-top:20px}
+.pay-receipt__foot p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.pay-receipt__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+@media (max-width:720px){
+  .pay-receipt{padding:26px 20px}
+  .pay-receipt__head h1{font-size:23px}
+  .pay-status{padding:24px 20px}
+}
+
+/* ---------- print: the receipt only ---------- */
+@media print{
+  .site-header,.site-footer,.mobile-bottom-nav,.mobile-menu,#toast,.pay-receipt__actions,
+  .skip-link,.pay-footnote{display:none!important}
+  body{background:#fff}
+  .receipt-page{max-width:none;padding:0}
+  .pay-receipt{border:0;border-top:2px solid #000;border-radius:0;box-shadow:none;padding:0}
+  .pay-receipt__section{break-inside:avoid}
+  .pay-store{break-inside:avoid}
+}

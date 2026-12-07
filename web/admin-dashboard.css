@@ -1,0 +1,112 @@
+/* GOKEYA Admin Control Centre — brand design system, prefix adm- */
+/* The control centre runs without the customer site header, so it owns the
+   full viewport height. */
+.adm-wrap{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh;background:var(--paper)}
+.adm-wrap [hidden],.adm-modal [hidden]{display:none!important}
+body.adm-dialog-open,body.adm-nav-is-open{overflow:hidden}
+:where(.adm-wrap,.adm-modal) :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.adm-side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.adm-side-head{display:block}
+.adm-brand{padding:8px 10px 20px}.adm-brand img{height:36px;width:auto}
+.adm-brand-link{display:flex;align-items:center;min-height:44px}
+.adm-back-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.adm-back-link:hover{color:var(--primary)}
+.adm-nav-toggle,.adm-nav-close{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--primary);cursor:pointer}
+.adm-nav-toggle:hover,.adm-nav-close:hover{border-color:var(--primary-light);background:var(--paper)}
+.adm-nav-toggle svg,.adm-nav-close svg{width:20px;height:20px}
+.adm-nav-backdrop{display:none}
+.adm-mobile-bar{display:none}
+.adm-nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.adm-nav button{width:100%;min-height:44px;text-align:left;display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink-soft);font-weight:600;font-size:13px;transition:background 140ms,color 140ms}
+.adm-nav button svg{width:18px;height:18px;flex-shrink:0}
+.adm-nav button:hover{background:var(--mint);color:var(--primary)}
+.adm-nav button.adm-active{background:var(--primary);color:#fff}
+.adm-main{padding:24px 26px 48px;min-width:0}
+.adm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.adm-head h1{font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-1px;margin:0 0 4px}
+.adm-head p{margin:0;color:var(--muted);font-size:13px}
+.adm-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.adm-filters select,.adm-filters input{min-height:44px;min-width:0;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;color:var(--ink)}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:20px}
+.adm-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow-sm)}
+.adm-card .adm-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.adm-card .adm-value{font-family:var(--display);font-size:22px;font-weight:800;margin-top:6px;letter-spacing:-.6px;overflow-wrap:anywhere}
+.adm-card .adm-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.adm-panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px}
+.adm-table-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.adm-panel h2{font-family:var(--display);font-size:16px;font-weight:700;margin:0 0 16px}
+.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table th{text-align:left;padding:10px 12px;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);border-bottom:1px solid var(--line)}
+.adm-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-table tr:last-child td{border-bottom:0}
+.adm-table tr:hover td{background:var(--paper)}
+.adm-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;background:var(--mint);color:var(--primary)}
+.adm-badge.warn{background:#fff3e0;color:#b45309}.adm-badge.bad{background:#fee2e2;color:#b91c1c}.adm-badge.ok{background:#e8f5e9;color:#15803d}
+.adm-btn{min-width:44px;min-height:44px;border:0;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:background 140ms,color 140ms}
+.adm-btn.primary{background:var(--primary);color:#fff}.adm-btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.adm-btn:disabled{opacity:.45;cursor:not-allowed}
+.adm-main .ref-btn--locked{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.adm-search{width:100%;min-width:0;min-height:44px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;font-size:13px}
+.adm-chart{display:flex;align-items:flex-end;gap:6px;height:180px;padding:10px 0;border-bottom:1px solid var(--line)}
+.adm-bar{flex:1;background:linear-gradient(180deg,var(--primary-light),var(--primary));border-radius:6px 6px 0 0;min-height:3px;position:relative;transition:height 420ms cubic-bezier(.22,1,.36,1)}
+.adm-bar:hover{filter:brightness(1.1)}
+.adm-bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);white-space:nowrap}
+.adm-bar-title{font-size:10px;color:var(--muted);text-align:center;margin-top:26px}
+.adm-empty{text-align:center;padding:36px;color:var(--muted);font-size:13px}
+.adm-empty strong{display:block;font-family:var(--display);color:var(--ink);font-size:15px;margin-bottom:6px}
+.adm-skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#F4EFFB 25%,#FFFFFF 50%,#F4EFFB 75%);background-size:200% 100%;animation:admShimmer 1.4s infinite;margin-bottom:10px}
+@keyframes admShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.adm-modal{position:fixed;inset:0;z-index:60;background:rgba(23, 19, 29,.55);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.adm-modal-inner{min-width:0;background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:20px}
+.adm-modal h3{font-family:var(--display);font-size:18px;margin:0 0 16px}
+.adm-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.adm-field label{font-size:12px;font-weight:600;color:var(--ink-soft)}
+.adm-field input,.adm-field select,.adm-field textarea{min-width:0;max-width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.adm-row{display:flex;gap:10px;flex-wrap:wrap}
+.adm-row>*{flex:1;min-width:140px}
+.adm-mask{font-family:monospace;letter-spacing:1px;color:var(--muted)}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.adm-tabs button{min-width:44px;min-height:44px;border:0;background:transparent;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+.adm-tabs button.adm-tab-active{color:var(--primary);border-color:var(--primary)}
+.adm-note{background:var(--mint);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--ink-soft);margin-bottom:16px}
+.adm-map{position:relative;width:100%;height:360px;background:linear-gradient(135deg,#F4EFFB,#FFFFFF);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.adm-map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(50, 16, 95,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(50, 16, 95,.08) 1px,transparent 1px);background-size:40px 40px}
+.adm-pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 2px 8px rgba(50, 16, 95,.4);cursor:pointer;transform:translate(-50%,-50%);transition:transform 160ms}
+.adm-pin:hover{transform:translate(-50%,-50%) scale(1.5)}
+.adm-pin.delivery{background:var(--amber)}.adm-pin.risk{background:#dc2626}
+.adm-legend{display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.adm-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+/* At <=900px the sidebar becomes an off-canvas drawer; all 14 modules remain
+   in the same .adm-nav list and are opened from the hamburger in the mobile bar. */
+@media(max-width:900px){
+  .adm-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .adm-nav-toggle,.adm-nav-close{display:grid}
+  .adm-side-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .adm-brand{padding:4px 6px 10px}
+  .adm-nav-backdrop{display:block;position:fixed;inset:0;z-index:39;background:rgba(23,19,29,.55);backdrop-filter:blur(2px)}
+  .adm-side{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);height:auto;z-index:40;border-right:1px solid var(--line);border-bottom:0;padding:16px 14px 24px;box-shadow:14px 0 44px rgba(23,19,29,.2);transform:translateX(-102%);visibility:hidden;overscroll-behavior:contain;transition:transform 240ms cubic-bezier(.22,1,.36,1),visibility 240ms}
+  .adm-wrap.adm-nav-open .adm-side{transform:none;visibility:visible}
+  .adm-nav{flex-direction:column;overflow-y:auto}
+  .adm-nav button{white-space:normal;flex-shrink:1}
+  .adm-mobile-bar{display:flex;align-items:center;gap:12px;grid-column:1/-1;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .adm-mobile-title{font-family:var(--display);font-weight:800;font-size:15px;color:var(--primary)}
+  .adm-main{padding:16px 16px 90px}
+}
+
+@media(max-width:480px){
+  .adm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .adm-card{padding:12px}
+  .adm-card .adm-label{letter-spacing:.3px;line-height:1.4}
+  .adm-card .adm-value{font-size:18px;letter-spacing:-.3px}
+  .adm-panel{padding:16px}
+  .adm-modal{padding:12px}
+  .adm-modal-inner{padding:16px;max-height:calc(100dvh - 24px)}
+  .adm-modal .adm-row>*{min-width:min(100%,120px)}
+  .adm-note{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  .adm-wrap *,.adm-modal *{animation:none!important;transition:none!important}
+}
+
+/* Numeric figures stay aligned in price and analytics displays. */
+.adm-card .adm-value { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131D">
+  <meta name="description" content="GOKEYA Merchant Portal — Marketplace by GOKE. Manage your store, products, orders and analytics.">
+  <meta property="og:image" content="/assets/brand/png/og-image-gokeya.png">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <title>GOKEYA Merchant Portal</title>
+
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="dashboard-header">
+    <a class="brand" href="/" aria-label="GOKEYA Merchant Portal home"><img src="/assets/brand/gokeya-horizontal.svg" alt="GOKEYA — Marketplace by GOKE" class="brand-img"></a>
+    <nav class="desktop-nav" aria-label="Main navigation" id="desktop-nav"></nav>
+    <div class="header-actions">
+      <div class="user-menu" id="user-menu"></div>
+      <button class="header-link" id="sign-out" type="button">Sign out</button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+  <main id="app" class="dashboard-shell">
+    <!-- Routes rendered by app.js -->
+  </main>
+  <footer class="dashboard-footer"><span class="copyright">© <span id="year"></span> GOKEYA — Marketplace by GOKE · Support: <a href="mailto:paxisupport@gmail.com">paxisupport@gmail.com</a></span></footer>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" inert></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

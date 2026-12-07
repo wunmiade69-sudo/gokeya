@@ -1,0 +1,21 @@
+.dart_tool/
+node_modules/
+.npm-cache/
+.wrangler/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+
+# Local Dart define files may contain public project config.
+.env.json
+.dev.vars
+
+# Share the public configuration template, but never a local value file.
+!.env.json.example

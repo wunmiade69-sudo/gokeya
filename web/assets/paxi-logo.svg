@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="56" viewBox="0 0 240 56" fill="none" role="img" aria-label="Paxi Commerce">
+  <defs>
+    <linearGradient id="lt" x1="4" y1="4" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/><stop offset="0.55" stop-color="#6D28D9"/><stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="52" rx="16" fill="url(#lt)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M19 15.5h11.5c6.7 0 11.1 4.2 11.1 10.5S37.2 36.5 30.5 36.5h-4.8V44h-6.7V15.5Zm6.7 5.9v9.1h4.6c3.1 0 4.9-1.7 4.9-4.5s-1.8-4.6-4.9-4.6h-4.6Z" fill="#fff"/>
+  <path d="M42.5 9.5l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1 1-2.8Z" fill="#DDD6FE"/>
+  <text x="66" y="27" font-family="'Sora','Inter',system-ui,sans-serif" font-weight="800" font-size="23" letter-spacing="-1" fill="#171124">paxi</text>
+  <text x="66" y="43" font-family="'Sora','Inter',system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="3.4" fill="#6D28D9">COMMERCE</text>
+</svg>

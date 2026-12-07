@@ -1,0 +1,88 @@
+/* ============================================================
+   GOKEYA — marketplace product discovery
+   Search-first layout, facet rail, rating rows on product cards.
+   Palette and spacing follow docs/DESIGN_SYSTEM.md.
+   ============================================================ */
+
+/* ---------- layout ---------- */
+.pdr-layout{display:block}
+.pdr-layout--ready{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;align-items:start}
+.pdr-results{min-width:0}
+
+/* ---------- facet rail ---------- */
+.pdr-facets{display:none;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:sticky;top:84px}
+.pdr-layout--ready .pdr-facets{display:block}
+.pdr-facets__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.pdr-facets__head h3{font-family:var(--display);font-size:16px;font-weight:800;color:var(--ink);margin:0}
+.pdr-facets__clear{border:0;background:none;color:var(--purple);font-size:13px;font-weight:700;text-decoration:underline;padding:8px;min-height:44px;min-width:44px}
+.pdr-facets__clear:hover{color:var(--purple-deep)}
+
+.pdr-facet{border:0;padding:0;margin:0 0 20px}
+.pdr-facet:last-child{margin-bottom:0}
+.pdr-facet legend{font-size:13px;font-weight:700;color:var(--ink-soft);padding:0;margin-bottom:10px}
+.pdr-facet[hidden]{display:none}
+
+.pdr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pdr-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:13px;font-weight:600;color:var(--ink);transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.pdr-chip:hover{border-color:var(--gold);background:var(--lavender)}
+.pdr-chip--active{background:var(--purple);border-color:var(--purple);color:var(--white)}
+.pdr-chip__count{font-size:11px;font-weight:700;opacity:.7}
+
+.pdr-price{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdr-price label{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.pdr-price input{width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--white);font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pdr-price input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--lavender)}
+.pdr-facet__hint{font-size:11px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+
+.pdr-switch{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.pdr-switch input{width:18px;height:18px;accent-color:var(--purple)}
+.pdr-switch[hidden]{display:none}
+
+/* ---------- search row + sort ---------- */
+.pdr-sort select{height:54px;padding:0 42px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6480' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.pdr-sort select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--lavender)}
+
+.pdr-filter-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--white);font-size:13px;font-weight:700;color:var(--ink)}
+.pdr-filter-toggle:hover{border-color:var(--gold)}
+.pdr-filter-count{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--purple);color:var(--white);font-size:11px;font-weight:800;align-items:center;justify-content:center}
+.pdr-filter-count:not(:empty){display:inline-flex}
+
+.pdr-more{display:flex;justify-content:center;margin-top:28px}
+.pdr-more button{min-height:46px}
+.pdr-more button:disabled{cursor:wait;opacity:.65}
+.pdr-active-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pdr-applied{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--mint-2);border-radius:10px;background:var(--lavender);color:var(--purple);font-size:13px;font-weight:600;text-align:left}
+.pdr-applied span:first-child{min-width:0;overflow-wrap:anywhere}
+.pdr-applied span:last-child{font-size:20px;line-height:1}
+.pdr-applied:hover{border-color:var(--purple)}
+.pdr-results .empty-state{grid-column:1/-1;border:1px dashed var(--mint-2);border-radius:var(--radius);background:var(--white)}
+.pdr-results .empty-state p{max-width:48ch;margin:0 auto 20px}
+.pdr-results [aria-busy="true"]{cursor:progress}
+
+/* ---------- rating row on a product card ---------- */
+.pdr-rating{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-top:1px}
+.pdr-rating__stars{display:inline-flex;gap:1px;line-height:0}
+.pdr-rating__star{width:13px;height:13px;fill:var(--line);color:transparent}
+.pdr-rating__star--filled{fill:var(--amber)}
+.pdr-rating__value{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.pdr-rating__count{font-variant-numeric:tabular-nums}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .pdr-layout--ready{grid-template-columns:minmax(0,1fr);gap:18px}
+  .pdr-layout--ready .pdr-facets{display:none;position:static;margin-bottom:4px}
+  .pdr-layout--ready .pdr-facets.pdr-facets--open{display:block}
+  .pdr-filter-toggle{display:inline-flex}
+  .pdr-sort{flex:1}
+  .pdr-sort select{width:100%;height:48px}
+  .pdr-search{width:100%}
+  .search-box{min-width:0}
+  .pdr-results .search-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+  .pdr-search{grid-column:1/-1}
+  .pdr-sort{min-width:0}
+}
+
+@media (max-width:560px){
+  .pdr-facets{padding:16px}
+  .pdr-price{grid-template-columns:1fr}
+}

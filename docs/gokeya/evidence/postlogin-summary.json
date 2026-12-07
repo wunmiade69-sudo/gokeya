@@ -1,0 +1,274 @@
+[
+  {
+    "role": "customer",
+    "route": "/account",
+    "viewport": "1440x900",
+    "screenshot": "postlogin-customer-desktop.png",
+    "path": "/account",
+    "title": "My account | GOKEYA",
+    "header": "Discover\nCategories\nTrack order\nHow it works\npaxitest2026@gmail.com\nBag\n0",
+    "footer": "Privacy\nTerms\nShipping & returns\nSupport\nMerchant portal\nStaff login\n© 2026 GOKEYA · A marketplace by GOKE · Technology That Moves You Forward.",
+    "headerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Discover",
+        "href": "/#discover"
+      },
+      {
+        "text": "Categories",
+        "href": "/#categories"
+      },
+      {
+        "text": "Track order",
+        "href": "/order-track"
+      },
+      {
+        "text": "How it works",
+        "href": "/#how-it-works"
+      },
+      {
+        "text": "paxitest2026@gmail.com",
+        "href": "/account"
+      }
+    ],
+    "footerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "text": "Terms",
+        "href": "/terms"
+      },
+      {
+        "text": "Shipping & returns",
+        "href": "/shipping-returns"
+      },
+      {
+        "text": "Support",
+        "href": "/support"
+      },
+      {
+        "text": "Merchant portal",
+        "href": "/merchant/login"
+      },
+      {
+        "text": "Staff login",
+        "href": "/admin/login"
+      }
+    ],
+    "signInVisible": false,
+    "bodyStart": "Skip to content\nDiscover\nCategories\nTrack order\nHow it works\npaxitest2026@gmail.com\nBag\n0\nGOKEYA\naccount\nYOUR SHOPPING SPACE\n\nMY ACCOUNT\n\nOverview\nMy orders\nReviews\nTrack order\nWishlist\nAddresses\nNotifications\nNo unread notifications\nCoupons\nSupport\nProfile & settings\nNeed a hand?\n\nOur customer care team is here for orders, payments and account help.\n\nVisit support\nWELCOME BACK\nHello, PAXI Test Customer\nP\nGOKEYA ACCOUNT\nGood to see you, PAXI.\n\nYour orders, saved finds and account details — all i"
+  },
+  {
+    "role": "customer",
+    "route": "/account",
+    "viewport": "390x844",
+    "screenshot": "postlogin-customer-mobile.png",
+    "path": "/account",
+    "title": "My account | GOKEYA",
+    "header": "Bag\n0",
+    "footer": "Privacy\nTerms\nShipping & returns\nSupport\nMerchant portal\nStaff login\n© 2026 GOKEYA · A marketplace by GOKE · Technology That Moves You Forward.",
+    "headerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Discover",
+        "href": "/#discover"
+      },
+      {
+        "text": "Categories",
+        "href": "/#categories"
+      },
+      {
+        "text": "Track order",
+        "href": "/order-track"
+      },
+      {
+        "text": "How it works",
+        "href": "/#how-it-works"
+      },
+      {
+        "text": "paxitest2026@gmail.com",
+        "href": "/account"
+      }
+    ],
+    "footerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "text": "Terms",
+        "href": "/terms"
+      },
+      {
+        "text": "Shipping & returns",
+        "href": "/shipping-returns"
+      },
+      {
+        "text": "Support",
+        "href": "/support"
+      },
+      {
+        "text": "Merchant portal",
+        "href": "/merchant/login"
+      },
+      {
+        "text": "Staff login",
+        "href": "/admin/login"
+      }
+    ],
+    "signInVisible": false,
+    "bodyStart": "Skip to content\nBag\n0\nWELCOME BACK\nHello, PAXI Test Customer\nP\nGOKEYA ACCOUNT\nGood to see you, PAXI.\n\nYour orders, saved finds and account details — all in one calm place.\n\nContinue shopping\nTrack an order\nOrders\n2\nYour real order history\nUnread alerts\n0\nFrom your notifications\nSaved items\n0\nOn your wishlist\nAddresses\n13\nSaved delivery details\nRecent orders\n\nYour latest purchases, straight from your order history.\n\nSee all\n#PAXI-TEST-AUDIT-2\n27 Nov 2026\nDelivered\nPaid\nGOKEYA store\nDelivery\n₦10,0"
+  },
+  {
+    "role": "merchant",
+    "route": "/merchant/dashboard",
+    "viewport": "1440x900",
+    "screenshot": "postlogin-merchant-desktop.png",
+    "path": "/merchant/dashboard",
+    "title": "Merchant workspace | GOKEYA",
+    "header": "Discover\nCategories\nTrack order\nHow it works\npaxitestmerchant2026@gmail.com\nBag\n0",
+    "footer": "Privacy\nTerms\nShipping & returns\nSupport\nMerchant portal\nStaff login\n© 2026 GOKEYA · A marketplace by GOKE · Technology That Moves You Forward.",
+    "headerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Discover",
+        "href": "/#discover"
+      },
+      {
+        "text": "Categories",
+        "href": "/#categories"
+      },
+      {
+        "text": "Track order",
+        "href": "/order-track"
+      },
+      {
+        "text": "How it works",
+        "href": "/#how-it-works"
+      },
+      {
+        "text": "paxitestmerchant2026@gmail.com",
+        "href": "/account"
+      }
+    ],
+    "footerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "text": "Terms",
+        "href": "/terms"
+      },
+      {
+        "text": "Shipping & returns",
+        "href": "/shipping-returns"
+      },
+      {
+        "text": "Support",
+        "href": "/support"
+      },
+      {
+        "text": "Merchant portal",
+        "href": "/merchant/login"
+      },
+      {
+        "text": "Staff login",
+        "href": "/admin/login"
+      }
+    ],
+    "signInVisible": false,
+    "bodyStart": "Skip to content\nDiscover\nCategories\nTrack order\nHow it works\npaxitestmerchant2026@gmail.com\nBag\n0\nMERCHANT WORKSPACE\nWelcome back, PAXI Test Store.\n\nYour store is verified and ready to manage.\n\nProducts, inventory, orders, delivery and analytics are managed in the dedicated GOKEYA Merchant Workspace. Sign in at /merchant/login whenever you need to access it.\n\nOpen Merchant Workspace →\n\nReview product approvals · Customer account\n\nPrivacy\nTerms\nShipping & returns\nSupport\nMerchant portal\nStaff log"
+  },
+  {
+    "role": "admin",
+    "route": "/admin/dashboard",
+    "viewport": "1440x900",
+    "screenshot": "postlogin-admin-desktop.png",
+    "path": "/admin/dashboard",
+    "title": "Admin control centre | GOKEYA",
+    "header": "Discover\nCategories\nTrack order\nHow it works\npaxitestadmin2026@gmail.com\nBag\n0",
+    "footer": "Privacy\nTerms\nShipping & returns\nSupport\nMerchant portal\nStaff login\n© 2026 GOKEYA · A marketplace by GOKE · Technology That Moves You Forward.",
+    "headerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Discover",
+        "href": "/#discover"
+      },
+      {
+        "text": "Categories",
+        "href": "/#categories"
+      },
+      {
+        "text": "Track order",
+        "href": "/order-track"
+      },
+      {
+        "text": "How it works",
+        "href": "/#how-it-works"
+      },
+      {
+        "text": "paxitestadmin2026@gmail.com",
+        "href": "/account"
+      }
+    ],
+    "footerLinks": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "text": "Terms",
+        "href": "/terms"
+      },
+      {
+        "text": "Shipping & returns",
+        "href": "/shipping-returns"
+      },
+      {
+        "text": "Support",
+        "href": "/support"
+      },
+      {
+        "text": "Merchant portal",
+        "href": "/merchant/login"
+      },
+      {
+        "text": "Staff login",
+        "href": "/admin/login"
+      }
+    ],
+    "signInVisible": false,
+    "bodyStart": "Skip to content\nDiscover\nCategories\nTrack order\nHow it works\npaxitestadmin2026@gmail.com\nBag\n0\nOverview\nSales analytics\nCustomers\nMerchants & KYC\nProduct approvals\nPayments & refunds\nSupport cases\nAudit log\nLocations\nRisk & security\nDelivery\nPromotions\nReferrals\nRoles & access\nAdmin\n\nGOKEYA operations control centre\n\nCould not load this section\ncolumn kyc_cases.status does not exist\nPrivacy\nTerms\nShipping & returns\nSupport\nMerchant portal\nStaff login\n© 2026 GOKEYA · A marketplace by GOKE · Techn"
+  }
+]

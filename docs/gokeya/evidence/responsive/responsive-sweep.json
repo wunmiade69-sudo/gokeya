@@ -1,0 +1,830 @@
+{
+  "generated": "2026-11-29T14:18:01.759Z",
+  "viewports": [
+    "320x568",
+    "360x800",
+    "390x844",
+    "430x932",
+    "600x960",
+    "768x1024",
+    "1024x768",
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+  ],
+  "routes": [
+    "/discover",
+    "/product/11111111-1111-4111-8111-111111111111",
+    "/checkout",
+    "/account"
+  ],
+  "results": [
+    {
+      "viewport": "320x568",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 321,
+      "clientW": 320,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 2,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 30,
+        "h": 30,
+        "tag": "button",
+        "label": "Remove from wishlist"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "320x568",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 321,
+      "clientW": 320,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "320x568",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 321,
+      "clientW": 320,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "320x568",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 321,
+      "clientW": 320,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 64,
+        "h": 26,
+        "tag": "a",
+        "label": "Order help"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "360x800",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 2,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 30,
+        "h": 30,
+        "tag": "button",
+        "label": "Remove from wishlist"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "360x800",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "360x800",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "360x800",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 109,
+        "h": 30,
+        "tag": "button",
+        "label": "Visit support"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "390x844",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 2,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 30,
+        "h": 30,
+        "tag": "button",
+        "label": "Remove from wishlist"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "390x844",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "390x844",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "390x844",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 109,
+        "h": 30,
+        "tag": "button",
+        "label": "Visit support"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "430x932",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 430,
+      "clientW": 430,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 2,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 30,
+        "h": 30,
+        "tag": "button",
+        "label": "Remove from wishlist"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "430x932",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 430,
+      "clientW": 430,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "430x932",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 430,
+      "clientW": 430,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "430x932",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 430,
+      "clientW": 430,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 109,
+        "h": 30,
+        "tag": "button",
+        "label": "Visit support"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "600x960",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 600,
+      "clientW": 600,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 2,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 188,
+        "h": 18,
+        "tag": "a",
+        "label": "PAXI TEST ITEM - audit only"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "600x960",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 600,
+      "clientW": 600,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "600x960",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 600,
+      "clientW": 600,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "600x960",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 600,
+      "clientW": 600,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": true,
+      "searchVisible": false,
+      "smallestTarget": {
+        "w": 109,
+        "h": 30,
+        "tag": "button",
+        "label": "Visit support"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 3,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 188,
+        "h": 18,
+        "tag": "a",
+        "label": "PAXI TEST ITEM - audit only"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "768x1024",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 109,
+        "h": 30,
+        "tag": "button",
+        "label": "Visit support"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 1024,
+      "clientW": 1024,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 3,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 188,
+        "h": 18,
+        "tag": "a",
+        "label": "PAXI TEST ITEM - audit only"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 1024,
+      "clientW": 1024,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 1024,
+      "clientW": 1024,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 145,
+        "h": 22,
+        "tag": "a",
+        "label": "Continue shopping →"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "1024x768",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 1024,
+      "clientW": 1024,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": false,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 109,
+        "h": 30,
+        "tag": "button",
+        "label": "Visit support"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "1366x768",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 1366,
+      "clientW": 1366,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 4,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 188,
+        "h": 18,
+        "tag": "a",
+        "label": "PAXI TEST ITEM - audit only"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "1366x768",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 1366,
+      "clientW": 1366,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "1366x768",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 1366,
+      "clientW": 1366,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 174,
+        "h": 22,
+        "tag": "a",
+        "label": "paxitest2026@gmail.com"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "1366x768",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 1366,
+      "clientW": 1366,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 174,
+        "h": 22,
+        "tag": "a",
+        "label": "paxitest2026@gmail.com"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 4,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 188,
+        "h": 18,
+        "tag": "a",
+        "label": "PAXI TEST ITEM - audit only"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 174,
+        "h": 22,
+        "tag": "a",
+        "label": "paxitest2026@gmail.com"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "1440x900",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 174,
+        "h": 22,
+        "tag": "a",
+        "label": "paxitest2026@gmail.com"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    },
+    {
+      "viewport": "1920x1080",
+      "route": "discover",
+      "path": "/discover",
+      "scrollW": 1920,
+      "clientW": 1920,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": 4,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 188,
+        "h": 18,
+        "tag": "a",
+        "label": "PAXI TEST ITEM - audit only"
+      },
+      "h1": "Discover products"
+    },
+    {
+      "viewport": "1920x1080",
+      "route": "product",
+      "path": "/product/11111111-1111-4111-8111-111111111111",
+      "scrollW": 1920,
+      "clientW": 1920,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 98,
+        "h": 16,
+        "tag": "a",
+        "label": "PAXI Test Store"
+      },
+      "h1": "PAXI TEST ITEM - audit only"
+    },
+    {
+      "viewport": "1920x1080",
+      "route": "checkout",
+      "path": "/checkout",
+      "scrollW": 1920,
+      "clientW": 1920,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 174,
+        "h": 22,
+        "tag": "a",
+        "label": "paxitest2026@gmail.com"
+      },
+      "h1": ""
+    },
+    {
+      "viewport": "1920x1080",
+      "route": "account",
+      "path": "/account",
+      "scrollW": 1920,
+      "clientW": 1920,
+      "overflow": false,
+      "overflowers": [],
+      "gridColumns": null,
+      "headerNavVisible": true,
+      "bottomNavVisible": false,
+      "searchVisible": true,
+      "smallestTarget": {
+        "w": 174,
+        "h": 22,
+        "tag": "a",
+        "label": "paxitest2026@gmail.com"
+      },
+      "h1": "Hello, PAXI Test Customer"
+    }
+  ],
+  "consoleErrors": [
+    "warning: Motion system failed to initialize: Event"
+  ],
+  "exceptions": [],
+  "failedRequests": [
+    "Script net::ERR_BLOCKED_BY_ORB"
+  ]
+}

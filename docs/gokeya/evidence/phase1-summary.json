@@ -1,0 +1,48 @@
+[
+  {
+    "file": "phase1-admin-blocked-customer.png",
+    "path": "/admin/login",
+    "title": "Admin sign in | GOKEYA",
+    "notice": "This account is not authorized for administration.",
+    "adminShell": false
+  },
+  {
+    "file": "phase1-admin-mfa-challenge.png",
+    "path": "/admin/login",
+    "title": "Admin sign in | GOKEYA",
+    "promptShown": true,
+    "heading": "Multi-factor authentication required",
+    "intro": "Staff access is confirmed for Super Admin, but this session has not completed multi-factor authentication. Enter the current 6-digit code from your authenticator app to continue.",
+    "hasSecretInDom": false
+  },
+  {
+    "file": "phase1-admin-mfa-rejected.png",
+    "error": "That code was not accepted. Check your authenticator app and try again with the current code.",
+    "errorHidden": false,
+    "stillOnPortal": true,
+    "rejected": true
+  },
+  {
+    "file": "phase1-admin-control-centre.png",
+    "path": "/admin/dashboard",
+    "title": "Admin control centre | GOKEYA",
+    "sections": 14,
+    "aal": "aal2",
+    "opened": true
+  },
+  {
+    "file": "phase1-customer-drawer-mobile.png",
+    "path": "/account",
+    "expanded": "true",
+    "sections": 10,
+    "focusOnClose": "cd-nav-close",
+    "backdropVisible": true
+  },
+  {
+    "file": "phase1-admin-drawer-mobile.png",
+    "path": "/admin/dashboard",
+    "expanded": "true",
+    "sections": 14,
+    "focusOnClose": "adm-nav-close"
+  }
+]
