@@ -5,7 +5,11 @@
 - Recorded: 8 December 2026, branch `feat/gokeya-ai-phase1`.
 - Module in [approved delivery map](CAPABILITY-MAP-delivery.md).
 - Requirements were presented with the companion journey specification. The
+<<<<<<< HEAD
   owner's subsequent “now build it finish” is recorded as acceptance of those
+=======
+  owner's subsequent "now build it finish" is recorded as acceptance of those
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   presented requirements, not approval of an unwritten task package or unknown
   global deletion/scheduler operation.
 - This file persists that specification. The [remaining plan](tasks/delivery/remaining-plan.md)

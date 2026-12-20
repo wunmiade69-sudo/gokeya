@@ -38,13 +38,19 @@ class AuthRepository {
   }) async {
     try {
       await _client.auth.verifyOTP(
+<<<<<<< HEAD
         email: email.trim().toLowerCase(),
         token: code.trim(),
+=======
+        token: HashProvider.sha256(convert.utf8.encode(code)),
+        email: email.trim().toLowerCase(),
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
         type: OtpType.email,
       );
     } on AuthException catch (error) {
       throw AuthFailure(_friendly(error.message));
     } catch (_) {
+<<<<<<< HEAD
       throw const AuthFailure('That code could not be verified. Request a new code.');
     }
   }
@@ -215,5 +221,11 @@ class AuthRepository {
     }
     if (m.contains('rate limit')) return 'Too many attempts. Please wait a moment.';
     return message;
+=======
+      throw const AuthFailure(
+        'We could not verify the code. Try again.',
+      );
+    }
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   }
 }

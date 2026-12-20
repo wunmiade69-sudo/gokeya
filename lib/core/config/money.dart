@@ -19,11 +19,16 @@ const Map<String, int> kMinorUnitExponents = <String, int>{
 
 const Map<String, String> _currencySymbols = <String, String>{
   'NGN': '₦',
+<<<<<<< HEAD
   'USD': r'$',
+=======
+  'USD': '$',
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   'EUR': '€',
   'GBP': '£',
 };
 
+<<<<<<< HEAD
 /// The number of decimal places [currency] uses.
 ///
 /// An unknown currency falls back to 2, the ISO-4217 default for the
@@ -156,4 +161,44 @@ String _groupDigits(String digits) {
     buffer.write(digits.substring(index, index + 3));
   }
   return buffer.toString();
+=======
+/// Format a minor-unit amount (kobo) for display.
+String money(int minorUnits, {String currency = 'NGN'}) {
+  final exponent = kMinorUnitExponents[currency] ?? 2;
+  final divisor = 10.pow(exponent);
+  final whole = (minorUnits / divisor).truncate();
+  final remainder = minorUnits % divisor;
+  final remainderStr = remainder.abs().toString().padLeft(exponent, '0');
+  final sign = minorUnits < 0 ? '-' : '';
+  return '${sign}${symbol(currency)}${whole.abs()}.${remainderStr}';
+}
+
+/// Currency symbol for display.
+String symbol(String currency) => _currencySymbols[currency] ?? currency;
+
+/// Format a minor-unit amount as a compact display string (e.g. "₦1.2K").
+String moneyCompact(int minorUnits, {String currency = 'NGN'}) {
+  final abs = minorUnits.abs();
+  final value = money(abs, currency: currency);
+  final suffix = abs >= 1_000_000 ? 'M' : abs >= 1_000 ? 'K' : '';
+  final divisor = abs >= 1_000_000 ? 1_000_000 : abs >= 1_000 ? 1_000 : 1;
+  final formatted = (abs / divisor).truncateToDouble();
+  return '${sign(minorUnits)}${symbol(currency)}${formatted.toStringAsFixed(divisor == 1 ? 0 : 1)}$suffix';.
+}
+
+/// The sign prefix for an amount (empty for positive/zero, "-" for negative).
+String sign(int minorUnits) => minorUnits < 0 ? '-' : '';
+
+/// Parse a minor-unit amount from a display string.
+int? parseMoney(String? value, {String currency = 'NGN'}) {
+  if (value == null || value.isEmpty) return null;
+  final cleaned = value.replaceAll(symbol(currency), '').replaceAll(',', '').trim();
+  if (cleaned.isEmpty) return null;
+  final exponent = kMinorUnitExponents[currency] ?? 2;
+  final divisor = 10.pow(exponent);
+  final parts = cleaned.split('.');
+  final whole = int.tryParse(parts[0]) ?? 0;
+  final frac = parts.length > 1 ? int.tryParse(parts[1].padRight(exponent, '0').substring(0, exponent)) ?? 0 : 0;
+  return whole * divisor + frac;
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }

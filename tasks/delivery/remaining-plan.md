@@ -5,7 +5,11 @@
 - Date: 8 December 2026. Branch: `feat/gokeya-ai-phase1` (dirty; no commit/push).
 - Accepted requirements: [retention](../../SPEC-delivery-location-retention.md)
   and [journey](../../SPEC-delivery-journey-acceptance.md), presented before the
+<<<<<<< HEAD
   owner's “now build it finish”.
+=======
+  owner's "now build it finish".
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 - **This detailed plan and its tasks are newly proposed, not already reviewed.**
   Repository rules require their review before implementation. A request to
   implement a preceding specification is not approval of unseen task details.
@@ -45,6 +49,7 @@ merchant header, checkout, accounting or AI systems.
 
 ```text
 Accepted module specs → task/safety review → P0 preserved baseline
+<<<<<<< HEAD
                                            ↓
                              R1 targeted read-only inspection
                                            ↓
@@ -69,6 +74,30 @@ Accepted module specs → task/safety review → P0 preserved baseline
                                   C3 evidence checkpoint
                                            ↓
                        V1 regressions → V2 review → D1 handover
+=======
+                                            ↓
+                             R1 targeted read-only inspection
+                                            ↓
+                                   C1 evidence checkpoint
+                                            ↓
+                          J1 transport policy → J2 fixture generator
+                                            ↓
+                          J3 Auth/MFA → J4 runner isolation
+                                            ↓
+                          J5 cleanup guards → J6 offline assembly
+                                            ↓
+                                   C2 evidence checkpoint
+                                            ↓
+                        J7 exact setup/cleanup readiness review
+                                            ↓
+                        J8 real journey → J9 negative/recovery
+                                            ↓
+                        J10 approved cleanup (also on failure)
+                                            ↓
+                                   C3 evidence checkpoint
+                                            ↓
+                        V1 regressions → V2 review → D1 handover
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 ```
 
 After plan/tasks approval, C1/C2/C3 are **record-and-present evidence checkpoints**,

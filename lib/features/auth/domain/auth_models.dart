@@ -18,7 +18,11 @@ class RegistrationDetails {
         'full_name': fullName.trim(),
         'phone_number': phoneNumber.trim(),
         'username': username.trim().toLowerCase(),
+<<<<<<< HEAD
       };
+=======
+  };
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }
 
 class AuthFailure implements Exception {

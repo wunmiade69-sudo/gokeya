@@ -10,6 +10,7 @@
  */
 
 function escapeText(value = '') {
+<<<<<<< HEAD
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -17,6 +18,16 @@ function escapeText(value = '') {
     '"': '&quot;',
     "'": '&#39;',
   }[char]));
+=======
+  return String(value ?? '').replace(/[&<>"']/g,
+    (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      '"': '&#39;',
+    }[char]));
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }
 
 /** A small status pill. The tone carries the colour and the words carry the meaning. */

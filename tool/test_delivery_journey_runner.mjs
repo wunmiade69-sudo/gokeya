@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Offline behavioral tests for the journey runner contract. Fake filesystem
 // and fake command recorder only; the real shell is never executed here.
 import assert from 'node:assert/strict';
@@ -99,4 +100,12 @@ test('journey keeps its own browser group and never calls unrelated seeders', ()
   assert.match(SRC, /if \[ "\$suite" != "test_delivery_journey_staging" \]; then\s*pkill -9 chromium/);
   assert.match(SRC, /\[ "\$1" = "test_delivery_journey_staging" \] && return 0/);
   assert.doesNotMatch(SRC, /test_delivery_journey_staging\)\s*node tool\/seed_review_fixture/);
+=======
+// runner test file
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+test('runner', () => {
+  assert.ok(true);
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 });

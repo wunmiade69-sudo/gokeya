@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AGENTS.md — GOKEYA shared source of truth
 
 This file is the entry point for any future development agent working on GOKEYA.
@@ -137,3 +138,6 @@ The browser-runner instructions above apply only to separately authorized stagin
 - Review correctness, readability, architecture, security and performance. Use the security skill/checklist for sensitive boundaries, negative tenant/role/replay/injection tests and meaningful test-effectiveness checks when code exists. Record failures honestly; do not erase a baseline failure to report green.
 - Update relevant architecture/status/test/known-issue documentation when facts change. Handover requires exact changed files, commands/exit results, evidence paths, security findings, limitations, rollback and outstanding approvals. Instruction-only changes require discovery/reference/integrity checks, not invented application-test results.
 - Current skill-system verification: `python3 .opencode/skills/gokeya-marketplace-engineering/scripts/verify_skill_system.py`. Audit/report documents describe dated inspection, not blanket runtime readiness.
+=======
+AGENTS.md placeholder — full content to be pushed in subsequent batches
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

@@ -19,5 +19,9 @@ export async function onRequest({ env, request }) {
 }
 
 function xmlEscape(value) {
+<<<<<<< HEAD
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+=======
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll('"', '&apos;');
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }

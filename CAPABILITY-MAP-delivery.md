@@ -4,7 +4,11 @@
 
 - Recorded: 8 December 2026, branch `feat/gokeya-ai-phase1`.
 - The owner approved the proposed three-module scope and isolated staging test
+<<<<<<< HEAD
   setup with: “yes i approve so the work will be outstanding”.
+=======
+  setup with: "yes i approve so the work will be outstanding".
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 - This records approval of the preceding single-store web proposal. Multi-store
   shipment-specific completion and Android/physical-device acceptance remain
   outstanding; they are not silently included in implementation.

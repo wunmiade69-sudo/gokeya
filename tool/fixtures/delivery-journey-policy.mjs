@@ -184,7 +184,11 @@ export function createJourneyPolicy(context) {
   }
 
   function badPath(pathname) {
+<<<<<<< HEAD
     return /(?:\.\.|\.\.|%2e|%2f|%5c|%00|%252f|\\|\/\/)/i.test(decodeURIComponent(pathname)) || pathname.includes('\\');
+=======
+    return /(?:\.\.|%2e|%2f|%5c|%00|%252f|\\|\/\/)/i.test(decodeURIComponent(pathname)) || pathname.includes('\\`);
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   }
 
   function checkBody(descriptor, allowedFields, raw = false) {
@@ -248,7 +252,11 @@ export function createJourneyPolicy(context) {
     if (descriptor.redirect && descriptor.redirect !== 'manual' && descriptor.redirect !== 'error') return deny('redirects not allowed');
     if (role && !knownRoles.has(role) && !['anon', 'signed-link', 'cleanup'].includes(role)) return deny('unknown actor');
     // Inspect the raw path before URL normalisation can erase ../ segments.
+<<<<<<< HEAD
     const rawPath = String(descriptor.url).replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[?#]/)[0];
+=======
+    const rawPath = String(descriptor.url).replace(/^[a-z][a-z0-9+.-]*:///i, '').split(/[?#]/)[0];
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
     if (/(?:\.\.|%2e|%2f|%5c|%00|%252f|\\|\/\/)/i.test(rawPath)) return deny('path traversal not allowed');
     let url;
     try { url = new URL(String(descriptor.url)); } catch { return deny('unparseable URL'); }

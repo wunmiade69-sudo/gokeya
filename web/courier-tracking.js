@@ -19,6 +19,7 @@ export function validCourierPoint(point) {
     && Math.abs(point.latitude) <= 90 && Math.abs(point.longitude) <= 180);
 }
 
+<<<<<<< HEAD
 export function isFreshCourierPoint(point, now = Date.now()) {
   if (!validCourierPoint(point)) return false;
   const age = now - new Date(point.captured_at).getTime();
@@ -112,4 +113,18 @@ export function renderCourierTracking(container, ctx = {}, options = {}) {
   }, 5000);
   render();
   return { ready: refresh(), refresh, destroy() { destroyed = true; ++epoch; shipments = []; api.destroy(); clearInterval(timer); clearInterval(freshnessTimer); container.removeEventListener('click', onClick); document.removeEventListener('visibilitychange', onVisibility); } };
+=======
+export function courierTrackingResult(raw) {
+  if (!raw) return null;
+  const steps = [];
+  let latest = null;
+  for (const [key, label, tsKey] of STEPS) {
+    const v = raw[key];
+    if (v) {
+      steps.push({ key, label, at: v });
+      if (!latest || v > latest.at) latest = { key, label, at: v };
+    }
+  }
+  return { steps, latest };
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }

@@ -11,7 +11,11 @@ Keep the completed first-module `plan.md`/`todo.md` and paused AI tasks unchange
 ## Approval and continuity
 
 - [x] Owner requested the end-to-end programme and accepted presented module specs
+<<<<<<< HEAD
   with “now build it finish”.
+=======
+  with "now build it finish".
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 - [x] Owner directed continuation with GOKEYA's own project; the unrelated
   `ELeP` project was not substituted.
 - [ ] Owner reviews this new detailed plan, task list and safety contract.

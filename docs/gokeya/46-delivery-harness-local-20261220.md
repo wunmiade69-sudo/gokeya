@@ -3,7 +3,11 @@
 ## Outcome and authority
 
 **Local harness work complete; hosted acceptance blocked.** The owner accepted
+<<<<<<< HEAD
 the two presented module specifications with “now build it finish” and
+=======
+the two presented module specifications with "now build it finish" and
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 subsequently directed continuation using GOKEYA's own project. The newly written
 detailed task list and staging safety contract remain the governing review gate
 for any fixture or hosted mutation. This report records only local work.
@@ -21,7 +25,11 @@ and paused AI work were preserved. The unrelated `ELeP` project
   reason: **project status is INACTIVE; services are not expected to respond
   until it returns to ACTIVE_HEALTHY**.
 - `execute_sql` (including `select 1`) and `list_migrations` failed with
+<<<<<<< HEAD
   “Database is possibly not accessible at the moment” / connection timeout after
+=======
+  "Database is possibly not accessible at the moment" / connection timeout after
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   repeated attempts. Per the recovery rule, inspection stopped rather than
   looping.
 - `get_advisors` returned empty lint lists and `get_storage_config` reported the
@@ -34,7 +42,11 @@ and paused AI work were preserved. The unrelated `ELeP` project
 No fixture, SQL mutation, scheduler change, Auth change, browser journey,
 Cloudflare deployment, provider call or financial action occurred. The existing
 Cloudflare `paxi-commerce-live-test` preview still cannot be updated here:
+<<<<<<< HEAD
 installed Wrangler reports “You are not authenticated” and the Pages connector
+=======
+installed Wrangler reports "You are not authenticated" and the Pages connector
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 has no asset-upload operation. No temporary-account or production deployment was
 attempted.
 

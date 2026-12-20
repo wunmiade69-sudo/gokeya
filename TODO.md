@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Paxi Commerce implementation TODO
 
 ## Authentication and account ownership
@@ -72,3 +73,8 @@
 - [ ] Deploy merchant dashboard (merchant-dashboard/) to Cloudflare Pages.
 - [ ] Configure email/WhatsApp provider credentials (Resend, Twilio, Meta WhatsApp) in provider_configs table.
 - [ ] Set up pg_cron jobs for: cleanup_expired_stock_reservations, cleanup_expired_identity_evidence, notification worker scheduling.
+=======
+# TODO
+
+GOKEYA development tasks.
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

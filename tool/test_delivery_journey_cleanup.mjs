@@ -20,7 +20,11 @@ const fixture = { projectUrl: BACKEND, run: 'run-marker', ids, actors, reference
 const names = [U(30) + '.png', U(31) + '.png', U(32) + '.png'];
 const listed = names.map((name, i) => ({ name, id: 'obj' + i }));
 const jwt = (payload) => 'h.' + Buffer.from(JSON.stringify(payload)).toString('base64url') + '.s';
+<<<<<<< HEAD
 const stops = (fn, reason) => assert.throws(fn, (e) => /STOP:/.test(e.message) && (!reason || reason.test(e.message)));
+=======
+const stops = (fn, reason) => assert.throws(fn, (e) => /STOP:/.test(e.message) && (!reason || reason.test(e.message));
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 
 test('detach receipt requires matching project/run/ownership/target and completion flags', () => {
   const good = { projectUrl: BACKEND, fixtureRun: 'run-marker', ownershipUserId: ids.courier,

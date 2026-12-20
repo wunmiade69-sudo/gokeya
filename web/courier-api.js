@@ -1,6 +1,10 @@
 /* Shared authenticated transport. No service keys, session copies or GPS storage. */
 export const escapeCourierHtml = (value = '') => String(value ?? '').replace(/[&<>"']/g,
+<<<<<<< HEAD
   (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+=======
+  (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '&quot;': '&#39;' }[c]));
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -17,6 +21,7 @@ export function courierWorkspaceResult(value) {
   }
   return value;
 }
+<<<<<<< HEAD
 
 export function courierTrackingResult(value) {
   if (!Array.isArray(value) || !value.every((row) => shipment(row)
@@ -92,3 +97,5 @@ export function createCourierApi(ctx = {}) {
     destroy() { destroyed = true; pending.forEach((abort) => abort.abort()); pending.clear(); },
   };
 }
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

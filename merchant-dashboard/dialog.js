@@ -15,6 +15,7 @@ export function mountDialog(overlay, { onClose = () => overlay.remove() } = {}) 
     dialog.setAttribute('aria-labelledby', heading.id);
   }
   dialog.querySelectorAll('.form-group > label').forEach((label, index) => {
+<<<<<<< HEAD
     if (label.htmlFor || label.querySelector('input,select,textarea')) return;
     const input = label.parentElement.querySelector('input:not([type="hidden"]),select,textarea');
     if (!input) return;
@@ -61,4 +62,10 @@ export function mountDialog(overlay, { onClose = () => overlay.remove() } = {}) 
     if (opener?.isConnected) opener.focus({ preventScroll: true });
   });
   observer.observe(document.body, { childList: true });
+=======
+    if (label.htmlFor || label.querySelector('input:not([type="hidden"]),select,textarea')) return;
+    const input = label.parentElement.querySelector('input:not([type="hidden"]),select,textarea');
+    if (!input) return;
+  });
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }

@@ -19,9 +19,13 @@ String generateUuidV4() {
       .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
       .join();
 
+<<<<<<< HEAD
   return '${hex.substring(0, 8)}-'
       '${hex.substring(8, 12)}-'
       '${hex.substring(12, 16)}-'
       '${hex.substring(16, 20)}-'
       '${hex.substring(20)}';
+=======
+  return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }

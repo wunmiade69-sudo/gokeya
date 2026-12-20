@@ -17,8 +17,11 @@ export function verifyDetachReceipt(receipt, fixture) {
   return true;
 }
 
+<<<<<<< HEAD
 // Fresh authority is established by a server-side workspace read, never by
 // decoding a JWT. The decoded claims are only a local consistency check.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 export function verifyCleanupSession({ session, claims, workspace, fixture }) {
   if (!session?.access_token || !claims || claims.sub !== fixture.ids.courier) stop('cleanup session is not the fixture courier');
   if (!(claims.exp * 1000 > Date.now() + 30000)) stop('cleanup session is not fresh');
@@ -33,8 +36,11 @@ export function verifyVersioning(state, { reviewedVersionCleanup = false } = {})
   stop('bucket versioning ' + String(state) + ' has no reviewed fixture-specific version cleanup');
 }
 
+<<<<<<< HEAD
 // Enumeration must match the exact known inventory: no missing, extra or
 // foreign object, no directory entries, no prefix-only destructive fallback.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 export function enumerateFixtureObjects(listed, fixture, expectedNames) {
   if (!Array.isArray(listed)) stop('object listing is not an array');
   if (listed.length > 3 || listed.length !== expectedNames.length) stop('unexpected fixture object count');
@@ -62,8 +68,11 @@ export function verifyResidual(listedAgain) {
   return true;
 }
 
+<<<<<<< HEAD
 // An independent receipt is emitted only after the API deletion and a fresh
 // residual verification; it is not the cleanup tool's own success boolean.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 export function completionReceipt({ fixture, paths, artifactHash, at = new Date().toISOString() }) {
   if (!Array.isArray(paths) || paths.length < 1 || paths.length > 3) stop('receipt has no bounded deletion set');
   if (!UUID.test(artifactHash || '') && !/^[0-9a-f]{64}$/.test(artifactHash || '')) stop('receipt missing artifact hash');
@@ -72,12 +81,19 @@ export function completionReceipt({ fixture, paths, artifactHash, at = new Date(
     deletedCount: paths.length, artifactHash, verifiedResidual: true, at };
 }
 
+<<<<<<< HEAD
 // Unexpected dependent records stop the final SQL cleanup rather than widening
 // the delete set. Expected values come from the reviewed fixture inventory.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 export function verifyDependencies(state, expected) {
   for (const [key, count] of Object.entries(expected)) {
     if (!Number.isInteger(state?.[key])) stop('dependency inventory missing: ' + key);
     if (state[key] !== count) stop('unexpected dependency count for ' + key + ': ' + state[key] + ' != ' + count);
   }
   return true;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

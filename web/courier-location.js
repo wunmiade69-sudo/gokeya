@@ -28,6 +28,7 @@ export function createCourierLocation({ geolocation, setConsent, record, isSecur
     message = 'GPS capture has stopped on this device.';
     notify();
     const ids = [...pending];
+<<<<<<< HEAD
     const failures = [];
     for (const id of ids) {
       try {
@@ -112,5 +113,67 @@ export function createCourierLocation({ geolocation, setConsent, record, isSecur
   return {
     start, stop, snapshot,
     destroy() { destroyed = true; return stop({ exiting: true }); },
+=======
+    pending.clear();
+    for (const id of ids) {
+      if (record) record(id, { active: false, revoked: true, timestamp: (now || Date.now)() });
+    }
+    notify();
+  }
+  async function startCapture({ assignmentId: aid, geolocation: geo, consent: given } = {}) {
+    if (destroyed) return;
+    if (!geo || !geo.watchPosition) {
+      message = 'Geolocation is not available in this browser.';
+      notify();
+      return;
+    }
+    if (watchId !== null) {
+      message = 'Location sharing is already active.';
+      notify();
+      return;
+    }
+    if (!given) {
+      message = 'Location sharing requires your consent.';
+      notify();
+      return;
+    }
+    assignmentId = aid;
+    message = 'Requesting location permission...';
+    notify();
+    watchId = geo.watchPosition(
+      (pos) => {
+        const { latitude, longitude, accuracy } = pos.coords;
+        const point = { latitude, longitude, accuracy, timestamp: pos.timestamp };
+        if (!validCourierPoint(point)) {
+          message = 'Location accuracy is too low.';
+          notify();
+          return;
+        }
+        lastPing = (now || Date.now)();
+        enqueue(() => record(assignmentId, point).then((ok) => {
+          if (!ok) {
+            message = 'Location update was not confirmed by the server.';
+            notify();
+          }
+        }).catch((err) => {
+          message = 'Location update failed: ' + (err?.message || String(err));
+          notify();
+        }));
+      },
+      (err) => {
+        message = 'Location access was denied or failed.';
+        notify();
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+    );
+  }
+  return {
+    startCapture,
+    stop,
+    clearWatch,
+    snapshot,
+    isCapturing: () => watchId !== null,
+    assignmentId: () => assignmentId,
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   };
 }

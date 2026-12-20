@@ -34,7 +34,10 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
     return expression;
   };
 
+<<<<<<< HEAD
   // Genuine UI login in a clean context; session is read only after success.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   async function login(role, page, { expectUserId } = {}) {
     const cfg = LOGIN_FORMS[role];
     assert.ok(cfg, 'no reviewed login form for role: ' + role);
@@ -46,8 +49,11 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
       + `document.querySelector(${JSON.stringify(cfg.password)}).value=${JSON.stringify(actor.password)};`
       + `document.querySelector(${JSON.stringify(cfg.form)}).requestSubmit();return true})()`;
     await io.ev(page, fill);
+<<<<<<< HEAD
     // The staff portal stays on /admin/login and renders its MFA step after a
     // successful password sign-in; other surfaces navigate to their own route.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
     const authenticated = `!!localStorage.getItem('paxi-auth-session')`;
     const success = role === 'admin'
       ? `${authenticated}&&(location.pathname!==${JSON.stringify(cfg.route)}||!!document.querySelector('#pl-mfa-form'))`
@@ -63,8 +69,11 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
     return session;
   }
 
+<<<<<<< HEAD
   // Direct backend check: an AAL1 reviewer session must still be refused by a
   // staff-only operation. Forwarded to staging (negative probe), never faked.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   async function assertAal1Refusal(session) {
     const aal = claims(session.access_token).aal;
     assert.equal(aal, 'aal1', 'reviewer session is not at AAL1 before MFA');
@@ -76,8 +85,11 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
     return result;
   }
 
+<<<<<<< HEAD
   // Privileged preparation (separate evidence from UI login): enroll/verify the
   // one TOTP factor on the synthetic reviewer using real Auth operations.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   async function prepareFactor(aal1Session) {
     assert.equal(reviewer?.id, ids.admin || reviewer?.id, 'reviewer identity is not the synthetic fixture');
     const secret = secretOnce();
@@ -98,7 +110,10 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
     return { factorId };
   }
 
+<<<<<<< HEAD
   // Actual UI MFA challenge upgrades a real AAL1 browser session to AAL2.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   async function completeMfa(page, aal2Check) {
     const secret = secretOnce();
     await io.wait(page, 'mfa-form', `!!document.querySelector('#pl-mfa-form')`);
@@ -108,7 +123,10 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
     assert.match(String(code), /^\d{6}$/, 'computed TOTP code is not six digits');
     const entry = guardNoSecret(`(()=>{document.querySelector('#pl-mfa-code').value=${JSON.stringify(code)};`
       + `document.querySelector('#pl-mfa-form').requestSubmit();return true})()`, secret);
+<<<<<<< HEAD
     // Defensive: only a plain 6-digit value may be typed into the UI.
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
     assert.doesNotMatch(String(code), /[^0-9]/);
     await io.ev(page, entry);
     await io.wait(page, 'aal2', `(()=>{const s=JSON.parse(localStorage.getItem('paxi-auth-session')||'null');`
@@ -123,4 +141,8 @@ export function createAuthJourney({ fixture, io, policy, check = () => {} }) {
   }
 
   return { login, assertAal1Refusal, prepareFactor, completeMfa, getFactorId: () => factorId, claims };
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

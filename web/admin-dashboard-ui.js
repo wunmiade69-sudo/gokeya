@@ -18,6 +18,7 @@ export function mountAdminDialog(overlay) {
   const dialog = overlay.querySelector('.adm-modal-inner');
   const opener = document.activeElement;
   const labelId = `admin-detail-${++dialogNumber}`;
+<<<<<<< HEAD
   dialog.setAttribute('role', 'dialog');
   dialog.setAttribute('aria-modal', 'true');
   dialog.tabIndex = -1;
@@ -65,3 +66,7 @@ export function mountAdminDialog(overlay) {
   observer.observe(document.body, { childList: true });
   return { refresh };
 }
+=======
+  const dialog = overlay.querySelector('.adm-modal-inner');
+  ...
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

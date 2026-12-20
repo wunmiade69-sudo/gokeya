@@ -113,9 +113,15 @@ exact generated artifacts. Direct Auth-table synthetic setup is permitted only
 if its exact reviewed statements match current hosted constraints; otherwise
 stop and propose a supported fixture-only route. No trial-and-error remote setup.
 
+<<<<<<< HEAD
 All setup uses one guarded transaction for database records, exact IDs, uniqueness/
 ownership/run assertions, 30-second statement timeout and bounded locks. Include
 only declared synthetic records and least-privilege staff role; never disable
+=======
+All setup uses one guarded transaction for database records, exact IDs,
+uniqueness/ownership/run assertions, 30-second statement timeout and bounded locks.
+Include only declared synthetic records and least-privilege staff role; never disable
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 triggers, RLS or global workers. Factor enrollment is a separate explicit real
 Auth operation with recorded factor ID and cleanup dependency.
 

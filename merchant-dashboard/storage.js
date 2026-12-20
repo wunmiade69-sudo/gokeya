@@ -5,7 +5,11 @@
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10MB
 
 function baseUrl(supabaseUrl) {
+<<<<<<< HEAD
   return String(supabaseUrl || '').replace(/\/+$/, '');
+=======
+  return String(supabaseUrl || '').replace(//+$/, '');
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 }
 
 export function safeFileName(name = 'image') {
@@ -19,6 +23,7 @@ export function safeFileName(name = 'image') {
 export function encodedPath(path = '') {
   return String(path).split('/').filter(Boolean).map(encodeURIComponent).join('/');
 }
+<<<<<<< HEAD
 
 export function publicObjectUrl(supabaseUrl, bucket, path) {
   return `${baseUrl(supabaseUrl)}/storage/v1/object/public/${encodeURIComponent(bucket)}/${encodedPath(path)}`;
@@ -91,3 +96,5 @@ export function uploadToBucket({
     xhr.send(file);
   });
 }
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76

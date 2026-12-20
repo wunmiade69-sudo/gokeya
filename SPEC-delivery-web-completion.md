@@ -3,8 +3,13 @@
 ## Status and assumptions
 
 - Date: 8 December 2026.
+<<<<<<< HEAD
 - Status: **Specification approved** by the owner's “yes approved all” on
   8 December 2026. The owner subsequently approved the plan/tasks with “approved”.
+=======
+- Status: **Specification approved** by the owner's "yes approved all" on
+  8 December 2026. The owner subsequently approved the plan/tasks with "approved".
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   Checkpoint A accepted; defined local T0–T6 complete under the owner's continued
   approval. Final **191/191** focused tests and **12** syntax checks pass;
   [local handover](docs/gokeya/45-delivery-web-completion-20261208.md) awaits owner
@@ -198,6 +203,12 @@ this is not a visual redesign or authentication repair.
   For ambiguous multi-store data assert refusal, not a new completion workflow.
 - Demonstrate test effectiveness with a deliberate relevant condition mutation,
   focused failure, exact restoration of that mutation and recovery run.
+<<<<<<< HEAD
+=======
+
+## Testing strategy (continued)
+
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 - Local tests cannot prove current RLS/grants, actual login forms, uploaded document
   privacy or hosted atomicity. Carry those checks to the later real staging module;
   do not seed sessions and claim login-form coverage.
@@ -236,8 +247,13 @@ operation occurs during this first-module specification turn.
 5. Handover lists exact files/commands/exits/evidence, failures, security findings,
    limitations and non-destructive rollback limited to this module's own edits.
 6. Retention inspection and final real-login staging acceptance remain next modules.
+<<<<<<< HEAD
    Completion wording is “locally verified single-store web module”, not “delivery
    production-ready”. Multi-store, device/native, provider and operational gates
+=======
+   Completion wording is "locally verified single-store web module", not "delivery
+   production-ready". Multi-store, device/native, provider and operational gates
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
    remain individually visible.
 
 ## Open decisions and next approval

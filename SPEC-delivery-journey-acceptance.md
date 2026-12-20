@@ -4,7 +4,11 @@
 
 - Recorded: 8 December 2026, branch `feat/gokeya-ai-phase1`.
 - Module in [approved delivery map](CAPABILITY-MAP-delivery.md).
+<<<<<<< HEAD
 - The owner answered the two presented specifications with “now build it finish”.
+=======
+- The owner answered the two presented specifications with "now build it finish".
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
   This records acceptance of those requirements, not an unseen detailed plan,
   staging setup/cleanup implementation or unspecified backend change.
 - [Remaining plan](tasks/delivery/remaining-plan.md),
@@ -48,6 +52,10 @@ from newer official examples.
 
 Customer, merchant and courier use clean separate browser contexts and actual
 login forms. The harness must not seed authentication into browser storage.
+<<<<<<< HEAD
+=======
+
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
 Direct verification requests may reuse legitimately browser-obtained sessions
 privately. Synthetic setup is not public registration/email-recovery evidence.
 

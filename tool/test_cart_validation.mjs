@@ -19,6 +19,7 @@ for (const price of [undefined, null, '', '100', NaN, Infinity, -1, 0.5, Number.
     assert.throws(() => cartUnitPrice({ price_kobo: price }), error => error.code === 'cart_price_unavailable');
   });
 }
+<<<<<<< HEAD
 
 test('an explicit sale price including zero is retained; an invalid sale price never falls back', () => {
   assert.equal(cartUnitPrice({ price_kobo: 1000000, sale_price_kobo: 900000 }), 900000);
@@ -55,3 +56,5 @@ test('actual bag loader preserves good prices and existing sold-out removal beha
   const soldOut = cartHarness([{ product_id: 'fixture-product', stock_status: 'out_of_stock' }]);
   assert.equal(await soldOut.load(), null); assert.equal(soldOut.state.cart, null); assert.equal(soldOut.saves(), 1);
 });
+=======
+>>>>>>> eb899700b4f70fe8540b525a4338545f5abe7e76
