@@ -1,12 +1,19 @@
 #!/usr/bin/env node
 /* STAGING ONLY. Run AFTER guarded detach.sql and BEFORE cleanup.sql.
- * Deletes only this private synthetic courier's objects using its real session.
- * Never deletes storage metadata via SQL; never prints tokens or signed URLs.
+ * Deletes only this synthetic courier's registered object bytes via its real
+ * session. No bucket-wide delete, no SQL Storage metadata edit, no token log.
+ * Refuses when versioning/ownership/detach/dependencies are not proven.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createJourneyPolicy } from './fixtures/delivery-journey-policy.mjs';
+import {
+  verifyDetachReceipt, verifyCleanupSession, verifyVersioning, enumerateFixtureObjects,
+  classifyFixtureDelete, verifyResidual, completionReceipt, verifyDependencies,
+} from './fixtures/delivery-journey-cleanup.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const fixturePath = process.env.GOKEYA_DELIVERY_FIXTURE;
@@ -17,37 +24,45 @@ const backend = 'https://ychrpqszowkdaywtfmca.supabase.co';
 assert.equal(fixture.projectUrl, backend);
 assert.equal(fixture.syntheticEvidenceOnly, true);
 assert.match(fixture.ids.courier, /^[0-9a-f-]{36}$/);
-const session = JSON.parse(readFileSync(path.join(directory, 'courier-session.json')));
-const claims = JSON.parse(Buffer.from(session.access_token.split('.')[1], 'base64url'));
-assert.equal(claims.sub, fixture.ids.courier);
-assert.ok(claims.exp * 1000 > Date.now() + 30000, 'Fresh fixture courier session required');
 const config = Object.fromEntries(readFileSync(path.join(root, 'web/.dev.vars'), 'utf8').split(/\r?\n/).filter((s) => /^[A-Z_]+=/.test(s)).map((s) => {
   const at = s.indexOf('='); return [s.slice(0, at), s.slice(at + 1).trim().replace(/^(["'])(.*)\1$/, '$2')];
 }));
 assert.equal(config.SUPABASE_URL.replace(/\/+$/, ''), backend);
+
+const detachReceipt = JSON.parse(readFileSync(path.join(directory, 'detach-receipt.json')));
+verifyDetachReceipt(detachReceipt, fixture);
+verifyVersioning(process.env.GOKEYA_KYC_VERSIONING || 'unknown', {
+  reviewedVersionCleanup: process.env.GOKEYA_KYC_VERSION_REVIEWED === 'true',
+});
+const session = JSON.parse(readFileSync(path.join(directory, 'courier-session.json')));
+const claims = JSON.parse(Buffer.from(session.access_token.split('.')[1], 'base64url'));
+const policy = createJourneyPolicy({
+  site: 'http://127.0.0.1:8788', merchant: 'http://127.0.0.1:8789', backend,
+  ids: fixture.ids, actors: fixture.actors, reference: fixture.reference,
+});
 async function request(endpoint, method, body) {
-  const response = await fetch(`${backend}/${endpoint}`, { method, headers: {
+  const url = backend + '/' + endpoint;
+  const decision = policy.classify({ source: 'cleanup', role: 'cleanup', method, url,
+    bodyText: body === undefined ? undefined : JSON.stringify(body) });
+  assert.equal(decision.allow, true, 'Cleanup request refused by policy: ' + decision.reason);
+  const response = await fetch(url, { method, headers: {
     apikey: config.SUPABASE_ANON_KEY, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json',
-  }, body: JSON.stringify(body), signal: AbortSignal.timeout(25000) });
+  }, body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(25000) });
   assert.ok(response.ok, `Cleanup HTTP refused (${response.status}); stop and inspect without blind retry`);
   return response.json();
 }
 const state = await request('rest/v1/rpc/courier_get_workspace', 'POST', {});
-assert.equal(state.profile?.verification_status, 'draft', 'Guarded detach.sql must unlock this synthetic courier first');
-assert.equal(state.documents.length, 0, 'Detach document records before deleting fixture bytes');
+verifyCleanupSession({ session, claims, workspace: state, fixture });
+const expectedNames = JSON.parse(readFileSync(path.join(directory, 'courier-objects.json'))).names;
 const list = () => request('storage/v1/object/list/courier-kyc', 'POST', { prefix: fixture.ids.courier + '/', limit: 100, offset: 0 });
-const objects = await list();
-assert.ok(Array.isArray(objects) && objects.length <= 3, 'Unexpected fixture object count; stop');
-const prefixes = objects.map((object) => {
-  assert.match(object.name, /^[0-9a-f-]{36}\.png$/, 'Unexpected synthetic object name; stop');
-  assert.ok(object.id, 'Refuse directory traversal or a folder entry');
-  return fixture.ids.courier + '/' + object.name;
+const paths = enumerateFixtureObjects(await list(), fixture, expectedNames);
+classifyFixtureDelete(policy, paths);
+if (paths.length) await request('storage/v1/object/courier-kyc', 'DELETE', { prefixes: paths });
+verifyResidual(await list());
+verifyDependencies(JSON.parse(readFileSync(path.join(directory, 'dependency-inventory.json'))), {
+  pings: 4, assignments: 3, confirmations: 1, outbox: 6, audit: 5,
 });
-if (prefixes.length) await request('storage/v1/object/courier-kyc', 'DELETE', { prefixes });
-const remaining = await list();
-assert.equal(remaining.length, 0, 'Fixture bytes remain; do not run database cleanup yet');
-const report = { at: new Date().toISOString(), fixtureRun: fixture.run, projectUrl: backend,
-  scope: 'Real Storage API deletion by the detached synthetic courier. No SQL Storage deletion.',
-  objectsDeleted: prefixes.length, objectsRemaining: remaining.length };
-writeFileSync(path.join(directory, 'storage-cleanup-report.json'), JSON.stringify(report, null, 2) + '\n', { mode: 0o600 });
-console.log(JSON.stringify(report));
+const artifactHash = createHash('sha256').update(readFileSync(fixturePath)).digest('hex');
+const receipt = completionReceipt({ fixture, paths, artifactHash });
+writeFileSync(path.join(directory, 'storage-cleanup-receipt.json'), JSON.stringify(receipt, null, 2) + '\n', { mode: 0o600 });
+console.log(JSON.stringify({ kind: receipt.kind, fixtureRun: receipt.fixtureRun, deletedCount: receipt.deletedCount, verifiedResidual: true }));

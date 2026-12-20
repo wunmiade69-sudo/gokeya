@@ -9,6 +9,105 @@ pass. Provider sandbox verification,
 full payment-surface review, legal copy, Android toolchain and owner decisions remain blockers. Full
 severity-rated report: `docs/gokeya/26-phase3-phase4-human-audit.md` §8.
 
+## Delivery local repairs and remaining acceptance gates — 8 December 2026
+
+- **Resolved locally:** malformed directory/assignment/mutation results no longer
+  claim success; customer duplicate/stale/account-change reveal paths protected;
+  courier malformed milestone acknowledgement and unrecorded history repaired.
+  Actual-source synthetic checks **191/191**, syntax **12/12**; private-copy guard
+  mutation detected and recovered. Not deployed or a fresh staging journey.
+- **High — Retention scheduling unverified:** physical cleanup helper exists;
+  historical automatic schedule was absent. Fresh hosted verification and any
+  exact scheduler/backend remedy need their own review/approval. Two-minute UI
+  expiry is not physical deletion.
+- **High — Actual-login/server acceptance outstanding:** customer, merchant and
+  courier login-form journey, negative tenant/actor cases, current hosted parity,
+  atomic completion and private Storage checks have not run in this module.
+  Historical session-seeded journey is not fresh actual-login evidence.
+- **Outstanding scope:** multi-store completion and native/physical-device GPS;
+  provider/checkout, real-person verification and public-launch gates unchanged.
+
+Report: `docs/gokeya/45-delivery-web-completion-20261208.md`; no backend, Auth,
+payment, deployment, fixture or scheduler change occurred.
+
+## Local passkey clarification and remaining gates — 8 December 2026
+
+- **Resolved locally:** generic passkey warning now explicitly explains local
+  unavailability; prepared localhost RP profiles no longer use preview RP.
+  Password/Google paths preserved; **92/92** offline, **25/25** synthetic local
+  browser. No deployment or real hosted enrollment claimed.
+- **High — Existing rollout gate:** server-enforced new-device policy unfinished;
+  all passkey operations deliberately unavailable. Hosted passkey/RP settings
+  unverified this task; do not change an existing RP to localhost to hide a notice.
+- **High — Native readiness blocked:** no Android runner/signing certificate,
+  resolved Flutter lock or toolchain; no native passkey implementation.
+  Google source uses APIs inconsistent with declared `google_sign_in ^6.2.1`;
+  resolve under a separately reviewed native scope, not an automatic upgrade.
+
+Report: `docs/gokeya/44-local-auth-passkeys-20261208.md`; includes separate
+HTTPS/Android association requirements and RP migration/recovery risks.
+
+## Delivery hosted blocker — 20 December 2026
+
+- **High — Approved staging project INACTIVE:** the primary connector still
+  reports `https://ychrpqszowkdaywtfmca.supabase.co`, but read-only advisors
+  state the project status is `INACTIVE` and `execute_sql`/`list_migrations`
+  failed with connection timeout. Retention scheduling, hosted RLS/ACL parity,
+  Storage bucket versioning and notification containment are unverified. No SQL
+  result was claimed. Restore ACTIVE_HEALTHY and re-run R1/R2 with a fresh
+  target check before hosted acceptance.
+- **High — J7 review gate still open:** exact generated privileged fixture
+  setup/cleanup and current hosted prerequisites have not been reviewed or
+  applied. No fixture, browser journey or real MFA was executed.
+- **Medium — Cloudflare preview deployment still blocked:** Wrangler reports
+  “You are not authenticated” and the connector has no Pages asset-upload
+  operation. No new deployment or temporary-account workaround was attempted.
+  The old preview's 8 December HTTP 500 findings remain historical, not fresh.
+
+Evidence/report: `docs/gokeya/46-delivery-harness-local-20261220.md`.
+
+## Fresh hosted preview / deployment blockers — 8 December 2026
+
+- **High — Verified hosted acceptance failure:** unchanged preview `997ee135…`
+  returns home 200 but `/help`, `/merchant/workspace/login`, `/app.js` and
+  `/help-page.js` 500 for a descriptive application client. Root cause unverified;
+  no new deployment introduced it. Initial default Python 403/error 1010 is a
+  separate client-signature issue; documentation-guided User-Agent correction
+  changes no Cloudflare security settings.
+- **High — Deployment blocked:** installed Wrangler 4.168.0 is unauthenticated;
+  available connected Pages operations lack asset-upload authorization/upload.
+  No partial/empty-manifest deployment attempted.
+- **High — Incomplete deployment artifact for merchant fix:** existing preview
+  preparer includes storefront only. Hosted merchant topology/mount must be
+  established and approved before claiming the header repair is published.
+- **FYI — Private source distribution:** new dated ZIP excludes/scans local live
+  secrets, but retains existing documented staging fixture account details in
+  tests/docs. Do not publish it publicly or describe it as credential-free.
+
+Evidence/report: `docs/gokeya/43-preview-deployment-source-package-20261208.md`.
+Build/static/local passes do not resolve these issues or clear public launch.
+
+## Resolved locally — merchant header, 8 December 2026
+
+Guest merchant sign-in showed Sign out, empty identity and dashboard navigation;
+sign-out could retain the old merchant name. Fixed in the existing header and
+initial HTML. Unit **7/7**, selected offline **29/29**, synthetic portal **147/147**
+(optional QR decode skipped), shopper **143/143**; failures before the fix are
+preserved. Not deployed; UI visibility is not authorization. Report:
+`docs/gokeya/42-merchant-header-launch-fix-20261208.md`.
+Public-launch gates and the separate wording-guard/full-app failures remain open.
+
+## Earlier local launch triage — 8 December 2026
+
+Report: `docs/gokeya/41-launch-visual-triage-20261208.md`. Local shells/assets
+**32/32**, synthetic shopper **143/143** and portal **139/139** passed; portal
+independent QR decoding skipped. Offline contracts remain **28 PASS / 1 FAIL**
+because a raw wording regex crosses HTML/JavaScript metadata, not a reproduced
+visible-label defect. No test/application change was made to erase the failure.
+These checks neither replace the historical whole-app failure nor clear legal,
+hosted/Auth/security, payment, delivery or native launch gates. Existing access
+claims below are dated; no fresh remote inspection occurred in this continuation.
+
 ## Critical
 
 1. **Flutter application cannot be verified, and the repository holds no Android runner.** This is two separate blockers:
@@ -54,7 +153,7 @@ severity-rated report: `docs/gokeya/26-phase3-phase4-human-audit.md` §8.
 
 4. **Merchant single sign-in across origins.** `paxi-auth-session` (website) and `paxi-merchant-session` (standalone portal) are separate by origin, so merchants sign in twice in the deployed topology. The main site now signs the merchant in, verifies ownership and approval, and hands off to the dedicated portal without ever placing a token in a URL. A true shared SSO requires same-site deployment or an owner-approved architecture. **Verified.**
 5. **Migration drift.** Remote staging has migrations `0023–0028` with no local files, and the remote records migrations under timestamp versions. Any future `supabase db push` may attempt to reapply or conflict. **Verified.**
-6. **No version control.** Repository is not a Git repository, so no branches, commits, review or rollback history exist. The rebuilt release archive is the only snapshot. **Verified.**
+6. **Local version control exists; shared publication remains open.** The earlier no-Git observation is superseded: Git was initialized with owner approval on 7 December, with baseline tag `gokeya-before-engineering-skills-20261207`. Fresh local triage observes branch `feat/gokeya-ai-phase1` and preserves uncommitted/untracked work. No push, merge or remote publication is claimed; an archive is not the only local snapshot.
 7. **Production schema is behind staging.** Migrations `0042`–`0048` and payment migrations `0049`–`0063` are applied to **staging only**. Production still needs an owner-approved deployment; manual rollback scripts are under `supabase/rollbacks/`. Do not promote the payment migrations or enable live providers without owner approval and the provider/legal gates in `docs/gokeya/27-payment-system.md`. **Verified.**
 
 ## Medium
@@ -233,7 +332,7 @@ severity-rated report: `docs/gokeya/26-phase3-phase4-human-audit.md` §8.
    specification", so a change made without a decision was reverted. `?next=` and a stored checkout
    intent still take priority. If a shopper should land on Discover instead, it is a one-line change
    in `web/app.js` and one line in the Android router.
-3. **Initialise and publish version control**, or accept the release archive as the only snapshot.
+3. **Review and publish version control when approved.** Local initialization is complete; review uncommitted work and credential exclusions before any explicit commit/push or remote setup. Do not blanket-stage the working tree.
 4. **Approve the legal copy** and the support identity before any public launch.
 5. **Provide sandbox credentials** (Turnstile, Flutterwave, webhook hash) before sandbox checkout validation.
 6. **Generate the Android platform runner and restore the owner's signing identity.** The repository

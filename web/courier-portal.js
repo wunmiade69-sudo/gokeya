@@ -208,7 +208,8 @@ export function renderCourierPortal(container, ctx = {}) {
       else if (action === 'offline') { await api.mutate('courier_set_availability', { p_available: false }); state.message = 'You are offline for new assignments. Any current delivery is unchanged.'; await refresh(); }
       else if (action === 'milestone') {
         if (button.dataset.milestone === 'package_collected' && !window.confirm('Confirm that the merchant has physically handed you this package?')) return;
-        await api.mutate('courier_update_milestone', { p_assignment_id: button.dataset.assignment, p_milestone: button.dataset.milestone });
+        const confirmed = await api.mutate('courier_update_milestone', { p_assignment_id: button.dataset.assignment, p_milestone: button.dataset.milestone });
+        if (confirmed !== true) throw new Error('The server did not confirm this milestone. Refresh to check its result before trying again.');
         state.message = 'Delivery milestone recorded.'; await refresh();
       } else if (action === 'start-gps') await startTracking(button.dataset.assignment);
       else if (action === 'signout') {

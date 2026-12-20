@@ -14,7 +14,7 @@ const fixture = {
 };
 const response = (data, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => data });
 
-function harness(fetch, { configured = true, webauthn = true, signedIn = true } = {}) {
+function harness(fetch, { configured = true, webauthn = true, signedIn = true, origin = 'https://shop.example.invalid' } = {}) {
   const storage = new Map(signedIn ? [[KEY, JSON.stringify(fixture)]] : []);
   const timers = new Map();
   const calls = [];
@@ -22,8 +22,8 @@ function harness(fetch, { configured = true, webauthn = true, signedIn = true } 
   let credentialCalls = 0;
   let timerId = 0;
   const context = vm.createContext({
-    AbortController, Error, TypeError, URLSearchParams, console,
-    location: { origin: 'https://shop.example.invalid', pathname: '/login', search: '', hash: '' },
+    AbortController, Error, TypeError, URL, URLSearchParams, console,
+    location: { origin, pathname: '/login', search: '', hash: '', assign(url) { calls.push({ navigation: url }); } },
     history: { replaceState() {} },
     localStorage: {
       getItem: key => storage.get(key) ?? null,
@@ -56,6 +56,62 @@ test('default capabilities are explicitly blocked without a request or storage w
   assert.equal(h.calls.length, 0);
   assert.equal(h.writes(), 0);
   assert.equal(h.credentialCalls(), 0);
+});
+
+for (const origin of ['http://localhost:8788', 'http://localhost:8789']) {
+  test(`${origin} has an explicit localhost RP configuration but remains unavailable`, async () => {
+    const h = harness(async () => response({ passkeys_enabled: true }), { origin });
+    const status = await h.api.refreshAuthSecurityCapabilities();
+    assert.equal(status.passkeys.site.origin, origin);
+    assert.equal(status.passkeys.site.rpId, 'localhost');
+    assert.equal(status.passkeys.site.localDevelopment, true);
+    assert.equal(status.passkeys.available, false);
+    assert.equal(status.passkeys.enrollmentAvailable, false);
+    assert.match(h.api.authSecurityNoticeHtml(), /Passkeys are unavailable in local development/);
+    assert.match(h.api.authSecurityNoticeHtml(), /Email\/password and Google sign-in remain available/);
+    assert.doesNotMatch(h.api.authSecurityNoticeHtml(), /production domain|deploy|<button|<input/i);
+    await assert.rejects(h.api.registerPasskey(), error => error.code === 'auth_security_unavailable');
+    assert.equal(h.calls.length, 1, 'only the explicit public capability read');
+    assert.equal(h.credentialCalls(), 0);
+    assert.equal(h.writes(), 0);
+  });
+}
+
+test('preview RP configuration is preserved and unknown origins have no passkey site configuration', () => {
+  const origin = 'https://997ee135.paxi-commerce-live-test.pages.dev';
+  const h = harness(() => { throw new Error('No request expected'); }, { origin });
+  assert.equal(h.api.getAuthSecurityCapabilities().passkeys.site.rpId, new URL(origin).hostname);
+  assert.equal(h.api.getAuthSecurityCapabilities().passkeys.site.localDevelopment, false);
+  for (const origin of ['http://localhost:9999', 'http://localhost.evil.invalid:8788', 'http://192.168.1.2:8788', 'https://shop.example.invalid']) {
+    const unknown = harness(() => { throw new Error('No request expected'); }, { origin });
+    assert.equal(unknown.api.getAuthSecurityCapabilities().passkeys.site, null);
+    assert.equal(unknown.api.getAuthSecurityCapabilities().passkeys.available, false);
+  }
+});
+
+test('localhost password sign-in survives the passkey guard and a failed settings read', async () => {
+  const h = harness(async url => url.includes('/settings') ? response({}, 503) : response(fixture), {
+    origin: 'http://localhost:8788', signedIn: false,
+  });
+  await h.api.refreshAuthSecurityCapabilities();
+  await assert.rejects(h.api.registerPasskey(), error => error.code === 'auth_security_unavailable');
+  await h.api.signInWithPassword({ email: '  LOCAL@example.invalid ', password: 'synthetic-password' });
+  assert.equal(h.api.getSession().access_token, fixture.access_token);
+  assert.equal(h.calls[1].url, 'https://staging.example.invalid/auth/v1/token?grant_type=password');
+  assert.deepEqual(JSON.parse(h.calls[1].options.body), { email: 'local@example.invalid', password: 'synthetic-password' });
+  assert.equal(h.writes(), 1);
+  assert.equal(h.credentialCalls(), 0);
+});
+
+test('localhost Google initiation preserves the existing provider and local callback', () => {
+  const h = harness(() => { throw new Error('No request expected'); }, { origin: 'http://localhost:8788', signedIn: false });
+  h.api.signInWithGoogle();
+  const target = new URL(h.calls[0].navigation);
+  assert.equal(target.origin, 'https://staging.example.invalid');
+  assert.equal(target.pathname, '/auth/v1/authorize');
+  assert.equal(target.searchParams.get('provider'), 'google');
+  assert.equal(target.searchParams.get('redirect_to'), 'http://localhost:8788/account');
+  assert.equal(h.writes(), 0);
 });
 
 for (const enabled of [true, false]) {

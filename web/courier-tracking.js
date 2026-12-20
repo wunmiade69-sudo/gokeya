@@ -27,10 +27,10 @@ export function isFreshCourierPoint(point, now = Date.now()) {
 
 export function courierMilestonesMarkup(shipment) {
   const cancelled = shipment.status === 'cancelled' || shipment.courier_milestone === 'cancelled';
-  const complete = shipment.status === 'completed' || shipment.courier_milestone === 'delivered';
+  const complete = !cancelled && (shipment.status === 'completed' || shipment.courier_milestone === 'delivered');
   const position = complete ? 5 : STEPS.findIndex(([key]) => key === shipment.courier_milestone);
   return `<ol class="courier-milestones" aria-label="Package delivery milestones">${STEPS.map(([key, label, timestamp], index) => {
-    const done = key === 'delivered' ? complete : Boolean(shipment[timestamp]) || (!cancelled && position >= index);
+    const done = key === 'delivered' ? complete : Boolean(dateLabel(shipment[timestamp])) || (!cancelled && position === index);
     return `<li class="${done ? 'is-done' : ''}"${!cancelled && position === index ? ' aria-current="step"' : ''}><span class="courier-step-mark" aria-hidden="true">${done ? '✓' : '○'}</span><div><strong>${esc(label)}</strong>${done && dateLabel(shipment[timestamp]) ? `<small>${esc(dateLabel(shipment[timestamp]))}</small>` : ''}</div><span class="sr-only">${done ? 'Recorded' : 'Not yet recorded'}</span></li>`;
   }).join('')}</ol>${cancelled ? '<p class="courier-warning">This delivery assignment was cancelled. Completed steps above are retained as history.</p>' : ''}`;
 }

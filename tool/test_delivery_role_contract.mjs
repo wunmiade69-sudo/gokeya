@@ -6,13 +6,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import * as tracking from '../web/courier-tracking.js';
-import { escapeCourierHtml as esc } from '../web/courier-api.js';
+import { escapeCourierHtml as esc, courierWorkspaceResult } from '../web/courier-api.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const sources = Object.fromEntries(['web/admin-delivery.js', 'web/courier-portal.js',
   'web/courier-review.js', 'web/customer-dashboard.js', 'merchant-dashboard/app.js',
-  'merchant-dashboard/courier-selector.js'].map((path) => [path, read(path)]));
+  'merchant-dashboard/courier-selector.js', 'web/courier-api.js'].map((path) => [path, read(path)]));
 const migrationText = readdirSync(new URL('supabase/migrations/', root)).filter((name) => name.endsWith('.sql'))
   .sort().map((name) => read(`supabase/migrations/${name}`)).join('\n');
 const ID = 'eeeeeeee-1111-4111-8111-111111111111';
@@ -93,20 +93,28 @@ async function adminHarness({ roles = ['operations_admin'], staffFailure = false
     click: (dataset) => click(container, dataset),
     mutations: () => calls.filter((call) => ['admin_assign_delivery', 'admin_override_delivery'].includes(call.name)) };
 }
-async function portalHarness({ job = {}, confirm = true } = {}) {
-  const container = host(), calls = [];
+async function portalHarness({ job = {}, confirm = true, mutation = async () => true } = {}) {
+  const container = host(), calls = [], notice = { textContent: '', hidden: true }, locationCalls = [];
+  container.querySelector = (selector) => selector === '[data-courier-notice]' ? notice : null;
   const workspace = { profile: { user_id: COURIER, verification_status: 'approved' }, documents: [],
     jobs: [{ assignment_id: ASSIGNMENT, status: 'assigned', courier_milestone: 'assigned', ...job }] };
-  const api = { rpc: async (name, body) => { calls.push({ name, body }); return clone(workspace); },
-    mutate: async (name, body) => { calls.push({ name, body: clone(body) }); return true; }, destroy() {} };
+  const identity = { actor: COURIER };
   const context = sandbox({ container,
-    createCourierApi: () => api, courierWorkspaceResult: (value) => value, escapeCourierHtml: esc,
-    createCourierLocation: () => ({ start: async () => {}, stop: async () => true, destroy: async () => true }),
-    ctx: { getSession: () => ({ access_token: 'synthetic-session', user: { id: COURIER } }) } });
+    AbortController, setTimeout, clearTimeout, courierWorkspaceResult, escapeCourierHtml: esc,
+    fetch: async (url, options) => {
+      assert.ok(url.startsWith(`${BASE}/rest/v1/rpc/`));
+      const name = url.split('/rpc/')[1], body = JSON.parse(options.body);
+      calls.push({ name, body });
+      const payload = name === 'courier_get_workspace' ? clone(workspace) : await mutation(name, body);
+      return { ok: true, json: async () => payload };
+    },
+    createCourierLocation: () => ({ start: async () => { locationCalls.push('start'); throw new Error('GPS permission denied'); }, stop: async () => { locationCalls.push('stop'); return true; }, destroy: async () => true }),
+    ctx: { supabaseUrl: BASE, anonKey: 'synthetic', getSession: () => ({ access_token: 'synthetic-session', user: { id: identity.actor } }) } });
+  context.createCourierApi = evaluate('web/courier-api.js', 'createCourierApi;', context);
   context.window.confirm = () => confirm;
   const controller = evaluate('web/courier-portal.js', 'renderCourierPortal(container, ctx);', context);
   await controller.ready;
-  return { container, calls, controller, click: (dataset) => click(container, dataset) };
+  return { container, calls, controller, workspace, notice, identity, locationCalls, click: (dataset) => click(container, dataset) };
 }
 async function reviewHarness() {
   const container = host(), calls = [];
@@ -220,6 +228,72 @@ test('UI arriving courier is never offered an independent delivered/completed ac
   assert.match(h.container.innerHTML, /existing merchant|merchant.*code|delivery code|confirmation/i);
   h.controller.destroy();
 });
+for (const result of [false, null, undefined, {}, [], 'true', 1]) {
+  test(`UI courier milestone response ${JSON.stringify(result)} is not confirmed success`, async () => {
+    const h = await portalHarness({ mutation: async () => result });
+    await h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'accepted' });
+    assert.doesNotMatch(h.notice.textContent, /milestone recorded/i);
+    assert.match(h.notice.textContent, /not confirm|refresh/i); h.controller.destroy();
+  });
+}
+test('UI ordered milestones use refreshed server state and terminal jobs expose no further action', async () => {
+  let h;
+  h = await portalHarness({ mutation: async (_, body) => {
+    h.workspace.jobs[0].courier_milestone = body.p_milestone;
+    h.workspace.jobs[0].status = body.p_milestone === 'accepted' ? 'accepted' : 'in_progress'; return true;
+  } });
+  for (const milestone of ['accepted', 'package_collected', 'on_the_way', 'arriving']) {
+    assert.match(h.container.innerHTML, new RegExp(`data-milestone="${milestone}"`));
+    await h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone });
+    assert.match(h.notice.textContent, /milestone recorded/);
+  }
+  for (const status of ['completed', 'cancelled']) {
+    h.workspace.jobs[0].status = status; await h.controller.refresh();
+    assert.doesNotMatch(h.container.innerHTML, /data-courier-action="milestone"|data-courier-action="start-gps"/);
+  }
+  h.controller.destroy();
+});
+test('UI pending milestone ignores duplicate clicks; rejected mutation remains an error', async () => {
+  let reject;
+  const pending = new Promise((_, no) => { reject = no; });
+  const h = await portalHarness({ mutation: () => pending });
+  const first = h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'accepted' });
+  const second = h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'accepted' });
+  try { assert.equal(h.calls.filter((c) => c.name === 'courier_update_milestone').length, 1); }
+  finally { reject(new Error('Transition refused')); await Promise.all([first, second]); }
+  assert.match(h.notice.textContent, /Transition refused/); h.controller.destroy();
+});
+test('UI late milestone after actor change cannot announce success or load another actor workspace', async () => {
+  let resolve; const pending = new Promise((yes) => { resolve = yes; });
+  const h = await portalHarness({ mutation: () => pending });
+  const first = h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'accepted' });
+  h.identity.actor = ID; resolve(true); await first;
+  assert.doesNotMatch(h.notice.textContent, /milestone recorded/);
+  assert.equal(h.calls.filter((c) => c.name === 'courier_get_workspace').length, 1); h.controller.destroy();
+});
+test('UI teardown discards late milestone success', async () => {
+  let resolve; const pending = new Promise((yes) => { resolve = yes; });
+  const h = await portalHarness({ mutation: () => pending });
+  const first = h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'accepted' });
+  h.controller.destroy(); const html = h.container.innerHTML; resolve(true); await first;
+  assert.equal(h.container.innerHTML, html); assert.doesNotMatch(h.notice.textContent, /milestone recorded/);
+});
+test('UI GPS consent refusal does not block ordinary delivery milestones', async () => {
+  const h = await portalHarness({ job: { status: 'accepted', courier_milestone: 'accepted' } });
+  await h.click({ courierAction: 'start-gps', assignment: ASSIGNMENT });
+  assert.match(h.notice.textContent, /consent/); assert.deepEqual(h.locationCalls, []);
+  await h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'package_collected' });
+  assert.match(h.notice.textContent, /milestone recorded/); h.controller.destroy();
+});
+test('UI GPS permission failure remains optional for non-location milestones', async () => {
+  const h = await portalHarness({ job: { status: 'accepted', courier_milestone: 'accepted' } });
+  const query = h.container.querySelector;
+  h.container.querySelector = (selector) => selector.startsWith('[data-gps-consent=') ? { checked: true } : query(selector);
+  await h.click({ courierAction: 'start-gps', assignment: ASSIGNMENT });
+  assert.match(h.notice.textContent, /GPS permission denied/); assert.deepEqual(h.locationCalls, ['start']);
+  await h.click({ courierAction: 'milestone', assignment: ASSIGNMENT, milestone: 'package_collected' });
+  assert.match(h.notice.textContent, /milestone recorded/); h.controller.destroy();
+});
 test('UI KYC decision calls authoritative review RPC without an actor/role parameter', async () => {
   const h = await reviewHarness();
   await h.submit('approved');
@@ -255,19 +329,19 @@ test('UI merchant selector reads existing tracking/directory and assigns selecte
   assert.equal(messages.length, 1); controller.destroy();
 });
 test('UI merchant readiness and code confirmation handlers use the existing exact RPC parameters', async () => {
-  const actual = section(sources['merchant-dashboard/app.js'], 'function getEligibleTransitions(', '\nasync function renderCoupons(');
+  const actual = section(sources['merchant-dashboard/app.js'], '// Transitions mirror merchant_update_order_status exactly.', '\nasync function renderCoupons(');
   const handlers = new Map(), calls = [];
   const button = { dataset: { next: 'ready_for_delivery' }, disabled: false,
     addEventListener: (name, fn) => handlers.set(`ready:${name}`, fn) };
   const otpForm = { addEventListener: (name, fn) => handlers.set(`otp:${name}`, fn) };
-  const modal = { innerHTML: '', remove() {}, querySelectorAll: () => [button], querySelector: (selector) => {
+  const modal = { innerHTML: '', isConnected: true, remove() { this.isConnected = false; }, querySelectorAll: () => [button], querySelector: (selector) => {
     if (selector === '#otp-form') return otpForm;
     if (selector === '#delivery-otp') return { value: 'not-a-real-code' };
     return null;
   } };
   let status = 'preparing';
-  const context = sandbox({ ID, state: { merchant: { merchant_id: STORE } },
-    document: { createElement: () => modal, body: { append() {} } },
+  const context = sandbox({ ID, routeEpoch: 1, state: { merchant: { merchant_id: STORE }, user: { id: 'synthetic-merchant' } },
+    document: { createElement: () => modal, body: { append() { modal.isConnected = true; } } },
     supabaseRequest: async (_, path) => path.startsWith('orders?') ? [{ order_id: ID, status, fulfilment_method: 'delivery' }] : [],
     escapeHtml: esc, money: () => '', supportLink: () => '', mountDialog() {}, renderOrders() {}, toast() {},
     rpc: async (name, body) => { calls.push({ name, body: clone(body) }); return true; } });

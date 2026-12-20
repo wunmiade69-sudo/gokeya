@@ -138,6 +138,15 @@ export function getUser() { return currentSession?.user || null; }
 export function isSignedIn() { return !!currentSession?.access_token; }
 export function onAuthStateChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
+function passkeySiteConfiguration() {
+  // Prepared transport configuration only, never an enablement/trust flag.
+  // Keep the existing preview profile; do not infer a future production RP.
+  const origin = globalThis.location?.origin;
+  const localDevelopment = origin === 'http://localhost:8788' || origin === 'http://localhost:8789';
+  if (!localDevelopment && origin !== 'https://997ee135.paxi-commerce-live-test.pages.dev') return null;
+  return Object.freeze({ origin, rpId: localDevelopment ? 'localhost' : '997ee135.paxi-commerce-live-test.pages.dev', localDevelopment });
+}
+
 /**
  * Read-only rollout status, NOT a device-trust or authorization decision.
  * No localStorage marker, user metadata, IP address, browser capability or
@@ -166,6 +175,7 @@ export function getAuthSecurityCapabilities() {
       enrollmentAvailable: false,
       hostedEnabled: securityProbe.hostedPasskeysEnabled,
       browserSupported,
+      site: passkeySiteConfiguration(),
       reasonCodes: Object.freeze(passkeyReasons),
     }),
     newDeviceEmailCode: Object.freeze({
@@ -233,8 +243,8 @@ export function requireAuthSecurityCapability(capability) {
 async function runPasskeyOperation(method, args = []) {
   requireAuthSecurityCapability('passkeys');
   if (passkeyOperation) throw new Error('Finish the current passkey request first.');
-  const expectedOrigin = 'https://997ee135.paxi-commerce-live-test.pages.dev';
-  if (config.url !== 'https://ychrpqszowkdaywtfmca.supabase.co' || location.origin !== expectedOrigin) {
+  const site = passkeySiteConfiguration();
+  if (config.url !== 'https://ychrpqszowkdaywtfmca.supabase.co' || !site) {
     throw new Error('Passkeys are not configured for this website. Use your existing sign-in options.');
   }
   if (method === 'signIn' ? !!currentSession : !currentSession?.access_token) {
@@ -255,7 +265,7 @@ async function runPasskeyOperation(method, args = []) {
     const { createPasskeyClient } = await import('./passkey-client.js');
     assertCurrent();
     const client = createPasskeyClient({
-      expectedOrigin, expectedRpId: '997ee135.paxi-commerce-live-test.pages.dev', assertCurrent,
+      expectedOrigin: site.origin, expectedRpId: site.rpId, assertCurrent,
       request: (path, options) => request(authUrl(path), options),
       acceptSession: session => { assertCurrent(); requireCompleteSession(session); saveSession(session); },
     });

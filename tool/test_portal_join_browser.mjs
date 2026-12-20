@@ -18,7 +18,7 @@ const PORT = Number(process.env.GOKEYA_CDP_PORT || 9765);
 const ID = 'eeeeeeee-1111-4111-8111-111111111111';
 const JOB = 'eeeeeeee-2222-4222-8222-222222222222';
 const checks = [], requests = [], safetyErrors = [], exceptions = [], screenshots = [], localFailures = [];
-let mode = { staff: false, courierStatus: 'approved' };
+let mode = { staff: false, courierStatus: 'approved', merchant: false };
 let chrome, ws, profileDirectory, sequence = 0;
 const pending = new Map();
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -68,6 +68,8 @@ async function intercept({ requestId, request }) {
   if (method === 'OPTIONS') return reply(requestId, {});
   requests.push({ method, path: url.pathname });
   if (method === 'GET') {
+    if (url.pathname === '/auth/v1/user') return reply(requestId, { id: ID, email: 'portal-qa@example.invalid' });
+    if (url.pathname === '/rest/v1/merchants') return reply(requestId, mode.merchant ? [{ merchant_id: JOB, owner_user_id: ID, display_name: 'Synthetic merchant', verification_status: 'approved' }] : []);
     if (url.pathname === '/rest/v1/user_profiles') return reply(requestId, [profile()]);
     if (url.pathname === '/rest/v1/staff_roles') return reply(requestId, mode.staff ? [{ role: 'admin' }] : []);
     return reply(requestId, []);
@@ -182,10 +184,24 @@ try {
   await go('/merchant/workspace/dashboard');
   await ready(`!!document.querySelector('input[type="password"]')`, 'mounted real merchant app loads and guards dashboard');
   check('mounted merchant login keeps the same path prefix', await ev(`location.pathname.startsWith('/merchant/workspace')`));
+  check('mounted guest sign-in hides merchant navigation and sign-out', await ev(`['sign-out','menu-toggle','desktop-nav','user-menu'].every(id=>document.getElementById(id).hidden)&&document.getElementById('user-menu').textContent===''`));
   check('merchant login gives truthful same-site onboarding link', await ev(`document.querySelector('.login-note a[data-customer-link]')?.href===${JSON.stringify(`${SITE}/join/merchant`)}&&/business onboarding and approval are separate/.test(document.querySelector('#app').innerText)`));
   check('mounted merchant app loads its path adapter as JavaScript', (await fetch(`${SITE}/merchant/workspace/paths.js`)).headers.get('content-type')?.includes('javascript'));
   await layout('merchant-workspace-mobile');
   await go(`${MERCHANT}/login`); await ready(`!!document.querySelector('input[type="password"]')`, 'original standalone merchant login remains available');
+  check('standalone guest sign-in hides merchant navigation and sign-out', await ev(`['sign-out','menu-toggle','desktop-nav','user-menu'].every(id=>document.getElementById(id).hidden)`));
+  const merchantSession = { access_token: 'synthetic-merchant-token', refresh_token: 'synthetic-not-a-token' };
+  await ev(`localStorage.setItem('paxi-merchant-session',${JSON.stringify(JSON.stringify(merchantSession))})`);
+  mode.merchant = true;
+  await go(`${MERCHANT}/settings`); await ready(`!!document.querySelector('#settings-delivery-form')`, 'synthetic merchant settings load');
+  check('signed-in merchant header restores identity and navigation', await ev(`['sign-out','menu-toggle','desktop-nav','user-menu'].every(id=>!document.getElementById(id).hidden)&&document.getElementById('user-menu').textContent.includes('Synthetic merchant')`));
+  await click('#menu-toggle'); await ready(`document.querySelector('#mobile-nav').classList.contains('open')`, 'signed-in merchant drawer opens');
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  check('merchant drawer closes and restores toggle focus', await ev(`!document.querySelector('#mobile-nav').classList.contains('open')&&document.activeElement.id==='menu-toggle'`));
+  await click('#sign-out'); await ready(`!!document.querySelector('#login-form')`, 'merchant sign-out returns to sign-in');
+  check('merchant sign-out removes stored session, identity and dashboard controls', await ev(`!localStorage.getItem('paxi-merchant-session')&&document.getElementById('user-menu').textContent===''&&['sign-out','menu-toggle','desktop-nav','user-menu'].every(id=>document.getElementById(id).hidden)`));
+  mode.merchant = false;
 
   await go('/share'); await ready(`!!document.querySelector('[data-join-qr] svg')`, 'customer share QR ready');
   check('customer share page exposes customer joining only', await ev(`JSON.stringify([...document.querySelectorAll('[data-join-share]')].map(n=>n.dataset.joinShare))==='["customer"]'`));

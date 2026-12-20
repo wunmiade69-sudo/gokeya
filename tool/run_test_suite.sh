@@ -18,6 +18,8 @@
 #   tool/run_test_suite.sh test_web_login  # run one suite
 #   GOKEYA_DELIVERY_FIXTURE=/private/fixture.json tool/run_test_suite.sh test_delivery_journey_staging
 #     Explicit opt-in only, after guarded setup; operator MUST clean up afterward.
+#     Invoke under: flock -x /tmp/opencode/gokeya-human-test.lock ... so only
+#     the owning process holds the serialized browser lock for this suite.
 #
 # Prerequisites
 #   python3 tool/prepare_test_sessions.py
@@ -73,6 +75,34 @@ fi
 LOG_DIR="${GOKEYA_TEST_LOG_DIR:-/tmp/opencode}"
 mkdir -p "$LOG_DIR" || exit 1
 
+# Generated journey manifest/inventory check. Reads only reviewed fields and
+# artifact names; never prints private credentials or applies any SQL/Auth op.
+journey_preflight() {
+  local manifest="${GOKEYA_DELIVERY_FIXTURE:-}"
+  if [ -z "$manifest" ] || [ ! -f "$manifest" ] || [ -L "$manifest" ]; then
+    echo 'ERROR: reviewed GOKEYA_DELIVERY_FIXTURE manifest is missing or symlinked.'
+    return 1
+  fi
+  python3 - "$manifest" <<'PY'
+import json
+import pathlib
+import sys
+path = pathlib.Path(sys.argv[1])
+manifest = json.loads(path.read_text())
+expected = 'https://ychrpqszowkdaywtfmca.supabase.co'
+if manifest.get('projectUrl') != expected or manifest.get('syntheticEvidenceOnly') is not True:
+    raise SystemExit('ERROR: journey fixture target/synthetic contract mismatch')
+ids = manifest.get('ids') or {}
+required = ('order', 'cancel_order', 'race_order', 'courier', 'store', 'admin')
+if any(not ids.get(name) for name in required):
+    raise SystemExit('ERROR: journey fixture inventory incomplete')
+for name in ('setup.sql', 'detach.sql', 'cleanup.sql', 'expiry-prerequisite.sql'):
+    artifact = path.parent / name
+    if not artifact.is_file() or artifact.is_symlink():
+        raise SystemExit('ERROR: missing or symlinked generated artifact ' + name)
+PY
+}
+
 # Validate every target before any server, credential or fixture action. A
 # misspelled/path-like suite must not perform prerequisites and then run code.
 for suite in "${SUITES[@]}"; do
@@ -83,6 +113,12 @@ for suite in "${SUITES[@]}"; do
   if compgen -G "$LOG_DIR/${suite}*.log" >/dev/null; then
     echo "ERROR: existing logs for $suite; use a new GOKEYA_TEST_LOG_DIR to preserve evidence."
     exit 1
+  fi
+  # The staging journey has its own generated manifest and must be validated
+  # before any server, credential, session or fixture side effect. It NEVER
+  # uses shared session preparation or unrelated seeders/resets.
+  if [ "$suite" = "test_delivery_journey_staging" ]; then
+    journey_preflight || exit 1
   fi
 done
 
@@ -206,7 +242,7 @@ requires_staging() {
 # Do not acquire unrelated merchant/admin sessions (or enroll MFA) for them.
 requires_sessions() {
   case "$1" in
-    test_web_login|test_human_browse|test_courier_browser|test_commission_browser|test_auth_transport_browser|test_portal_join_browser|test_storefront_ui_browser|test_passkey_browser) return 1 ;;
+    test_web_login|test_human_browse|test_courier_browser|test_commission_browser|test_auth_transport_browser|test_portal_join_browser|test_storefront_ui_browser|test_passkey_browser|test_delivery_journey_staging) return 1 ;;
     *) return 0 ;;
   esac
 }
@@ -230,6 +266,13 @@ check_staging_target() {
 suite_prerequisites() {
   local suite="$1" session_log="$2"
   if requires_staging "$suite"; then check_staging_target || return 1; fi
+  # The journey uses its own generated fixture and real UI logins. No shared
+  # prepare_test_sessions.py, no provider probe, no unrelated seeder/reset.
+  if [ "$suite" = "test_delivery_journey_staging" ]; then
+    journey_preflight || return 1
+    ensure_servers || return 1
+    return 0
+  fi
   ensure_servers || return 1
   if requires_staging "$suite"; then
     settle_network || return 1
@@ -294,6 +337,7 @@ run_suite() {
 # customer path (admin delivery override -> customer review -> admin
 # moderation) by tool/seed_review_fixture.mjs — never as a hand-written row.
 prepare_suite() {
+  [ "$1" = "test_delivery_journey_staging" ] && return 0
   case "$1" in
     test_product_discovery)
       node tool/seed_review_fixture.mjs >"$LOG_DIR/seed_review_fixture.log" 2>&1 || {
@@ -309,6 +353,7 @@ prepare_suite() {
 # known state. The seeded REVIEW is removed here; the fixture ORDER is left
 # delivered, and supabase/tests/reset_audit_fixtures.sql restores it.
 cleanup_suite() {
+  [ "$1" = "test_delivery_journey_staging" ] && return 0
   case "$1" in
     test_product_discovery)
       node tool/seed_review_fixture.mjs --clean >"$LOG_DIR/clean_review_fixture.log" 2>&1 || {
@@ -342,14 +387,17 @@ for suite in "${SUITES[@]}"; do
     fi
   fi
 
-  # Remove any fixture state this suite created, and reclaim any Chromium it
-  # left behind.
+  # Remove any fixture state this suite created. The journey owns its own
+  # browser process group and reaps it itself; a global pkill would terminate
+  # unrelated owner Chromium and is forbidden for this locked suite.
   if [ "$prepared" -eq 1 ] && ! cleanup_suite "$suite"; then
     status=1
     echo 'FAIL: fixture cleanup failed; inspect cleanup log before any rerun.' >>"$log"
   fi
-  pkill -9 chromium >/dev/null 2>&1
-  sleep 2
+  if [ "$suite" != "test_delivery_journey_staging" ]; then
+    pkill -9 chromium >/dev/null 2>&1
+    sleep 2
+  fi
 
   if [ "$status" -eq 0 ]; then
     pass=$((pass + 1))

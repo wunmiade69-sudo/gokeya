@@ -14,14 +14,17 @@ import { getAuthSecurityCapabilities, refreshAuthSecurityCapabilities } from './
 export function authSecurityNoticeHtml({ surface = 'customer' } = {}) {
   const status = getAuthSecurityCapabilities();
   const className = surface === 'portal' ? 'pl-notice' : surface === 'dashboard' ? 'cd-muted' : 'auth-sub';
-  const providerCopy = status.passkeys.hostedEnabled === false
+  const localDevelopment = status.passkeys.site?.localDevelopment === true;
+  const providerCopy = localDevelopment
+    ? 'Local passkey registration is not enabled in GOKEYA. Email/password and Google sign-in remain available.'
+    : status.passkeys.hostedEnabled === false
     ? 'Passkeys are disabled in this site’s sign-in service.'
     : status.passkeys.hostedEnabled === true
       ? 'The sign-in service supports passkeys, but this site’s security rollout is not ready.'
       : 'Passkey setup for this site has not been verified.';
   return `<aside class="${className} auth-security-notice" data-auth-security-notice role="note">
     <div>
-      <strong>Passkey sign-in is not available yet</strong>
+      <strong>${localDevelopment ? 'Passkeys are unavailable in local development' : 'Passkey sign-in is not available yet'}</strong>
       <p><span>${providerCopy} Use the existing sign-in options. <a href="/help?topic=passkeys#help-passkeys">Passkey &amp; security guide</a>.</span></p>
       <p><span><strong>New-device email-code verification is not enforced yet.</strong> Authenticator MFA still applies wherever required.</span></p>
     </div>

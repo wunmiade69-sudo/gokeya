@@ -2,7 +2,113 @@
 
 Legend: **Verified** (tested here) · **Implemented (untested)** (code changed, tests not run) · **Blocked** (missing credentials/hardware/approval) · **Not implemented**.
 
-## Active owner request — 7 December 2026
+## Delivery harness local completion / hosted blocker — 20 December 2026
+
+**Local harness complete; hosted acceptance BLOCKED.** J1–J6 added a fail-closed
+request policy, bounded 8-identity/6-order fixtures, actual-form login with
+isolated reviewer MFA, isolated runner prerequisites, guarded fixture cleanup
+and full offline journey assembly. Final local evidence: **31/31 checks**,
+including **191/191** retained suites, **52/52** focused journey suites, **16/16**
+cart, **15/15** commission, **13/13** plain-language checks, payment-view checks,
+**7/7** Python fixture tests and **14/14** syntax checks, all exits 0. Three harness defects
+(merchant selectors, on-route staff MFA wait, post-login navigation) were found
+and fixed with added source-parity/effectiveness tests. No application source,
+Auth/AI/header work or remote resource was changed.
+
+The approved staging connector still points to
+`https://ychrpqszowkdaywtfmca.supabase.co`, but hosted inspection is blocked:
+the project reports status `INACTIVE` and `execute_sql`/`list_migrations` fail
+with connection timeout. Retention scheduling, Storage bucket versioning,
+notification containment and hosted RLS remain unverified. The unrelated `ELeP`
+project was not substituted. Cloudflare preview deployment remains blocked:
+Wrangler is unauthenticated and no Pages asset-upload tool is available. No
+fixtures, browser journey, SQL write, deployment or provider action occurred.
+Report: `docs/gokeya/46-delivery-harness-local-20261220.md`.
+
+## Single-store delivery web module — 8 December 2026
+
+**Locally verified, NOT deployed; fresh staging end-to-end acceptance outstanding.**
+Existing merchant selection/handoff, customer code reveal and courier confirmation/
+history failure paths repaired without backend/Auth/financial changes. Focused
+actual-source synthetic tests **191/191**, zero failures/cancellations/skips;
+**12 syntax checks** exited 0. Private-copy guard inversion failed as expected,
+restored **43/43**. Foreground GPS capture helper unchanged; consent/revocation,
+hidden-page and stale/actor-response controls covered locally.
+
+No real customer/merchant/courier login or staging journey ran. Next gated modules:
+verify hosted GPS retention scheduling (historically absent), then reviewed
+actual-login staging fixtures/journey/cleanup. Hosted authority/parity, multi-store,
+native/device, providers and public-launch acceptance remain outstanding. Auth,
+merchant-header and paused AI work preserved; no new ZIP or deployment.
+Report: `docs/gokeya/45-delivery-web-completion-20261208.md`.
+
+## Local Auth/passkey clarification — 8 December 2026
+
+**Locally verified; passkeys remain disabled; NOT deployed.** Actual warning was
+GOKEYA's static rollout notice, not a reproduced Supabase/browser error. Exact
+localhost origins on existing ports 8788/8789 now have prepared RP `localhost`
+profiles; preview profile preserved, no guard bypass. Local notice explicitly
+keeps ordinary password/Google options available. Offline **92/92**, localhost
+synthetic browser **25/25**, intercepted preview fixture **16/16**; real hosted
+Auth/Google/passkey enrollment and native builds remain unverified. Current
+Supabase passkey settings were not inspected/changed. Inactive placeholders and
+Android signing/association requirements documented; no certificate invented.
+Report: `docs/gokeya/44-local-auth-passkeys-20261208.md`.
+
+## Preview deployment / new source ZIP — 8 December 2026
+
+**Deployment BLOCKED; existing hosted preview unchanged.** Fresh Cloudflare reads
+confirm `paxi-commerce-live-test` / `live-test` uses the intended staging backend.
+Installed Wrangler 4.168.0 is not authenticated; the available connector lacks
+Pages asset upload. The existing preparer is storefront-only and omits the
+merchant header fix; no hosted merchant mount/origin was introduced.
+
+Local storefront artifact **15/15 static checks**, fresh offline regression
+**29/29**, credential-pattern tests **10/10**. Hosted readback with a descriptive
+application user agent returned home **200** but Help, merchant sign-in and two
+JavaScript URLs **500** on the old deployment; these block hosted acceptance.
+Default Python client 403/error-1010 findings are preserved, not blamed on app code.
+
+New source destination:
+`/sdcard/Download/gokeya-commerce-complete-20261208-merchant-header.zip`.
+Report: `docs/gokeya/43-preview-deployment-source-package-20261208.md`;
+final package acceptance/count/hash evidence is its external `final-summary.json`.
+Old ZIP preserved. Bundle is private: existing documented staging fixture account
+details remain; local secrets/caches/build output are excluded and scanned.
+
+## Merchant header launch repair — 8 December 2026
+
+**Implemented and locally verified, NOT deployed:** merchant guests no longer see
+Sign out/empty identity/dashboard navigation; sign-out clears stale identity.
+Signed-in merchant navigation and no-profile sign-out remain. Actual-renderer
+tests **7/7**, selected offline regression **29/29**, synthetic portal **147/147**
+(one optional QR-decoder skip) and shopper **143/143**, zero shopper skips.
+Pre-fix unit **1 PASS / 6 FAIL** and browser **144 PASS / 3 FAIL** are retained;
+isolated visibility mutation failed as expected. Report:
+`docs/gokeya/42-merchant-header-launch-fix-20261208.md`.
+
+This narrow UI repair changes no backend/Auth/commerce authority or AI runtime.
+Report 41's separate wording failure and all public-launch gates remain open;
+there is no fresh whole-app/hosted/native pass or deployment.
+
+## Earlier launch triage — 8 December 2026
+
+**Local visual startup verified; NOT public-launch clearance.** Both existing
+web servers run on loopback ports 8788/8789. HTTP/static checks **32/32**;
+synthetic shopper browser **143/143**, no skips; portal browser **139/139**, one
+optional QR-decoder check skipped. Seven of 31 captured screenshots inspected.
+Offline cart/wording contracts **28 PASS / 1 FAIL**: the wording guard crosses
+HTML/JavaScript metadata; failure retained, no source/test change made to hide it.
+All **696 baseline files** remained unchanged through testing, before these
+documentation updates. Report: `docs/gokeya/41-launch-visual-triage-20261208.md`.
+
+No product upgrade, AI execution, staging mutation, hosted inspection, deployment
+or native build occurred. Public legal/Auth/payment/delivery/security/native and
+whole-app gates remain open. Confirm preview/demo versus public transactional
+launch before choosing the two-day upgrade/release scope. Earlier access claims
+below are dated observations, not a fresh assessment of available connectors.
+
+## Earlier owner request — 7 December 2026
 
 **Latest Help & Guides work — locally verified, NOT deployed:** seven collapsible
 topics now replace long Support/sign-in explanations, with contextual `/help`

@@ -3,6 +3,135 @@
 Only executed tests are listed. Anything not run is either in `docs/CURRENT_STATUS.md` or explicitly marked Blocked.
 Environment: local Linux, Node 22, Python 3.13, Chromium headless CDP, dev servers `:8788`/`:8789`, staging Supabase `ychrpqszowkdaywtfmca`.
 
+## Delivery harness local completion — 20 December 2026
+
+Report: `docs/gokeya/46-delivery-harness-local-20261220.md`. Evidence:
+`/tmp/opencode/gokeya-delivery-remaining-20261219-w7o_xy3r/`, final index
+`final/verification-manifest.json` (`all_zero: true`, 31 checks,
+2026-12-20T03:47:02Z).
+
+| Executed check | Result | Boundary |
+|---|---|---|
+| Network-denied launcher probe | PASS | Inherited socket denial, secret/read/write/child/worker denial, clean env |
+| Retained delivery suites | **43 + 36 + 43 + 24 + 45 = 191/191**, exits 0 | Actual source, synthetic transports; offline only |
+| Policy / auth / cleanup / runner / safety | **20 + 10 + 8 + 8 + 6 = 52/52**, exits 0 | New pure helpers with fake external I/O |
+| Additional offline suites | cart **16/16**, commission **15/15**, payment views exit 0, plain-language **13/13** | Network-denied launcher; first failures were two launcher read-allowlist omissions and one regex false positive, all corrected in harness/test only |
+| Python fixture generator unittests | **7/7**, OK, exit 0 | Sanitized local runner; generator executes nothing |
+| Explicit JS syntax / `bash -n` / whitespace | **14/14 + 1 + 1**, exits 0 | No build, browser or hosted check |
+| Hosted R1 inspection | **BLOCKED** | Approved project `INACTIVE`; SQL/advisors unavailable. No SQL result claimed |
+
+The final run was 20 December 2026 at 03:47:02 UTC. Earlier RED phases and
+review-detected selector/navigation, allowlist and wording-guard defects with
+their fixes are retained in `RED-GREEN-record.md` and report 46. No staging, browser, SQL write, scheduler, provider,
+native, deployment or fixture operation was performed in this continuation.
+
+## Single-store web delivery, isolated local module — 8 December 2026
+
+Report: `docs/gokeya/45-delivery-web-completion-20261208.md`. Evidence:
+`/tmp/opencode/gokeya-delivery-web-20261208-spzcs4_6/`, final index `final-runs.json`.
+
+| Executed check | Result | Boundary |
+|---|---|---|
+| T0 fresh role/helper/customer baseline | **30/30 + 20/20 + 7/7**, exits 0 | Three initial launcher permission failures retained |
+| T1 selector RED → GREEN | **4 pass/20 fail → 24/24** | Actual source, synthetic DOM/RPC; malformed reads/UUID assignment/lifecycle |
+| T2 handoff initial RED | **6 pass/17 fail/16 cancelled**, exit 1 | Harness settlement and later product regressions retained, not hidden |
+| Checkpoint A final | **126/126**, ten syntax checks, exits 0 | Local only; owner subsequently accepted |
+| T3 customer RED → GREEN | **8 pass/35 fail → 43/43** | Strict codes, scoped pending guard, actor/session/render/connection safety |
+| T4 courier confirmation RED → GREEN | **37 pass/5 fail → 42/42** | Actual portal + transport with fake HTTP; later GPS coverage adds one role test |
+| T4 milestone history RED → GREEN | **20 pass/2 fail → 22/22** | No missing/invalid history or contradictory cancelled completion |
+| Extended helpers initial harness failure → recovery | **25 pass/11 hook failures → 36/36** | Teardown ordering fixed; no assertions removed or capture-source repair |
+| T5 private-copy inversion → restoration | **22 pass/21 fail**, expected exit 1 → **43/43**, exit 0 | Original repository source unchanged, scratch restored exactly |
+| Final role / helpers / customer / selector / handoff | **43 + 36 + 43 + 24 + 45 = 191/191**, exits 0 | Zero failures/cancellations/skips; one final run per suite, not accumulated reruns |
+| Final admission and explicit syntax | Probe + **12/12 syntax**, exits 0 | Inherited network denial, sanitized env, exact reads; no secret reads/writes/child/worker |
+
+No staging, fixture refresh, SQL execution, browser journey, actual login, Pages
+build, native/provider test, deployment or packaging occurred. Source/mocks do not
+prove hosted ownership/RLS/atomicity, physical GPS or automatic retention deletion.
+Earlier full-app, wording, hosted and provider failures remain unchanged.
+
+## Local Auth/passkeys — 8 December 2026
+
+Report: `docs/gokeya/44-local-auth-passkeys-20261208.md`. Evidence:
+`/tmp/opencode/gokeya-local-auth-20261208/`.
+
+| Executed check | Result | Boundary |
+|---|---|---|
+| Before-fix Auth tests | **25 PASS / 3 FAIL**, exit 1 | Missing localhost prepared configuration/notice; log preserved |
+| Auth + passkey transport GREEN | **68/68**, exit 0 | Synthetic HTTP/browser doubles only |
+| Add existing Auth-resilience regression | **92/92**, exit 0, zero skips | Password/session/route preservation, no real Auth |
+| Isolated origin mutation / restored copy | Expected exit 1, **21 PASS / 7 FAIL**; restored **28/28**, exit 0 | Workspace source not mutated |
+| Initial browser baseline | **22/24**, exit 1 | Fixture omitted favicon/profile RPC, blocked not executed remotely; preserved |
+| Corrected browser baseline | **24/24**, exit 0 | Pre-fix app with completed synthetic interception |
+| Latest localhost browser | **25/25**, exit 0 at **04:43:54.996 UTC** | Real localhost SPA, synthetic password/Google/callbacks, virtual WebAuthn/RP/signature checks; screenshot inspected |
+| Preview-origin browser fixture | **16/16**, exit 0 | Fully intercepted; not hosted acceptance; earlier 17/17 commentary corrected |
+| Post-restart source integrity | All **5/5** recorded source hashes match | Saved completed results retained, not rerun |
+| Final integrity / syntax / local HTTP | **14/14**, including **6/6** syntax exits 0; `git diff --check` exit 0 | Both servers restored, login HTTP 200 and served Auth bytes verified; no repeated browser/unit runs |
+
+No real Supabase passkey settings/enrollment, real Google/provider sign-in,
+physical device, native build, server-device policy, deployment or staging
+fixture refresh was tested. Existing unrelated failures remain unchanged.
+
+## Preview / package verification — 8 December 2026
+
+Report: `docs/gokeya/43-preview-deployment-source-package-20261208.md`. Evidence:
+`/tmp/opencode/gokeya-preview-package-20261208-huafubh2/`.
+
+| Executed check | Result | Boundary |
+|---|---|---|
+| Cloudflare project/preview list | Successful read-only responses | Existing `live-test`, intended backend, old deployment `997ee135…`; no upload |
+| Installed Wrangler version/auth/help | Exit 0 each; **NOT authenticated** | Auth command's exit code is not authorization |
+| Existing Functions/storefront build | Exit 0; **176 files / 8,741,943 bytes** | Storefront-only output omits merchant repair; no runtime execution |
+| Independent storefront artifact check | **15/15 PASS**, exit 0 | Hash/source/import/asset/route/credential checks, not deployment acceptance |
+| Offline selected regression | **29/29 PASS**, zero skips, exit 0 | Network-denied header 7 + portal Auth 6 + cart 16; no browser/fixture refresh |
+| Synthetic release credential patterns | **10/10 PASS**, exit 0 | Both existing scanners, no real provider credentials |
+| Source candidate independent verification | **21/21 PASS**, exit 0; **713 source files + manifest** | Before new report/canonical documentation; final archive checked separately |
+| Existing hosted preview, default Python client | Five URLs **403**, alias diagnostic **1010** | Cloudflare client-signature rejection, preserved evidence |
+| Existing hosted preview, descriptive application user agent | Home **200**; Help, merchant sign-in, `/app.js`, `/help-page.js` **500** | **03:39:37 UTC**; no new deployment; hosted acceptance FAIL |
+| Initial supplementary handover | **17 PASS / 1 FAIL**, exit 1 | Assertion expected 16 static checks; actual 15 all passed. Failed evidence preserved; count/report corrected, final archive rebuilt |
+
+The final dated ZIP's independent verification, full inventory/hash comparison,
+new repair/AI file coverage and unchanged old ZIP evidence are recorded in
+`final-verification.log` / `final-summary.json` after packaging. No new browser,
+Workers runtime, native, provider/payment or real Auth/RLS acceptance occurred.
+
+## Merchant header repair — 8 December 2026
+
+Report: `docs/gokeya/42-merchant-header-launch-fix-20261208.md`. Evidence:
+`/tmp/opencode/gokeya-merchant-header-20261208-cfx7xanu/`.
+
+| Executed check | Result | Boundary |
+|---|---|---|
+| Pre-fix unit / browser RED | **1 PASS / 6 FAIL**, exit 1; **144 PASS / 3 FAIL**, exit 1 | Actual guest and sign-out UI defect reproduced; preserved logs |
+| Header GREEN / selected regression | **7/7**; **29/29**, exit 0, zero skips | Network-denied header 7 + existing portal Auth 6 + cart 16; not wording-suite recovery |
+| Isolated visibility mutation | Expected exit **1**, **1 PASS / 6 FAIL** | Copy restored; working source not mutated |
+| Portal browser | **147/147 PASS**, exit 0, **02:00:02.758 UTC** | One optional QR-decoder skip; synthetic merchant settings read, drawer/focus, sign-out and prior portal scenarios |
+| Shopper browser | **143/143 PASS**, exit 0, **02:00:49.157 UTC**, zero skips | Synthetic regression; no live Auth/support/payment/database calls |
+| Syntax / served bytes | **3/3** syntax; **2/2** standalone HTTP readbacks; exit 0 | `syntax-http.json`; `git diff --check` exit 0 |
+| Guest screenshot | Inspected after fix against prior capture | No stale header controls or obvious clipping; not physical-device acceptance |
+
+Both successful browsers have zero exceptions, unexpected policy errors and
+failed local assets. Earlier wording/full-app failures remain failures. No
+hosted deployment, provider acceptance, real merchant operation or native test.
+
+## Launch visual triage — 8 December 2026
+
+Report: `docs/gokeya/41-launch-visual-triage-20261208.md`. Evidence:
+`/tmp/opencode/gokeya-launch-visual-20261207-jl0gar4y/` (directory created 7 December).
+
+| Executed check | Result | Boundary |
+|---|---|---|
+| Loopback shells/static assets | **32/32 PASS**, exit 0 | Two page shells and 30 assets; no config/backend call |
+| Shopper browser, first attempt | **143/143 PASS**, zero skips, exit 0; **00:36:35.663 UTC** | Synthetic external responses; `storefront-ui-attempt1/summary.json` |
+| Portal browser, first attempt | **139/139 PASS**, exit 0; **00:38:03.641 UTC** | One optional independent QR-decoder check skipped; `portal-join-attempt1/summary.json` |
+| Cart + plain-language contracts | **28 PASS / 1 FAIL**, exit 1 | Network-denied imports; cart 16/16, wording 12/13; raw-source wording regex spans HTML and JS metadata; failure retained |
+| Visual inspection | Seven of 31 screenshots inspected; no obvious clipping observed | Local synthetic captures, not all-screen/device acceptance |
+| Baseline integrity | **696/696 unchanged**, exit 0 | `post-tests-integrity.json`; before documentation changes |
+
+Both browsers recorded no unhandled exceptions, unexpected request-policy errors
+or failed local assets. No staging session refresh, real Auth/support/provider/
+database write, deployment or native test ran. This focused result does not
+replace the historical whole-app failure or clear launch gates.
+
 ## Help & Guides / preview-artifact checks — 7 December 2026
 
 Report: `docs/gokeya/40-help-guides-preview-readiness-20261207.md`. Evidence:

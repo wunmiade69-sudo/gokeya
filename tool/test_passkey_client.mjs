@@ -12,16 +12,16 @@ const ID = '11111111-2222-4333-8444-555555555555';
 const binary = (...bytes) => Uint8Array.from(bytes).buffer;
 const session = { access_token: 'synthetic-access', refresh_token: 'synthetic-refresh', user: { id: 'synthetic-user' } };
 
-function envelope(registration) {
+function envelope(registration, rpId = RP) {
   return {
     challenge_id: ID, expires_at: Math.floor(Date.now() / 1000) + 120,
     options: registration ? {
-      challenge: 'AAH-_w', rp: { id: RP, name: 'GOKEYA' },
+      challenge: 'AAH-_w', rp: { id: rpId, name: 'GOKEYA' },
       user: { id: 'AQID', name: 'synthetic-user', displayName: 'Test fixture' },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
       excludeCredentials: [{ id: 'AQI', type: 'public-key', transports: ['internal'] }],
       authenticatorSelection: { residentKey: 'required', userVerification: 'preferred' },
-    } : { challenge: 'AAH-_w', rpId: RP, userVerification: 'preferred', allowCredentials: [{ id: 'AQI', type: 'public-key' }] },
+    } : { challenge: 'AAH-_w', rpId, userVerification: 'preferred', allowCredentials: [{ id: 'AQI', type: 'public-key' }] },
   };
 }
 
@@ -35,28 +35,57 @@ function credential(registration) {
   };
 }
 
-function harness({ request, ceremony, assertCurrent, platform: overrides = {} } = {}) {
+function harness({ request, ceremony, assertCurrent, origin = ORIGIN, rpId = RP, platform: overrides = {} } = {}) {
   const calls = [], prompts = [], accepted = [];
   const platform = {
-    location: { origin: ORIGIN }, isSecureContext: true, PublicKeyCredential: function () {},
+    location: { origin }, isSecureContext: true, PublicKeyCredential: function () {},
     navigator: { credentials: Object.fromEntries(['create', 'get'].map(method => [method, async options => {
       prompts.push({ method, options });
       return ceremony ? ceremony(method, options) : credential(method === 'create');
     }])) }, ...overrides,
   };
   const client = createPasskeyClient({
-    expectedOrigin: ORIGIN, expectedRpId: RP, platform,
+    expectedOrigin: origin, expectedRpId: rpId, platform,
     assertCurrent: assertCurrent || (() => {}), acceptSession: data => accepted.push(data),
     request: async (path, options) => {
       calls.push({ path, options });
       if (request) return request(path, options);
-      if (path.endsWith('/options')) return envelope(path.includes('registration'));
+      if (path.endsWith('/options')) return envelope(path.includes('registration'), rpId);
       if (path.endsWith('/verify')) return path.includes('registration') ? { id: ID, created_at: '2026-12-07T00:00:00Z' } : { ...session };
       return options.method === 'GET' ? [{ id: ID }] : { id: ID };
     },
   });
   return { client, calls, prompts, accepted, platform };
 }
+
+for (const origin of ['http://localhost:8788', 'http://localhost:8789']) {
+  test(`${origin} transport supports registration and sign-in with RP localhost and synthetic verification`, async () => {
+    const h = harness({ origin, rpId: 'localhost' });
+    await h.client.register(); await h.client.signIn();
+    assert.equal(h.prompts[0].options.publicKey.rp.id, 'localhost');
+    assert.equal(h.prompts[1].options.publicKey.rpId, 'localhost');
+    assert.equal(h.calls.length, 4);
+    assert.equal(h.accepted.length, 1);
+  });
+}
+
+test('localhost rejects preview RP options before opening a prompt or claiming enrollment', async () => {
+  const h = harness({ origin: 'http://localhost:8788', rpId: 'localhost', request: () => envelope(true) });
+  await assert.rejects(h.client.register(), error => error.code === 'passkey_origin_mismatch');
+  assert.equal(h.calls.length, 1); assert.equal(h.prompts.length, 0); assert.equal(h.accepted.length, 0);
+});
+
+test('localhost exact port mismatch is rejected before requesting a challenge', async () => {
+  const h = harness({ origin: 'http://localhost:8788', rpId: 'localhost', platform: { location: { origin: 'http://localhost:8789' } } });
+  await assert.rejects(h.client.register(), error => error.code === 'passkey_origin_mismatch');
+  assert.equal(h.calls.length, 0); assert.equal(h.prompts.length, 0);
+});
+
+test('HTTP LAN origin and production RP on localhost are invalid configurations', () => {
+  for (const [origin, rpId] of [['http://192.168.1.2:8788', '192.168.1.2'], ['http://localhost:8788', RP]]) {
+    assert.throws(() => harness({ origin, rpId }), /Exact secure origin and matching relying party required/);
+  }
+});
 
 test('registration decodes options, serializes browser credential, and never adopts a session', async () => {
   const h = harness();

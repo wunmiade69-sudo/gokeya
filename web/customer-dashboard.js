@@ -152,6 +152,7 @@ function createDashboard(container, ctx) {
     pending: Object.create(null),
     errors: Object.create(null),
     destroyed: false,
+    deliveryReveals: new Set(),
   };
 
   /* -------------------------- tiny helpers ------------------------- */
@@ -1631,18 +1632,41 @@ function createDashboard(container, ctx) {
       case 'toggle-nav': navIsOpen() ? closeNav() : openNav(); break;
       case 'close-nav': closeNav(); break;
       case 'reveal-otp': {
+        const orderId = actionButton.dataset.order;
+        if (!orderId) {
+          toast('We could not identify this order. Refresh and try again.', 'error');
+          break;
+        }
+        if (state.deliveryReveals.has(orderId)) break;
+        const selector = `[data-otp-box="${CSS.escape(orderId)}"]`;
+        const box = container.querySelector(selector);
+        const renderToken = state.renderToken;
+        const actor = currentUser()?.id;
+        const sessionToken = currentSession()?.access_token;
+        const isCurrent = () => !state.destroyed && state.renderToken === renderToken
+          && actor && actor === state.user?.id && currentUser()?.id === actor
+          && sessionToken && currentSession()?.access_token === sessionToken
+          && container.isConnected && actionButton.isConnected && box?.isConnected
+          && container.contains(actionButton) && container.contains(box)
+          && container.querySelector(selector) === box;
+        if (!isCurrent()) break;
+        state.deliveryReveals.add(orderId);
+        const wasDisabled = actionButton.disabled;
+        actionButton.disabled = true;
         try {
-          const orderId = actionButton.dataset.order;
-          if (!orderId) throw new Error('We could not identify this order. Refresh and try again.');
           const code = await rpc('customer_get_delivery_otp', { p_order_id: orderId });
-          const box = container.querySelector(`[data-otp-box="${CSS.escape(orderId)}"]`);
-          if (box) {
-            box.innerHTML = `<div><strong>Your delivery code</strong><small>Share it only when the parcel is handed to you. Do not share it earlier.</small>
-              <div class="cd-otp-code">${esc(String(code))}</div></div>`;
+          if (!isCurrent()) break;
+          if (typeof code !== 'string' || code.length !== 6 || !/^[0-9]{6}$/.test(code)) {
+            throw new Error('We could not read your delivery code. Refresh and try again.');
           }
+          box.innerHTML = `<div><strong>Your delivery code</strong><small>Share it only when the parcel is handed to you. Do not share it earlier.</small>
+            <div class="cd-otp-code">${esc(code)}</div></div>`;
           toast('Delivery code revealed.', 'success');
         } catch (error) {
-          toast(error.message || 'Your delivery code is not available yet.', 'error');
+          if (isCurrent()) toast(error.message || 'Your delivery code is not available yet.', 'error');
+        } finally {
+          state.deliveryReveals.delete(orderId);
+          if (isCurrent()) actionButton.disabled = wasDisabled;
         }
         break;
       }

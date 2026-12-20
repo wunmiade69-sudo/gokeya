@@ -341,7 +341,18 @@ window.matchMedia('(max-width:1100px)').addEventListener('change', event => { if
 
 function renderUserMenu() {
   const menu = $('#user-menu');
-  if (!menu || !state.merchant) return;
+  const signedIn = Boolean(state.user);
+  const hasMerchant = signedIn && Boolean(state.merchant);
+  const showNavigation = hasMerchant && state.currentRoute !== '/login';
+  for (const selector of ['#desktop-nav', '#menu-toggle']) {
+    const element = $(selector);
+    if (element) element.hidden = !showNavigation;
+  }
+  const signOutButton = $('#sign-out');
+  if (signOutButton) signOutButton.hidden = !signedIn;
+  if (!menu) return;
+  menu.hidden = !hasMerchant;
+  if (!hasMerchant) { menu.innerHTML = ''; return; }
   const name = state.merchant.display_name || state.merchant.business_name || 'Merchant';
   menu.innerHTML = `
     <div class="user-avatar">${escapeHtml(name)[0].toUpperCase()}</div>
@@ -368,6 +379,7 @@ async function handleRoute(path) {
   state.currentRoute = path;
   renderNav();
   setMenu(false);
+  renderUserMenu();
 
   if (path === '/login') {
     renderLogin();
@@ -491,6 +503,7 @@ function renderLogin() {
       saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_in: data.expires_in });
       state.user = data.user;
       await loadMerchant();
+      renderUserMenu();
       if (state.merchant) {
         navigate('/dashboard');
       } else {
@@ -1320,6 +1333,8 @@ async function renderFinance() {
 // Transitions mirror merchant_update_order_status exactly. Payment states
 // (pending_payment, paid, payment_failed, refunded) are never set here, and
 // 'delivered' can only be reached through OTP verification or an audited staff override.
+const pendingOrderActions = new Set();
+
 function getEligibleTransitions(status) {
   const map = {
     paid: ['accepted', 'cancelled'],
@@ -1333,12 +1348,14 @@ function getEligibleTransitions(status) {
 }
 
 function openOrderModal(orderId) {
+  const epoch = routeEpoch, actorId = state.user?.id, merchantId = state.merchant?.merchant_id;
+  const current = () => epoch === routeEpoch && actorId === state.user?.id && merchantId === state.merchant?.merchant_id;
   Promise.all([
     supabaseRequest('GET', `orders?order_id=eq.${encodeURIComponent(orderId)}`),
     supabaseRequest('GET', `order_items?order_id=eq.${encodeURIComponent(orderId)}`),
   ]).then(([orderRows, items]) => {
     const order = orderRows?.[0];
-    if (!order) return;
+    if (!order || !current()) return;
     const transitions = getEligibleTransitions(order.status);
     const otpReady = ['out_for_delivery', 'dispatched'].includes(order.status);
     const modal = document.createElement('div');
@@ -1392,91 +1409,121 @@ function openOrderModal(orderId) {
             <p class="form-hint">Statuses are validated by the merchant_update_order_status RPC; unavailable transitions are hidden.</p>
           </section>
         ` : '<p class="form-hint">No further fulfilment status changes are available for this order.</p>'}
+        <p class="error-message" role="alert" data-order-action-error hidden></p>
         <p class="data-note">Need help with this order? Contact support at ${supportLink()}.</p>
       </div>
       <div class="modal-footer"><button type="button" class="btn btn-secondary modal-close">Close</button></div>
     </div>
   `;
+    let closed = false, needsRefresh = false, courierController = null;
+    const active = () => !closed && modal.isConnected && current();
+    function closeModal() {
+      closed = true;
+      courierController?.destroy();
+      modal.remove();
+    }
+    function setActionButtons(disabled) {
+      modal.querySelectorAll('button[type="submit"], #otp-regenerate, [data-next]').forEach((button) => { button.disabled = disabled; });
+    }
+    function beginAction() {
+      if (!active() || needsRefresh || pendingOrderActions.has(orderId)) return false;
+      const notice = modal.querySelector('[data-order-action-error]');
+      if (notice) { notice.hidden = true; notice.textContent = ''; }
+      pendingOrderActions.add(orderId); setActionButtons(true); return true;
+    }
+    function endAction() {
+      pendingOrderActions.delete(orderId);
+      if (active()) setActionButtons(needsRefresh);
+    }
+    function actionError(message) {
+      const notice = modal.querySelector('[data-order-action-error]');
+      if (notice) { notice.textContent = message; notice.hidden = false; }
+      toast(message, 'error');
+    }
+    async function mutateOrder(name, params, success, prefix, { complete = false, confirmation = false } = {}) {
+      if (!beginAction()) return;
+      try {
+        const result = await rpc(name, params);
+        if (!active()) return;
+        if (confirmation && result === false) {
+          modal.querySelector('#delivery-otp').value = '';
+          actionError('That code is incorrect. Check the code and try again.');
+          return;
+        }
+        if (result !== true) throw new Error('The server did not confirm this change.');
+        toast(success);
+        if (complete) { closeModal(); renderOrders(); }
+      } catch (err) {
+        if (!active()) return;
+        needsRefresh = true;
+        if (confirmation) modal.querySelector('#delivery-otp').value = '';
+        actionError(`${prefix}: ${err.message} Close this dialog, refresh the order and reopen it before trying another action.`);
+      } finally { endAction(); }
+    }
     document.body.append(modal);
-    mountDialog(modal);
+    mountDialog(modal, { onClose: closeModal });
 
     const courierSlot = modal.querySelector('#merchant-courier-selector');
-    if (courierSlot) mountCourierSelector(courierSlot, { rpc, merchantId: state.merchant.merchant_id, orderId, escapeHtml, toast });
+    const courierRpc = async (name, params) => {
+      const requireActive = () => {
+        if (active()) return;
+        courierController?.destroy();
+        throw new Error('Refresh the order before using delivery partner actions.');
+      };
+      requireActive();
+      const result = await rpc(name, params).catch((err) => { requireActive(); throw err; });
+      requireActive();
+      return result;
+    };
+    if (courierSlot) courierController = mountCourierSelector(courierSlot, {
+      rpc: courierRpc, merchantId, orderId, escapeHtml,
+      toast: (message) => { if (active()) toast(message); },
+    });
 
     modal.querySelector('#tracking-form')?.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const button = event.target.querySelector('button[type="submit"]');
+      if (!beginAction()) return;
       const value = modal.querySelector('#tracking-reference').value.trim();
-      button.disabled = true;
       try {
         // Deliberately limited to the tracking field — status is never patched here.
         await supabaseRequest('PATCH', `orders?order_id=eq.${encodeURIComponent(orderId)}`, { tracking_reference: value || null });
+        if (!active()) return;
         toast('Tracking reference saved.');
-        modal.remove();
+        closeModal();
         renderOrders();
       } catch (err) {
-        toast(`Tracking could not be saved: ${err.message}. See REQUIRED_MIGRATIONS.md.`, 'error');
-        button.disabled = false;
-      }
+        if (active()) {
+          needsRefresh = true;
+          actionError(`Tracking could not be saved: ${err.message}. Close this dialog, refresh the order and reopen it before trying another action.`);
+        }
+      } finally { endAction(); }
     });
 
     modal.querySelector('#otp-form')?.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const button = event.target.querySelector('button[type="submit"]');
       const value = modal.querySelector('#delivery-otp').value.trim();
-      button.disabled = true;
-      try {
-        const ok = await rpc('merchant_confirm_delivery_otp', {
-          p_order_id: orderId, p_otp: value,
-        });
-        if (!ok) throw new Error('That code is incorrect. Check the code and try again.');
-        toast('Delivery code verified. Order marked as delivered.');
-        modal.remove();
-        renderOrders();
-      } catch (err) {
-        toast(`Delivery could not be confirmed: ${err.message}`, 'error');
-        button.disabled = false;
-        modal.querySelector('#delivery-otp').value = '';
-      }
+      await mutateOrder('merchant_confirm_delivery_otp', { p_order_id: orderId, p_otp: value },
+        'Delivery code verified. Order marked as delivered.', 'Delivery could not be confirmed', { complete: true, confirmation: true });
     });
 
-    modal.querySelector('#otp-regenerate')?.addEventListener('click', async (event) => {
-      const button = event.currentTarget;
-      button.disabled = true;
-      try {
-        await rpc('merchant_regenerate_delivery_otp', { p_order_id: orderId });
-        toast('A new delivery code has been issued to the customer.');
-      } catch (err) {
-        toast(`Could not issue a new code: ${err.message}`, 'error');
-      } finally {
-        button.disabled = false;
-      }
+    modal.querySelector('#otp-regenerate')?.addEventListener('click', async () => {
+      await mutateOrder('merchant_regenerate_delivery_otp', { p_order_id: orderId },
+        'A new delivery code has been created. The customer can reveal it in their order.', 'Could not issue a new code');
     });
 
     modal.querySelectorAll('[data-next]').forEach((button) => {
       button.addEventListener('click', async () => {
+        if (!active() || needsRefresh || pendingOrderActions.has(orderId)) return;
         const next = button.dataset.next;
         let reason = null;
         if (next === 'cancelled') {
           reason = prompt('Reason for cancellation (optional):', '') || null;
         }
-        button.disabled = true;
-        try {
-          await rpc('merchant_update_order_status', {
-            p_order_id: orderId,
-            p_next_status: next,
-            p_reason: reason,
-          });
-          toast(`Order marked as ${next}.`);
-          modal.remove();
-          renderOrders();
-        } catch (err) {
-          toast(err.message, 'error');
-          button.disabled = false;
-        }
+        await mutateOrder('merchant_update_order_status', { p_order_id: orderId, p_next_status: next, p_reason: reason },
+          `Order marked as ${next}.`, 'Status could not be updated', { complete: true });
       });
     });
-  }).catch((err) => toast(err.message, 'error'));
+  }).catch((err) => { if (current()) toast(err.message, 'error'); });
 }
 
 async function renderCoupons() {

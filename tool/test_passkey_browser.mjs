@@ -7,13 +7,15 @@ import { spawn } from 'node:child_process';
 import { createHash, createPrivateKey, createPublicKey, verify } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { localAuthBrowserFixture } from './fixtures/local-auth-browser.mjs';
 
 assert.equal(process.env.GOKEYA_HUMAN_TEST_LOCKED, '1', 'Acquire the shared browser lock first');
-const ORIGIN = 'https://997ee135.paxi-commerce-live-test.pages.dev';
+const localLogin = process.argv.includes('--local-login');
+const ORIGIN = localLogin ? 'http://localhost:8788' : 'https://997ee135.paxi-commerce-live-test.pages.dev';
 const RP = new URL(ORIGIN).hostname;
 const PORT = Number(process.env.GOKEYA_CDP_PORT || 9785);
 const OUT = path.join(process.env.GOKEYA_TEST_LOG_DIR || '/tmp/opencode', `passkey-browser-attempt${process.env.GOKEYA_TEST_ATTEMPT || '1'}`);
-const files = ['web/passkey-client.js', 'web/auth.js', 'tool/test_passkey_browser.mjs', 'tool/run_test_suite.sh'];
+const files = ['web/passkey-client.js', 'web/auth.js', 'web/auth-security.js', 'tool/test_passkey_browser.mjs', 'tool/fixtures/local-auth-browser.mjs'];
 const hashes = () => Object.fromEntries(files.map(name => [name, createHash('sha256').update(readFileSync(name)).digest('hex')]));
 const before = hashes(), checks = [], exceptions = [], safetyErrors = [];
 let chrome, ws, directory, authenticatorId, sequence = 0;
@@ -47,6 +49,7 @@ async function intercept({ requestId, request }) {
   } else if (request.url === `${ORIGIN}/favicon.ico`) {
     body = ''; type = 'image/x-icon';
   } else {
+    if (localLogin && await localFixture.intercept({ requestId, request })) return;
     safetyErrors.push({ method: request.method, url: request.url.split('?')[0] });
     await send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' }); return;
   }
@@ -55,10 +58,15 @@ async function intercept({ requestId, request }) {
     body: Buffer.from(body).toString('base64') });
 }
 
+const localFixture = localAuthBrowserFixtureIfRequested();
+function localAuthBrowserFixtureIfRequested() {
+  return localLogin ? localAuthBrowserFixture({ origin: ORIGIN, send, ev, check, out: OUT, baseline: process.argv.includes('--baseline') }) : null;
+}
+
 mkdirSync(OUT, { recursive: false });
 try {
   directory = mkdtempSync('/tmp/opencode/gokeya-passkey-browser-');
-  chrome = spawn('chromium', ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', `--remote-debugging-port=${PORT}`, `--user-data-dir=${directory}`, 'about:blank'], { stdio: 'ignore', detached: true });
+  chrome = spawn('chromium', ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1', `--remote-debugging-port=${PORT}`, `--user-data-dir=${directory}`, 'about:blank'], { stdio: 'ignore', detached: true });
   let target;
   for (let i = 0; i < 100 && !target; i++) {
     try { target = (await fetch(`http://127.0.0.1:${PORT}/json/list`).then(response => response.json())).find(item => item.type === 'page'); } catch {}
@@ -84,7 +92,7 @@ try {
   } }));
   await send('Page.navigate', { url: `${ORIGIN}/__local_passkey_fixture` });
   for (let i = 0; i < 100; i++) { if (await ev(`location.origin===${JSON.stringify(ORIGIN)}&&document.readyState==='complete'`).catch(() => false)) break; await pause(100); }
-  check('intercepted preview origin is a secure WebAuthn context', await ev('isSecureContext&&typeof PublicKeyCredential===\'function\''));
+  check('selected origin is a secure WebAuthn context (localhost requires no HTTPS)', await ev('isSecureContext&&typeof PublicKeyCredential===\'function\''));
 
   const result = await ev(`(async()=>{
     const {createPasskeyClient}=await import('/passkey-client.js');
@@ -120,7 +128,7 @@ try {
   check('browser registration binds the intended origin and fresh challenge', registration.type === 'webauthn.create' && registration.origin === ORIGIN && registration.challenge === result.registrationChallenge);
   check('browser authentication binds the intended origin and a different fresh challenge', authentication.type === 'webauthn.get' && authentication.origin === ORIGIN && authentication.challenge === result.authenticationChallenge && authentication.challenge !== registration.challenge);
   const authenticatorData = Buffer.from(result.lastAssertion.response.authenticatorData, 'base64url');
-  check('assertion RP-ID hash matches exactly the selected preview hostname', authenticatorData.subarray(0, 32).equals(createHash('sha256').update(RP).digest()));
+  check('assertion RP-ID hash matches exactly the selected hostname', authenticatorData.subarray(0, 32).equals(createHash('sha256').update(RP).digest()));
   check('virtual authenticator sets user-presence and user-verification flags', (authenticatorData[32] & 5) === 5);
   const { credentials } = await send('WebAuthn.getCredentials', { authenticatorId });
   check('virtual authenticator stores exactly the enrolled discoverable credential', credentials.length === 1 && Buffer.from(credentials[0].credentialId, 'base64').equals(Buffer.from(result.lastRegistration.rawId, 'base64url')) && credentials[0].isResidentCredential);
@@ -143,6 +151,7 @@ try {
   check('the browser rejects a foreign RP before a credential is returned', foreignRpResults.every(result => !result.returnedCredential && result.errorName === 'SecurityError'));
   check('an explicitly cancelled client operation makes no extra request or adoption', await ev(`(async()=>{const{client,state}=localPasskeyFixture;const count=state.requests.length;const c=new AbortController();c.abort();try{await client.signIn({signal:c.signal});return false}catch(error){return error.code==='passkey_cancelled'&&state.requests.length===count&&state.accepted===1}})()`));
   check('fixture creates no persistent application Auth/session state', await ev('localStorage.length===0&&sessionStorage.length===0'));
+  if (localFixture) await localFixture.run();
   check('no browser exceptions or unrecognised outbound requests', exceptions.length === 0 && safetyErrors.length === 0);
   check('tested source files remain unchanged', JSON.stringify(before) === JSON.stringify(hashes()));
 } catch (error) {
@@ -154,7 +163,8 @@ try {
   if (chrome?.pid) { try { process.kill(-chrome.pid, 'SIGKILL'); } catch {} }
   if (directory) rmSync(directory, { recursive: true, force: true });
   const report = { finishedAt: new Date().toISOString(),
-    scope: 'Local intercepted preview-origin document; actual Chromium WebAuthn, ephemeral virtual authenticator, local signature checks and synthetic API/session callbacks. NO hosted Auth verification, physical/synced-device proof, email, deployment or server device-policy acceptance.',
+    origin: ORIGIN,
+    scope: 'Local intercepted document and optional existing localhost SPA; actual Chromium WebAuthn, ephemeral virtual authenticator, local signature checks and synthetic Auth callbacks. NO hosted Auth verification, physical/synced-device proof, email, deployment or server device-policy acceptance.',
     checks, exceptions, safetyErrors, sourceHashes: before, okay: checks.length > 0 && checks.every(item => item.okay) };
   writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(report, null, 2), { flag: 'wx' });
   console.log(`${checks.filter(item => item.okay).length}/${checks.length} browser checks passed; hosted acceptance NOT performed`);

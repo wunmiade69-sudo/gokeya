@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "request": {
+    "version": 1,
+    "agent": "sales",
+    "question": "Find a durable backpack",
+    "idempotency_key": "synthetic_request_0001"
+  },
+  "candidates": {
+    "version": 1,
+    "candidates": [
+      {
+        "candidate_ref": "c01",
+        "product_id": "11111111-1111-4111-8111-111111111111",
+        "merchant_id": "22222222-2222-4222-8222-222222222222",
+        "name": "Synthetic backpack",
+        "description": "Durable day pack",
+        "category": "Bags",
+        "source": "public_catalog",
+        "captured_at": "2026-12-07T12:00:00.000Z"
+      }
+    ]
+  },
+  "provider_recommendations": {
+    "version": 1,
+    "kind": "recommendations",
+    "choices": [{ "candidate_ref": "c01", "reason_codes": ["query_match"] }]
+  },
+  "public_recommendations": {
+    "version": 1,
+    "request_id": "33333333-3333-4333-8333-333333333333",
+    "kind": "recommendations",
+    "source": "mock",
+    "synthetic": true,
+    "products": [{
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "merchant_id": "22222222-2222-4222-8222-222222222222",
+      "name": "Synthetic backpack",
+      "store_name": "Synthetic store",
+      "currency": "NGN",
+      "price_kobo": 500000,
+      "sale_price_kobo": null,
+      "verified_reason_codes": ["query_match"],
+      "evidence": {
+        "source": "public_product",
+        "captured_at": "2026-12-07T12:00:00.000Z",
+        "verified_at": "2026-12-07T12:00:01.000Z",
+        "availability": "verified_available"
+      }
+    }]
+  },
+  "usage_unknown": {
+    "version": 1,
+    "request_id": "33333333-3333-4333-8333-333333333333",
+    "captured_at": "2026-12-07T12:00:02.000Z",
+    "provenance": { "kind": "synthetic", "environment": "local_mock" },
+    "kind": "unknown",
+    "reservation_id": "44444444-4444-4444-8444-444444444444",
+    "reason": "timeout"
+  },
+  "rejected_request_fields": [
+    "user_id", "role", "tenant", "merchant_id", "consent", "provider",
+    "model", "host", "system_prompt", "tools", "budget", "price", "enabled"
+  ]
+}

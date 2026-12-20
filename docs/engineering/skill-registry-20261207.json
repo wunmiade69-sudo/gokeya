@@ -1,0 +1,646 @@
+{
+  "capturedForDirectory": "/root/projects/paxi-commerce/paxi_app",
+  "capturedAt": "2026-12-07T10:29:25.608767+00:00",
+  "command": "opencode api get /api/skill?location[directory]=/root/projects/paxi-commerce/paxi_app",
+  "registryCount": 70,
+  "entries": [
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "description": "Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase. Also use it for OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app.",
+      "path": "skill://opencode/SKILL.md",
+      "bodySha256": "ca2c89a97edfcb8af59e9c682113ece34e818a6f8778f8ddfc84868fae7be483",
+      "bodyLines": 273,
+      "bodyNonempty": true
+    },
+    {
+      "id": "report",
+      "name": "Report",
+      "description": "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI.",
+      "path": "skill://report/SKILL.md",
+      "bodySha256": "fd9e6cde2b70914618d2f23f175852d69cf6f36091cda1d76f2072132957f745",
+      "bodyLines": 136,
+      "bodyNonempty": true
+    },
+    {
+      "id": "supabase",
+      "name": "supabase",
+      "description": "Use when doing ANY task involving Supabase. Triggers: Supabase products (Database, Auth, Edge Functions, Realtime, Storage, Vectors, Cron, Queues); client libraries and SSR integrations (supabase-js, @supabase/ssr) in Next.js, React, SvelteKit, Astro, Remix; auth issues (login, logout, sessions, JWT, cookies, getSession, getUser, getClaims, RLS); Supabase CLI or MCP server; schema changes, migrations, declarative schemas, security audits, Postgres extensions (pg_graphql, pg_cron, pg_vector); debugging and troubleshooting errors or unexpected behavior on Supabase projects (HTTP errors, Postgres errors, RLS surprises, permission denied, schema cache issues, timeouts, Edge Function crashes, Realtime drops, Storage failures) and reading or querying logs (Logs Explorer, ClickHouse).",
+      "path": "/root/.agents/skills/supabase/SKILL.md",
+      "bodySha256": "a3c91fadda0b7028be571b24f52dbc454aae9b812905d8cbe48eccd9c4e95147",
+      "bodyLines": 148,
+      "bodyNonempty": true
+    },
+    {
+      "id": "supabase-postgres-best-practices",
+      "name": "supabase-postgres-best-practices",
+      "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide \u2014 schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+      "path": "/root/.agents/skills/supabase-postgres-best-practices/SKILL.md",
+      "bodySha256": "696e35b64deb49e0f44df7b829f2169ac1d7dd90904b1e7cacf1cd451f9aa7cb",
+      "bodyLines": 53,
+      "bodyNonempty": true
+    },
+    {
+      "id": "opencode-supabase-guide",
+      "name": "opencode-supabase-guide",
+      "description": "Use when users ask about Supabase in OpenCode, including listing or choosing projects, project refs, API/anon/publishable/secret keys, project URLs, /supabase auth flow, exact prompts like connect a project to MCP or connect project to MCP, Supabase MCP tools, MCP setup/connect/config, or Studio MCP config prompts.",
+      "path": "/root/.cache/opencode/npm/opencode-supabase@latest/1796197774468/node_modules/opencode-supabase/skills/opencode-supabase-guide/SKILL.md",
+      "bodySha256": "c037f5ec70b8e864ca390d3fa680148aa2511721b9ff96c83e0bd3227d74bb4b",
+      "bodyLines": 228,
+      "bodyNonempty": true
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "description": "Use the in-app browser: open and read pages, click and fill forms, take screenshots, check console and network logs, and profile performance and memory. Load it before your first browser tool call.",
+      "path": "skill://browser/SKILL.md",
+      "bodySha256": "9d7315546d3dabf13eb0f81d1ee5635814dd6735523a06ca53cf7f7a61498f8a",
+      "bodyLines": 106,
+      "bodyNonempty": true
+    },
+    {
+      "id": "agents-sdk",
+      "name": "agents-sdk",
+      "description": "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
+      "path": "/root/.agents/skills/agents-sdk/SKILL.md",
+      "bodySha256": "68264ca271c888b887173d9ac4e64ba0fd708d72c4e38f5af05137c640c1ee78",
+      "bodyLines": 202,
+      "bodyNonempty": true
+    },
+    {
+      "id": "artifacts",
+      "name": "artifacts",
+      "description": "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.",
+      "path": "/root/.agents/skills/artifacts/SKILL.md",
+      "bodySha256": "3a1a34fa0a07261d79b3423fee24127ac40f76687f4072a005860fbb34f52b6b",
+      "bodyLines": 44,
+      "bodyNonempty": true
+    },
+    {
+      "id": "basin",
+      "name": "basin",
+      "description": "Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.",
+      "path": "/root/.agents/skills/basin/SKILL.md",
+      "bodySha256": "0129e640b19c8a85b7cc9daf7ab4e79f5a7e7299039de344ca5e18ff67ce25d6",
+      "bodyLines": 24,
+      "bodyNonempty": true
+    },
+    {
+      "id": "cf-cli",
+      "name": "cf-cli",
+      "description": "Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal \u2014 sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 \u2014 and for choosing between cf and Wrangler in a project.",
+      "path": "/root/.agents/skills/cf-cli/SKILL.md",
+      "bodySha256": "052af05bcb080f6c80d5084a2141f11982da6990e5cebeec34db36c0d3ac1490",
+      "bodyLines": 92,
+      "bodyNonempty": true
+    },
+    {
+      "id": "cloudflare-app-bootstrap",
+      "name": "cloudflare-app-bootstrap",
+      "description": "Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.",
+      "path": "/root/.agents/skills/cloudflare-app-bootstrap/SKILL.md",
+      "bodySha256": "096de0e69d9c16ac3f67a789b52f21a955155f4299234ce321286499b135edf1",
+      "bodyLines": 43,
+      "bodyNonempty": true
+    },
+    {
+      "id": "cloudflare-email-service",
+      "name": "cloudflare-email-service",
+      "description": "Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.",
+      "path": "/root/.agents/skills/cloudflare-email-service/SKILL.md",
+      "bodySha256": "c498f4dcc0bf1b05bc7e336f20d981f171d26fb0da3b6bb9491d7d5aa884651d",
+      "bodyLines": 73,
+      "bodyNonempty": true
+    },
+    {
+      "id": "cloudflare-one-migrations",
+      "name": "cloudflare-one-migrations",
+      "description": "Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.",
+      "path": "/root/.agents/skills/cloudflare-one-migrations/SKILL.md",
+      "bodySha256": "171ee6a21e4edd734c507454a8289f14f350c480a2e4da69c3f3057e373a07b4",
+      "bodyLines": 110,
+      "bodyNonempty": true
+    },
+    {
+      "id": "cloudflare-one",
+      "name": "cloudflare-one",
+      "description": "Design, configure, troubleshoot, or review Cloudflare One Zero Trust and SASE deployments. Use cloudflare-one-migrations for migration planning from other vendors. Also use when an agent, script, crawler, or other non-browser client needs to reach a webpage or API protected by Cloudflare Access.",
+      "path": "/root/.agents/skills/cloudflare-one/SKILL.md",
+      "bodySha256": "81b0bb560ec448dcca1870b96844fb7fbb4e00cf75508e42a1a64ac4dbfeb269",
+      "bodyLines": 199,
+      "bodyNonempty": true
+    },
+    {
+      "id": "cloudflare",
+      "name": "cloudflare",
+      "description": "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.",
+      "path": "/root/.agents/skills/cloudflare/SKILL.md",
+      "bodySha256": "a58b025867121051ef36f5870f5b2ad7469ec996e92dd0470e59564455fb3c35",
+      "bodyLines": 172,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-add-unit-test",
+      "name": "dart-add-unit-test",
+      "description": "Write and organize unit tests for functions, methods, and classes using `package:test`. Use when creating new logic or fixing bugs to ensure code remains correct and regression-free.",
+      "path": "/root/.agents/skills/dart-add-unit-test/SKILL.md",
+      "bodySha256": "60b2f8454cf42e96d4214186f96b998be3cc270dbd2d74de858983ad111874dd",
+      "bodyLines": 115,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-build-cli-app",
+      "name": "dart-build-cli-app",
+      "description": "Architectural patterns, entrypoint structure, exit codes, stream routing, and subprocess spawning for Dart command-line interface (CLI) applications. Use when building CLI tools, console utilities, scripts, argument parsing with `package:args` (ArgParser or CommandRunner), handling exit codes, configuring executables in pubspec.yaml, spawning Dart subprocesses, or compiling native CLI binaries. Don't use for Flutter UI widgets, web applications, or standalone HTTP backend servers.",
+      "path": "/root/.agents/skills/dart-build-cli-app/SKILL.md",
+      "bodySha256": "2ac14b8c9191c7973f9c30ab4ae666d7c10fb75f45181ca68c5bf6c89f5b2482",
+      "bodyLines": 244,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-collect-coverage",
+      "name": "dart-collect-coverage",
+      "description": "Collect coverage using the coverage packge and create an LCOV report",
+      "path": "/root/.agents/skills/dart-collect-coverage/SKILL.md",
+      "bodySha256": "1f8072c750733141e0c62b79b7fda05ed978ee1338e7cbe9ec6662bc06075ddf",
+      "bodyLines": 134,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-fix-runtime-errors",
+      "name": "dart-fix-runtime-errors",
+      "description": "Uses get_runtime_errors and lsp to fetch an active stack trace, locate the failing line, apply a fix, and verify resolution via hot_reload.",
+      "path": "/root/.agents/skills/dart-fix-runtime-errors/SKILL.md",
+      "bodySha256": "94902cea8a1d9d86c6228f4ea7a2b340f23cf268a05d1f5d39de221dc6bfd822",
+      "bodyLines": 159,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-generate-test-mocks",
+      "name": "dart-generate-test-mocks",
+      "description": "Define and generate mock objects for external dependencies using `package:mockito` and `build_runner`. Use when unit testing classes that depend on complex external services like APIs or databases.",
+      "path": "/root/.agents/skills/dart-generate-test-mocks/SKILL.md",
+      "bodySha256": "806dd0f398596cc95b5e3cdb0f1a4e0184e78e0a46b4af2ddd6ca7fc0ba94b1f",
+      "bodyLines": 148,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-migrate-to-checks-package",
+      "name": "dart-migrate-to-checks-package",
+      "description": "Replace the usage of `expect` and similar functions from `package:matcher`\nto `package:checks` equivalents.",
+      "path": "/root/.agents/skills/dart-migrate-to-checks-package/SKILL.md",
+      "bodySha256": "e5137837d79c7ca1305aa74b897c285c1e6ed7f54a2ddcc36d6e8f3a87313f1d",
+      "bodyLines": 519,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-resolve-package-conflicts",
+      "name": "dart-resolve-package-conflicts",
+      "description": "Workflow for fixing package version conflicts. Use this when `pub get` fails due to incompatible package versions.",
+      "path": "/root/.agents/skills/dart-resolve-package-conflicts/SKILL.md",
+      "bodySha256": "3a16667dae7476137534de5d72f3f49d99efd0dd11098be60d148c187e18d28f",
+      "bodyLines": 109,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-run-static-analysis",
+      "name": "dart-run-static-analysis",
+      "description": "Execute `dart analyze` to identify warnings and errors, and use `dart fix --apply` to automatically resolve mechanical lint issues. Use during development to ensure code quality and before committing changes.",
+      "path": "/root/.agents/skills/dart-run-static-analysis/SKILL.md",
+      "bodySha256": "68e5129b310fadfab925195e50daac7d93879e4a58216c0193b02da6c8f1cbe4",
+      "bodyLines": 97,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-setup-ffi-assets",
+      "name": "dart-setup-ffi-assets",
+      "description": "Guides agents in compiling and packaging C/C++ source code into dynamic or static libraries (Code Assets) using Dart's Native Assets hook system (via hook/build.dart and hook/link.dart utilizing package:hooks and package:native_toolchain_c). Use when a user asks to: 'setup native assets', 'compile C/C++ source code', 'bundle dynamic libraries', 'build native C code', 'link native assets', 'implement build.dart or link.dart hooks', or 'integrate C/C++ interop in Dart/Flutter'. Helps agents avoid manual toolchain orchestration and configures secure hash-validated binary downloads or advanced linker tree-shaking with package:record_use mapping.",
+      "path": "/root/.agents/skills/dart-setup-ffi-assets/SKILL.md",
+      "bodySha256": "970260725f37f33b35a6ab5105b2b3ee9ceb1dc4e38a488a840adb99d57fdef4",
+      "bodyLines": 412,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-use-doc-examples",
+      "name": "dart-use-doc-examples",
+      "description": "How to inject external code examples into Dartdoc using the {@example} directive, and how to filter those files using #hide, #region, and #endregion tags.",
+      "path": "/root/.agents/skills/dart-use-doc-examples/SKILL.md",
+      "bodySha256": "3d3a2c6d277478031740e7558065e7c1970648407a317df7e32c4ae5d794f8cb",
+      "bodyLines": 92,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-use-ffigen",
+      "name": "dart-use-ffigen",
+      "description": "Guide agents to use `package:ffigen` to automatically generate FFI bindings instead of writing them manually. Use this skill when a task involves writing new FFI bindings, extending C/Objective-C/Swift integrations, or replacing hand-crafted `dart:ffi` setups.",
+      "path": "/root/.agents/skills/dart-use-ffigen/SKILL.md",
+      "bodySha256": "3956e7c1a8d9f790bf41c7fa070856c0cb4460bbda9decdb6232dddbd4273492",
+      "bodyLines": 211,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-use-path-package",
+      "name": "dart-use-path-package",
+      "description": "Cross-platform file and directory path manipulation, segment splitting, extension extraction, and context conversion using `package:path` and `package:file`. Use when writing, inspecting, joining, splitting, or refactoring file paths, directory names, or extensions, or replacing raw string path operations (`.split('/')`, `'$dir/$file'`, `.endsWith('.ext')`, `.replaceAll('\\\\', '/')`). Don't use for HTTP network URI routing, database query strings, or non-path string processing.",
+      "path": "/root/.agents/skills/dart-use-path-package/SKILL.md",
+      "bodySha256": "0af752213d9d1490a8082c8f859449343d2b010b5ee728db8d97a1476a75e7de",
+      "bodyLines": 201,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-use-pattern-matching",
+      "name": "dart-use-pattern-matching",
+      "description": "Applies Dart 3 pattern matching, switch expressions, and destructuring idiomatically to validate data schemas, handle algebraic data types, and decompose control flow. Use when refactoring complex if-else chains, parsing polymorphic JSON or API responses, destructuring Lists, URI/path segments, String.split() tokens, Records, or Maps, or enforcing exhaustiveness on sealed classes. Don't use for simple boolean conditions, single-variable type promotion (use `is`), or basic collection filtering.",
+      "path": "/root/.agents/skills/dart-use-pattern-matching/SKILL.md",
+      "bodySha256": "177297de93837bbcae51d51a82be18cea17851dd0844c37b752791b3d9e4cd41",
+      "bodyLines": 286,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-use-primary-constructors",
+      "name": "dart-use-primary-constructors",
+      "description": "Help users write syntactically and semantically correct primary constructors in Dart, and migrate/use the new constructor syntax, empty-body semicolon syntax, in-body initializer list syntax, and abbreviated concise constructor syntax.\n",
+      "path": "/root/.agents/skills/dart-use-primary-constructors/SKILL.md",
+      "bodySha256": "77d93f91484e67d32f9c6c0a25d0207631e80f299f794538e705990b77c222de",
+      "bodyLines": 254,
+      "bodyNonempty": true
+    },
+    {
+      "id": "dart-write-documentation",
+      "name": "dart-write-documentation",
+      "description": "Rules and formatting guidelines for writing Dart /// API documentation and doc comments. Use when documenting Dart code, writing doc comments for any Dart declaration (libraries, classes, methods, variables, etc.), or when instructed to follow the Effective Dart documentation guidelines.",
+      "path": "/root/.agents/skills/dart-write-documentation/SKILL.md",
+      "bodySha256": "be07f44402edad06d71b4ee2ae2c9ce19b453d6981ec77dced8478c86e5351a4",
+      "bodyLines": 132,
+      "bodyNonempty": true
+    },
+    {
+      "id": "durable-objects",
+      "name": "durable-objects",
+      "description": "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
+      "path": "/root/.agents/skills/durable-objects/SKILL.md",
+      "bodySha256": "326e47baaa6caca24f29a105bcf8bd0193d365c40bfb27fe5aeaa2e49e562625",
+      "bodyLines": 180,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flagship",
+      "name": "flagship",
+      "description": "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.",
+      "path": "/root/.agents/skills/flagship/SKILL.md",
+      "bodySha256": "5ed02f117b88bbdcfdff3086001e0e7f327de1c2aee23f706193d9dbade0cd6e",
+      "bodyLines": 40,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-add-integration-test",
+      "name": "flutter-add-integration-test",
+      "description": "Configures Flutter Driver for app interaction and converts MCP actions into permanent integration tests. Use when adding integration testing to a project, exploring UI components via MCP, or automating user flows with the integration_test package.",
+      "path": "/root/.agents/skills/flutter-add-integration-test/SKILL.md",
+      "bodySha256": "71d3ea7dc9a9656f6a867bd9e034b5a5c83806c537e03ed58ac368ae9872bbdd",
+      "bodyLines": 156,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-add-widget-preview",
+      "name": "flutter-add-widget-preview",
+      "description": "Adds interactive widget previews to the project using the previews.dart system. Use when creating new UI components or updating existing screens to ensure consistent design and interactive testing.",
+      "path": "/root/.agents/skills/flutter-add-widget-preview/SKILL.md",
+      "bodySha256": "2dba64c467fb072ddf8b34862234d63aca7ba2a0c930892d5099d99a66aa2f37",
+      "bodyLines": 185,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-add-widget-test",
+      "name": "flutter-add-widget-test",
+      "description": "Implement a component-level test using `WidgetTester` to verify UI rendering and user interactions (tapping, scrolling, entering text). Use when validating that a specific widget displays correct data and responds to events as expected.",
+      "path": "/root/.agents/skills/flutter-add-widget-test/SKILL.md",
+      "bodySha256": "fd2c68ad9ac3322cdfeedf3d7790535c62491ebf0e75ee4b04f912b0ae503835",
+      "bodyLines": 147,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-apply-architecture-best-practices",
+      "name": "flutter-apply-architecture-best-practices",
+      "description": "Architects a Flutter application using the recommended layered approach (UI, Logic, Data). Use when structuring a new project or refactoring for scalability.",
+      "path": "/root/.agents/skills/flutter-apply-architecture-best-practices/SKILL.md",
+      "bodySha256": "13b9f44a4655d5c1c5dc22a003004c76b70483d38743ca041ee3f58b0fef2dde",
+      "bodyLines": 155,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-build-responsive-layout",
+      "name": "flutter-build-responsive-layout",
+      "description": "Use `LayoutBuilder`, `MediaQuery`, or `Expanded/Flexible` to create a layout that adapts to different screen sizes. Use when you need the UI to look good on both mobile and tablet/desktop form factors.",
+      "path": "/root/.agents/skills/flutter-build-responsive-layout/SKILL.md",
+      "bodySha256": "fc287f24fb1d57e2d268e46b9c84eccc04e419618c7c2b369652e246ec33812b",
+      "bodyLines": 132,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-fix-layout-issues",
+      "name": "flutter-fix-layout-issues",
+      "description": "Fixes Flutter layout errors (overflows, unbounded constraints) using Dart and Flutter MCP tools. Use when addressing \"RenderFlex overflowed\", \"Vertical viewport was given unbounded height\", or similar layout issues.",
+      "path": "/root/.agents/skills/flutter-fix-layout-issues/SKILL.md",
+      "bodySha256": "9523321f42b324dfae87ded6f1bd6077a99306441f1b3b3739d963390bb2fc8f",
+      "bodyLines": 123,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-implement-json-serialization",
+      "name": "flutter-implement-json-serialization",
+      "description": "Create model classes with `fromJson` and `toJson` methods using `dart:convert`. Use when manually mapping JSON keys to class properties for simple data structures.",
+      "path": "/root/.agents/skills/flutter-implement-json-serialization/SKILL.md",
+      "bodySha256": "b9785ee2784ebf821c74e8de9fca25e36b7ab307cd998bad7ff867edc8c6ff2c",
+      "bodyLines": 146,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-setup-declarative-routing",
+      "name": "flutter-setup-declarative-routing",
+      "description": "Configure `MaterialApp.router` using a package like `go_router` for advanced URL-based navigation. Use when developing web applications or mobile apps that require specific deep linking and browser history support.",
+      "path": "/root/.agents/skills/flutter-setup-declarative-routing/SKILL.md",
+      "bodySha256": "65d6c786bbc62073af2475ade8c5861b1811a4c9935a1d285201838bd14ceb6e",
+      "bodyLines": 248,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-setup-localization",
+      "name": "flutter-setup-localization",
+      "description": "Add `flutter_localizations` and `intl` dependencies, enable \"generate true\" in `pubspec.yaml`, and create an `l10n.yaml` configuration file. Use when initializing localization support for a new Flutter project.",
+      "path": "/root/.agents/skills/flutter-setup-localization/SKILL.md",
+      "bodySha256": "6591af5f635f3a84afce7f2b6176b68a682923b4e211e40ff9c201057d2517fb",
+      "bodyLines": 203,
+      "bodyNonempty": true
+    },
+    {
+      "id": "flutter-use-http-package",
+      "name": "flutter-use-http-package",
+      "description": "Use the `http` package to execute GET, POST, PUT, or DELETE requests. Use when you need to fetch from or send data to a REST API.",
+      "path": "/root/.agents/skills/flutter-use-http-package/SKILL.md",
+      "bodySha256": "e390b0cb2f7eb5f9c27fc56325c5bf10eb21a717d911fab780a84b8af2f3db03",
+      "bodyLines": 167,
+      "bodyNonempty": true
+    },
+    {
+      "id": "frameworks-on-cloudflare",
+      "name": "frameworks-on-cloudflare",
+      "description": "Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Workers deployment configuration.",
+      "path": "/root/.agents/skills/frameworks-on-cloudflare/SKILL.md",
+      "bodySha256": "067196cd4f56bbb1c64bbced2e23e6f7aba478aafb7daeac562b4c0c63e31e1e",
+      "bodyLines": 32,
+      "bodyNonempty": true
+    },
+    {
+      "id": "frontend-design",
+      "name": "frontend-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "path": "/root/.agents/skills/frontend-design/SKILL.md",
+      "bodySha256": "6a79024776b961ef7bf1d7c41fd2054134473a36d4ca07ff18fc99357cc2b6ca",
+      "bodyLines": 66,
+      "bodyNonempty": true
+    },
+    {
+      "id": "gateway-workers",
+      "name": "gateway-workers",
+      "description": "Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.",
+      "path": "/root/.agents/skills/gateway-workers/SKILL.md",
+      "bodySha256": "f621e2cd6f84c8fe24bedb59a1c05a6cb5ce232c26c5b90789001660b113e6f6",
+      "bodyLines": 38,
+      "bodyNonempty": true
+    },
+    {
+      "id": "k2",
+      "name": "k2",
+      "description": "Build and troubleshoot Cloudflare K2 or K2 Streams durable logs. Use for stream setup, producing from Workers or HTTP, configuring retention and inputs, and consuming through subscriptions.",
+      "path": "/root/.agents/skills/k2/SKILL.md",
+      "bodySha256": "ae4c5e7d9db2db119feb082286c4828247fa6ce4d25473d8d19e699dec877863",
+      "bodyLines": 25,
+      "bodyNonempty": true
+    },
+    {
+      "id": "nextjs-on-cloudflare",
+      "name": "nextjs-on-cloudflare",
+      "description": "Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or deployment, install vinext's upstream skills with `npx skills add cloudflare/vinext` if missing, then read and follow the applicable skill and docs.",
+      "path": "/root/.agents/skills/nextjs-on-cloudflare/SKILL.md",
+      "bodySha256": "9ef4f994219ad245375a99a5a0bd54f4e31dfb2b9450513a21f667b066295984",
+      "bodyLines": 33,
+      "bodyNonempty": true
+    },
+    {
+      "id": "sandbox-migrate-to-next",
+      "name": "sandbox-migrate-to-next",
+      "description": "Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.",
+      "path": "/root/.agents/skills/sandbox-migrate-to-next/SKILL.md",
+      "bodySha256": "3430c3b2ee00066cdebb74db15f64d5de7658664087d8227a5920ed6f3fded5e",
+      "bodyLines": 185,
+      "bodyNonempty": true
+    },
+    {
+      "id": "sandbox-next",
+      "name": "sandbox-next",
+      "description": "Build or maintain Cloudflare Sandbox apps on @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-migrate-to-next when porting a stable app.",
+      "path": "/root/.agents/skills/sandbox-next/SKILL.md",
+      "bodySha256": "c6e71a3c07ffd0d0c66f55ac33bcc5369326029aa4864a03f88b1beab3ebb88a",
+      "bodyLines": 92,
+      "bodyNonempty": true
+    },
+    {
+      "id": "sandbox-stable",
+      "name": "sandbox-stable",
+      "description": "Build or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.",
+      "path": "/root/.agents/skills/sandbox-stable/SKILL.md",
+      "bodySha256": "54f2e5c9515e4cee1a59dd7b8c2d34202befc1c82175a7a4aeb34896ed78bb24",
+      "bodyLines": 110,
+      "bodyNonempty": true
+    },
+    {
+      "id": "turnstile-spin",
+      "name": "turnstile-spin",
+      "description": "Set up, repair, or migrate to Cloudflare Turnstile bot verification in an existing frontend and backend, including server-side Siteverify.",
+      "path": "/root/.agents/skills/turnstile-spin/SKILL.md",
+      "bodySha256": "6fcb2c841023b7d523f2fbeb6a01bb431363c4884fec2fc57de6acd6fefb46cf",
+      "bodyLines": 336,
+      "bodyNonempty": true
+    },
+    {
+      "id": "web-design-guidelines",
+      "name": "web-design-guidelines",
+      "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+      "path": "/root/.agents/skills/web-design-guidelines/SKILL.md",
+      "bodySha256": "1916070d282d0211fdac9a0c86791cce38a0bf3e3166ab62ff18434573ac81b9",
+      "bodyLines": 43,
+      "bodyNonempty": true
+    },
+    {
+      "id": "web-perf",
+      "name": "web-perf",
+      "description": "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.",
+      "path": "/root/.agents/skills/web-perf/SKILL.md",
+      "bodySha256": "b7897451af21d4a723dd8dc4fdd186254a9f37627cfa7b0c6946e18946064cca",
+      "bodyLines": 201,
+      "bodyNonempty": true
+    },
+    {
+      "id": "workers-best-practices",
+      "name": "workers-best-practices",
+      "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+      "path": "/root/.agents/skills/workers-best-practices/SKILL.md",
+      "bodySha256": "6970faafd9cc36cd92139fef16b5feadc17711ace8c5cd2c1e763ef343c355e1",
+      "bodyLines": 64,
+      "bodyNonempty": true
+    },
+    {
+      "id": "workers-development",
+      "name": "workers-development",
+      "description": "Run, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whether or not the project uses Wrangler.",
+      "path": "/root/.agents/skills/workers-development/SKILL.md",
+      "bodySha256": "e03fd9446656884fcdba4363c2a30dd03778fa8e09d46e5cef893e114b90319e",
+      "bodyLines": 21,
+      "bodyNonempty": true
+    },
+    {
+      "id": "workers-profiling",
+      "name": "workers-profiling",
+      "description": "Profile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.",
+      "path": "/root/.agents/skills/workers-profiling/SKILL.md",
+      "bodySha256": "96926277c86322ff4f559337932b033386ebbc58572a914b24a10020a4d0a1fe",
+      "bodyLines": 44,
+      "bodyNonempty": true
+    },
+    {
+      "id": "wrangler",
+      "name": "wrangler",
+      "description": "Run or troubleshoot Wrangler CLI commands in projects that have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. For new projects and projects without a Wrangler configuration file, use the cf CLI instead.",
+      "path": "/root/.agents/skills/wrangler/SKILL.md",
+      "bodySha256": "52a57423c412d0a8ac6b83b88a799ab78a72996e76d894dde40d4a51c4cca4d2",
+      "bodyLines": 71,
+      "bodyNonempty": true
+    },
+    {
+      "id": "android-apk-builder",
+      "name": "android-apk-builder",
+      "description": "Build Android applications and production APKs using Kotlin, Jetpack Compose, Java, Android WebView, Gradle, Android SDK, APK signing and testing.",
+      "path": "/root/.config/opencode/skills/android-apk-builder/SKILL.md",
+      "bodySha256": "02350df7df4ff7ea55d15dfd0f8bfd26af9a7256f028426db5c1e3b3e63a48ca",
+      "bodyLines": 65,
+      "bodyNonempty": true
+    },
+    {
+      "id": "telegram-mini-app",
+      "name": "telegram-mini-app",
+      "description": "Build Telegram Bots and Telegram Mini Apps, including frontend, backend, authentication, payments, Telegram SDK integration and production deployment.",
+      "path": "/root/.config/opencode/skills/telegram-mini-app/SKILL.md",
+      "bodySha256": "0728a490c9221ae7aeaa7f4c7db800b00f17fac47e3b53c13694cfd9841a73bd",
+      "bodyLines": 38,
+      "bodyNonempty": true
+    },
+    {
+      "id": "ton-connect-web3",
+      "name": "ton-connect-web3",
+      "description": "Build Telegram Web3 applications, TON blockchain integrations, TON Connect wallet connections, Jetton and NFT functionality, transaction workflows and smart contract integrations.",
+      "path": "/root/.config/opencode/skills/ton-connect-web3/SKILL.md",
+      "bodySha256": "73db6b7b1e6140fd13baf6f8eb1d0251c60ce76cec10bdb79bb86edffe23e0c8",
+      "bodyLines": 48,
+      "bodyNonempty": true
+    },
+    {
+      "id": "code-review-and-quality",
+      "name": "code-review-and-quality",
+      "description": "Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality across multiple dimensions before it enters the main branch. Use when asked to review a diff or a pull request, even when the diff is pasted inline.",
+      "path": "/root/.opencode/skills/code-review-and-quality/SKILL.md",
+      "bodySha256": "0466b25e63051a188752512ceedd699e7117c9818b47d9e2cd34486ae15a5252",
+      "bodyLines": 394,
+      "bodyNonempty": true
+    },
+    {
+      "id": "incremental-implementation",
+      "name": "incremental-implementation",
+      "description": "Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that touches more than one file, or when picking up the next task from a plan. Use when rolling a change out behind a feature flag, when you're about to write a large amount of code at once, or when a task feels too big to land in one step.",
+      "path": "/root/.opencode/skills/incremental-implementation/SKILL.md",
+      "bodySha256": "32a176ecbad0093c54a9846d00f9123385e6ac489b0ded6526d12c570b9465c6",
+      "bodyLines": 245,
+      "bodyNonempty": true
+    },
+    {
+      "id": "planning-and-task-breakdown",
+      "name": "planning-and-task-breakdown",
+      "description": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible.",
+      "path": "/root/.opencode/skills/planning-and-task-breakdown/SKILL.md",
+      "bodySha256": "a4f1fcea0d81c3f7062659dad26f8a3d4748e8ae69042283e41a194734d133fe",
+      "bodyLines": 253,
+      "bodyNonempty": true
+    },
+    {
+      "id": "spec-driven-development",
+      "name": "spec-driven-development",
+      "description": "Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exists yet. Use when drafting a PRD or requirements document with objectives and scope, or when requirements are unclear, ambiguous, or only exist as a vague idea. Use when a single requirement spans several independently testable capabilities and needs decomposing into a capability map of modules before specifying.",
+      "path": "/root/.opencode/skills/spec-driven-development/SKILL.md",
+      "bodySha256": "c26c6c90c8ab46c4475d2d102bedd3fe6037bb1a05b77c576862dbed192d4a40",
+      "bodyLines": 255,
+      "bodyNonempty": true
+    },
+    {
+      "id": "test-driven-development",
+      "name": "test-driven-development",
+      "description": "Drives development with tests using the red-green-refactor loop. Use when implementing any logic, fixing any bug, or changing any behavior. Use when you need to prove that code works, when a bug report arrives, or when you're about to modify existing functionality. Use when asked to add tests to a function, fix a bug in it or change its behavior, even when the code is pasted inline and the request does not mention tests.",
+      "path": "/root/.opencode/skills/test-driven-development/SKILL.md",
+      "bodySha256": "ed89ea507dda0097b210f2a7793b3d83bfbf8cec93eb566bf514781171813ad1",
+      "bodyLines": 382,
+      "bodyNonempty": true
+    },
+    {
+      "id": "gokeya-ai-agent-engineering",
+      "name": "gokeya-ai-agent-engineering",
+      "description": "Specify, test or develop GOKEYA's seven-agent AI revenue system using shared provider-independent orchestration, bounded catalogue evidence, server-side permissions, local mocks and honest attribution.",
+      "path": "/root/projects/paxi-commerce/paxi_app/.opencode/skills/gokeya-ai-agent-engineering/SKILL.md",
+      "bodySha256": "30d9a4f7ae26116890a9e3e170e25c0158eed1cdaeb243fb9b7e47c8e90be160",
+      "bodyLines": 51,
+      "bodyNonempty": true
+    },
+    {
+      "id": "gokeya-brand-and-product-design",
+      "name": "gokeya-brand-and-product-design",
+      "description": "Maintain GOKEYA's approved purple-and-gold brand, accessible marketplace UI, product wording and cross-platform design consistency without redesigning existing web or Flutter experiences.",
+      "path": "/root/projects/paxi-commerce/paxi_app/.opencode/skills/gokeya-brand-and-product-design/SKILL.md",
+      "bodySha256": "664820380ad21e42dd98929bf1df8295cb5987d0a6416b79f00bfd68a6d053e9",
+      "bodyLines": 32,
+      "bodyNonempty": true
+    },
+    {
+      "id": "gokeya-marketplace-engineering",
+      "name": "gokeya-marketplace-engineering",
+      "description": "Maintain GOKEYA customer, merchant, courier and administrator web or Flutter features, shared backend contracts, and project engineering workflows without replacing working systems.",
+      "path": "/root/projects/paxi-commerce/paxi_app/.opencode/skills/gokeya-marketplace-engineering/SKILL.md",
+      "bodySha256": "a4150f2fb5e68522e8f42dfeb15043372c47e1233bcec8d160b2746bf5e5b034",
+      "bodyLines": 48,
+      "bodyNonempty": true
+    },
+    {
+      "id": "gokeya-payment-engineering",
+      "name": "gokeya-payment-engineering",
+      "description": "Work on GOKEYA checkout, payment adapters, webhooks, commission, refunds, merchant suborders, payables and settlement with server-authoritative money rules and explicit activation gates.",
+      "path": "/root/projects/paxi-commerce/paxi_app/.opencode/skills/gokeya-payment-engineering/SKILL.md",
+      "bodySha256": "e4dd5119df68b86f2c34ad3fdce754f42b031dc99cefbc7b5fd2a7b7f5cc1374",
+      "bodyLines": 50,
+      "bodyNonempty": true
+    },
+    {
+      "id": "gokeya-security-and-privacy",
+      "name": "gokeya-security-and-privacy",
+      "description": "Threat-model or review GOKEYA Auth, tenant isolation, administrator MFA, RLS, Storage, payments, AI tools, customer data, courier location, secrets, consent and privacy-sensitive changes.",
+      "path": "/root/projects/paxi-commerce/paxi_app/.opencode/skills/gokeya-security-and-privacy/SKILL.md",
+      "bodySha256": "39241ddb6ba215b95f037f3675d4370d431b6b944f3f5a95db02302051bb05dd",
+      "bodyLines": 38,
+      "bodyNonempty": true
+    }
+  ],
+  "nativeLoadVerifiedIds": [
+    "gokeya-marketplace-engineering",
+    "gokeya-security-and-privacy",
+    "gokeya-payment-engineering",
+    "gokeya-ai-agent-engineering",
+    "gokeya-brand-and-product-design"
+  ],
+  "note": "Snapshot of read-only local registry response; bodies omitted in this portable report, retaining hashes and metadata. All five project skills were also loaded successfully through the native skill tool."
+}

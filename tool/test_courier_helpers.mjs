@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createCourierApi, courierSignedDocumentUrl, courierWorkspaceResult, courierTrackingResult } from '../web/courier-api.js';
 import { createCourierLocation } from '../web/courier-location.js';
-import { validCourierPoint, isFreshCourierPoint, courierLocationMarkup, courierMilestonesMarkup } from '../web/courier-tracking.js';
+import { validCourierPoint, isFreshCourierPoint, courierLocationMarkup, courierMilestonesMarkup, renderCourierTracking } from '../web/courier-tracking.js';
 
 const BASE = 'https://ychrpqszowkdaywtfmca.supabase.co';
 const ID = 'eeeeeeee-1111-4111-8111-111111111111';
@@ -73,6 +73,17 @@ test('milestones never invent timestamps or delivery completion', () => {
   assert.match(pending, /Not yet recorded/);
   assert.equal((pending.match(/<small>/g) || []).length, 1);
   assert.match(courierMilestonesMarkup({ status: 'cancelled' }), /cancelled/);
+});
+test('milestones do not mark missing history or malformed timestamps as recorded', () => {
+  const html = courierMilestonesMarkup({ status: 'in_progress', courier_milestone: 'arriving', assigned_at: 'invalid' });
+  const steps = [...html.matchAll(/<li[^]*?<\/li>/g)].map((match) => match[0]);
+  assert.equal(steps.length, 6);
+  for (const index of [0, 1, 2, 3, 5]) assert.match(steps[index], /Not yet recorded/);
+  assert.match(steps[4], />Recorded</); assert.doesNotMatch(html, /Invalid Date/);
+});
+test('cancelled assignment cannot claim completion from a contradictory milestone', () => {
+  const html = courierMilestonesMarkup({ status: 'cancelled', courier_milestone: 'delivered' });
+  assert.match([...html.matchAll(/<li[^]*?<\/li>/g)].at(-1)[0], /Not yet recorded/);
 });
 test('transport refuses missing identity and treats false/null mutation results as unconfirmed', async (t) => {
   const original = globalThis.fetch; t.after(() => { globalThis.fetch = original; });
@@ -180,4 +191,101 @@ test('permission loss stops capture and revokes server sharing', async () => {
   assert.deepEqual(f.cleared, [7]); assert.equal(f.location.snapshot().assignmentId, '');
   assert.match(f.location.snapshot().error, /permission/);
   assert.deepEqual(f.calls.map((c) => c.enabled), [true, false]);
+});
+
+// Real tracking controller/API with fake HTTP, visibility, DOM and deterministic
+// interval callbacks. This does not execute a browser or prove hosted access.
+function trackingHarness(t, transport = async () => []) {
+  const original = Object.fromEntries(['fetch', 'document', 'setInterval', 'clearInterval'].map((key) => [key, globalThis[key]]));
+  let controller;
+  t.after(() => {
+    try { controller?.destroy(); }
+    finally { for (const [key, value] of Object.entries(original)) { if (value === undefined) delete globalThis[key]; else globalThis[key] = value; } }
+  });
+  const events = new Map(), timers = new Map(), calls = [], listeners = new Map();
+  const location = { innerHTML: '' }, card = { querySelector: () => location };
+  const container = { innerHTML: '', querySelectorAll: () => [card], addEventListener: (key, fn) => listeners.set(key, fn), removeEventListener: (key) => listeners.delete(key) };
+  const identity = { actor: ID };
+  globalThis.document = { hidden: false, addEventListener: (key, fn) => events.set(key, fn), removeEventListener: (key) => events.delete(key) };
+  globalThis.setInterval = (fn, ms) => { const id = timers.size + 1; timers.set(id, { fn, ms }); return id; };
+  globalThis.clearInterval = (id) => timers.delete(id);
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, 'https://delivery-contract.invalid/rest/v1/rpc/get_delivery_tracking');
+    calls.push(JSON.parse(options.body)); const payload = await transport();
+    return { ok: true, json: async () => payload };
+  };
+  controller = renderCourierTracking(container, { supabaseUrl: 'https://delivery-contract.invalid', anonKey: 'synthetic',
+    getSession: () => ({ access_token: 'synthetic', user: { id: identity.actor } }) }, { orderId: ID });
+  return { container, location, calls, identity, controller, timers, listeners, events,
+    visibility(hidden) { document.hidden = hidden; events.get('visibilitychange')(); } };
+}
+const liveShipment = (overrides = {}) => ({ assignment_id: ID, status: 'in_progress', courier_milestone: 'on_the_way',
+  location_state: 'live', location: point({ captured_at: new Date().toISOString() }), trail: [], ...overrides });
+
+test('tracking actual controller sends only scoped params and makes no automatic map fetch', async (t) => {
+  const h = trackingHarness(t, async () => [liveShipment()]); await h.controller.ready;
+  assert.deepEqual(h.calls, [{ p_order_id: ID, p_public_reference: null }]);
+  assert.match(h.container.innerHTML, /Recorded GPS trail/); assert.match(h.container.innerHTML, /only if you open that link/);
+});
+for (const payload of [null, {}, [null], [{ assignment_id: ID }]]) {
+  test(`tracking malformed refresh ${JSON.stringify(payload)} clears previous private content`, async (t) => {
+    let rows = [liveShipment()]; const h = trackingHarness(t, async () => rows); await h.controller.ready;
+    rows = payload; await h.controller.refresh();
+    assert.match(h.container.innerHTML, /invalid delivery updates/);
+    assert.doesNotMatch(h.container.innerHTML, /openstreetmap|polyline|No courier assigned yet/);
+  });
+}
+test('tracking failed refresh hides previous live data rather than showing false empty success', async (t) => {
+  let refuse = false; const h = trackingHarness(t, async () => { if (refuse) throw new Error('Synthetic refusal'); return [liveShipment()]; });
+  await h.controller.ready; refuse = true; await h.controller.refresh();
+  assert.match(h.container.innerHTML, /Synthetic refusal/); assert.doesNotMatch(h.container.innerHTML, /openstreetmap|No courier assigned yet/);
+});
+test('tracking visibility clears live markup immediately and rejects the hidden response', async (t) => {
+  let pending = null; const h = trackingHarness(t, () => pending ? pending.promise : [liveShipment()]); await h.controller.ready;
+  pending = deferred(); const refresh = h.controller.refresh(); h.visibility(true);
+  assert.doesNotMatch(h.container.innerHTML, /openstreetmap|polyline/);
+  pending.resolve([liveShipment({ merchant_name: 'Hidden private response' })]); await refresh;
+  assert.doesNotMatch(h.container.innerHTML, /Hidden private response|openstreetmap/);
+});
+test('tracking returning visible queues a new request after discarding old pending data', async (t) => {
+  const pending = deferred(); let count = 0;
+  const h = trackingHarness(t, () => ++count === 1 ? pending.promise : [liveShipment({ merchant_name: 'Fresh visible response' })]);
+  h.visibility(true); h.visibility(false); pending.resolve([liveShipment({ merchant_name: 'Old hidden response' })]);
+  await h.controller.ready; await tick();
+  assert.equal(h.calls.length, 2); assert.match(h.container.innerHTML, /Fresh visible response/); assert.doesNotMatch(h.container.innerHTML, /Old hidden response/);
+});
+for (const change of ['actor', 'destroy']) {
+  test(`tracking ${change} discards pending private data`, async (t) => {
+    const pending = deferred(), h = trackingHarness(t, () => pending.promise);
+    if (change === 'actor') h.identity.actor = 'other-actor'; else h.controller.destroy();
+    pending.resolve([liveShipment({ merchant_name: 'Private late response' })]); await h.controller.ready;
+    assert.doesNotMatch(h.container.innerHTML, /Private late response|openstreetmap/);
+    if (change === 'destroy') { assert.equal(h.timers.size, 0); assert.equal(h.events.size, 0); assert.equal(h.listeners.size, 0); }
+  });
+}
+test('tracking freshness timer removes expired GPS even without a successful poll', async (t) => {
+  const h = trackingHarness(t, async () => [liveShipment({ location: point({ captured_at: new Date(Date.now() - 120001).toISOString() }) })]);
+  await h.controller.ready; [...h.timers.values()].find((timer) => timer.ms === 5000).fn();
+  assert.match(h.location.innerHTML, /not current/); assert.doesNotMatch(h.location.innerHTML, /openstreetmap|polyline/);
+});
+test('GPS freshness/coordinate boundaries and malformed samples fail closed', () => {
+  for (const age of [-30000, -29999, 119999, 120000]) assert.equal(isFreshCourierPoint(point({ captured_at: new Date(NOW - age).toISOString() }), NOW), true);
+  for (const value of [point({ captured_at: 'invalid' }), point({ latitude: Infinity }), point({ longitude: '0' })]) {
+    assert.equal(isFreshCourierPoint(value, NOW), false);
+    assert.doesNotMatch(courierLocationMarkup({ status: 'in_progress', location_state: 'live', location: value }, NOW), /openstreetmap|polyline/);
+  }
+  for (const latitude of [-90, 90]) for (const longitude of [-180, 180]) assert.equal(validCourierPoint(point({ latitude, longitude })), true);
+  for (const latitude of [-90.000001, 90.000001]) assert.equal(validCourierPoint(point({ latitude })), false);
+});
+test('hidden GPS start never enables consent or creates a watch', async () => {
+  const f = fixture({ isHidden: () => true }); await f.location.start(ID);
+  assert.deepEqual(f.calls, []); assert.deepEqual(f.records, []); assert.equal(f.success, undefined);
+});
+test('late in-flight GPS upload after hide/stop cannot revive active sharing', async () => {
+  const pending = deferred(); let hidden = false;
+  const f = fixture({ isHidden: () => hidden, record: () => pending.promise });
+  const starting = f.location.start(ID); await tick(); hidden = true; await f.location.stop({ exiting: true });
+  pending.resolve(true); await starting;
+  assert.equal(f.location.snapshot().assignmentId, ''); assert.doesNotMatch(f.location.snapshot().message, /last upload/);
+  assert.equal(f.success, undefined); assert.deepEqual(f.calls.map((c) => c.enabled), [true, false]);
 });

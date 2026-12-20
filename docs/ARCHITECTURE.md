@@ -1,5 +1,16 @@
 # GOKEYA architecture
 
+## Delivery harness boundary — 20 December 2026
+
+The remaining single-store harness adds a pure fail-closed request policy under
+`tool/fixtures/`, a bounded 8-identity/6-order synthetic generator, actual-form
+login with isolated reviewer MFA, isolated runner prerequisites and guarded
+fixture cleanup. No application module, backend contract, identity, money rule
+or dependency was replaced. A harness refusal is not backend authorization
+evidence. Local evidence is 191/191 retained + 52/52 focused + 7/7 Python tests;
+hosted acceptance remains blocked while the approved project is `INACTIVE`.
+Report: `docs/gokeya/46-delivery-harness-local-20261220.md`.
+
 ## Surfaces and technology
 
 | Surface | Technology | Location | Port / origin |
@@ -15,10 +26,16 @@
 `web/passkey-client.js` is a native REST/WebAuthn transport, not a new identity
 provider or session store. Guarded exports in the existing `web/auth.js` reuse
 its request, session-validation and persistence path. Enrollment/sign-in and
-credential management remain unavailable: the declared connector targets a
-different project, hosted passkeys were last observed disabled, and the required
-server-enforced new-device email-code policy is not implemented. Local virtual
-authenticator tests are not hosted or physical-device acceptance. See report 39.
+credential management remain unavailable: the required server-enforced new-device
+email-code policy and owner rollout are not implemented/approved. Report 39's
+connector/provider observations are historical, not current configuration proof.
+The 8 December local repair prepares exact `http://localhost:8788`/`:8789`
+profiles with RP `localhost`, preserves the preview profile, and explains local
+unavailability without enabling enrollment. Current hosted RP/toggle settings
+were not inspected or changed. Local virtual-authenticator tests are not hosted
+or physical-device acceptance. See reports 39 and
+`docs/gokeya/44-local-auth-passkeys-20261208.md` for inactive production/native
+requirements, SDK limits and migration risks.
 
 `web/cart-validation.js` independently applies a Medusa-informed missing-price
 validation principle before add-to-bag or saved-bag mutation. Server-side current
@@ -61,6 +78,22 @@ The database transaction creates one customer order with merchant suborders, exp
 Refunds are tracked as full/partial/item requests and are considered complete only after provider confirmation; stock restoration is database-side. Merchant payable eligibility follows backend-verified delivery plus 48 hours but is not a transfer or escrow. Settlement is NGN-only; no silent FX or estimated fee is used. Flutterwave and Paystack are disabled and sandbox-only on staging, and account-specific marketplace/payout capability is unverified. See `docs/gokeya/27-payment-system.md` for constraints and evidence.
 
 ## Delivery and fulfilment
+
+### Local web hardening — 8 December 2026, not deployed
+
+The existing selector/order dialog now validates their distinct UUID/boolean RPC
+contracts and coordinates per-order pending/recovery/lifecycle state. Customer
+reveal retains the original order/panel and validates six-digit text, with
+render/actor/session/connection guards. Courier milestone confirmation requires
+literal `true`; progress history no longer infers missing earlier records or
+completion from a cancelled assignment. No new state machine, identity, OTP store,
+backend contract, payment rule or dependency was introduced. The location-capture
+and shared transport modules remain unchanged.
+
+**191/191** isolated actual-source synthetic checks and **12** syntax checks pass;
+these are not browser/hosted authorization or end-to-end evidence. Retention
+scheduling, actual-login staging acceptance and native/device work remain gated.
+See `docs/gokeya/45-delivery-web-completion-20261208.md`.
 
 Order state machine: `pending_payment → paid → accepted → preparing → ready_for_delivery → out_for_delivery → dispatched → delivered`.
 `delivered` is reachable only through OTP verification or an audited staff override. Assignments, agent lifecycle and pings exist; interstate consolidation is not implemented.

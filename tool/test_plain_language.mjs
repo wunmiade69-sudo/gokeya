@@ -12,7 +12,10 @@ function assertPlainLabels(source) {
   const text = source
     .replace(/^[\t ]*\/\*[\s\S]*?\*\/[\t ]*(?:\r?\n|$)/gm, '')
     .replace(/^[\t ]*\/\/[^\r\n]*(?:\r?\n|$)/gm, '');
-  assert.doesNotMatch(text, />[^<>]*\bworkspace\b[^<>]*</i);
+  // Require a real HTML text node: an opening >, plain text and a closing <.
+  // Without the closing-tag and JS-punctuation guards, an arrow/operator > in
+  // code can span hundreds of unrelated lines and report a false positive.
+  assert.doesNotMatch(text, />([^<>{}\`"=;()]*\bworkspace\b[^<>{}\`"=;()]*)</i);
   assert.doesNotMatch(text, /(?:aria-label|title)="[^"]*\bworkspace\b[^"]*"/i);
   assert.doesNotMatch(text, /(?:title:|document\.title\s*=|new Error\()\s*'[^']*\bworkspace\b[^']*'/i);
 }
