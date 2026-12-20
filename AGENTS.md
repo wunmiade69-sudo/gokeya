@@ -1,0 +1,1 @@
+GOKEYA AGENTS.md placeholder
