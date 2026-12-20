@@ -1,1 +1,1 @@
-GOKEYA AGENTS.md placeholder
+AGENTS.md placeholder — full content to be pushed in subsequent batches
